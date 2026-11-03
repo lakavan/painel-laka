@@ -670,13 +670,7 @@
     .mining-fields{ grid-template-columns:1fr; }
     .cost-computed{ width:100%; text-align:right; }
     .panel-stats-row{ grid-template-columns:1fr 1fr; }
-    .fin-table-wrap{ margin:0; padding:0; overflow-x:visible; }
-    .fin-table{ min-width:0; width:100%; font-size:12.5px; table-layout:fixed; }
-    .fin-table th, .fin-table td{ padding:7px 4px; }
-    .fin-table th:nth-child(5), .fin-table td:nth-child(5),
-    .fin-table th:nth-child(6), .fin-table td:nth-child(6){ display:none; }
-    .fin-table th:first-child, .fin-table td:first-child{ width:26px; }
-    .day-cell-input{ width:100%; min-width:0; padding:7px 5px; font-size:12.5px; box-sizing:border-box; }
+    /* tabela do Financeiro no celular: ver bloco "FINANCEIRO: ... versão de celular" mais abaixo */
     .panel-head{ gap:10px; }
     .panel-head h2{ font-size:15px; }
     .chart-legend{ font-size:10.5px; gap:10px; flex-wrap:wrap; }
@@ -1588,6 +1582,78 @@
   .meta-tax-ctl{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:12.5px;color:var(--muted);}
   .meta-tax-ctl label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
   .meta-tax-ctl input[type=number]{background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:6px 8px;font-size:12.5px;width:72px;}
+
+  /* ---------- FINANCEIRO: gateways reordenáveis, dólar e versão de celular ---------- */
+  .gw-tags{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .gw-tag{display:inline-flex;align-items:center;gap:5px;}
+  .gw-tag .drag-handle{margin:0;padding:0 2px 0 0;font-size:11px;line-height:1;}
+  .fx-seg-wrap{display:inline-flex;align-items:center;gap:8px;margin-left:10px;}
+  .fx-seg-label{font-size:12.5px;color:var(--muted);}
+  .fx-seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+  .fx-seg button{background:var(--surface2);border:none;color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:700;padding:6px 12px;cursor:pointer;}
+  .fx-seg button.active{background:var(--blue);color:#fff;}
+  .fx-widget{flex-basis:100%;display:flex;flex-direction:column;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--muted);}
+  .fx-w-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;}
+  .fx-widget b{color:var(--text);}
+  .fx-w-time{font-family:var(--mono);font-size:10.5px;color:var(--muted2);}
+  .fx-refresh{background:var(--surface3);border:1px solid var(--border);color:var(--muted);border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:13px;line-height:1;}
+  .fx-refresh:hover{color:var(--blue-bright);border-color:var(--blue);}
+  .fx-w-conv input{width:96px;min-width:0 !important;}
+  .fx-w-month:empty{display:none;}
+  .fx-sub{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--muted);margin-top:3px;display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap;}
+  .fx-sub:empty{display:none;}
+  .fx-usd{color:var(--blue-bright);}
+  .fx-rate-input{width:64px;background:var(--bg);border:1px solid var(--border);border-radius:5px;color:var(--text);font-family:var(--mono);font-size:10.5px;padding:2px 4px;text-align:right;}
+  .fx-day-badge{display:inline-block;margin-left:5px;font-size:8.5px;font-weight:700;letter-spacing:.4px;background:var(--blue-soft);color:var(--blue-bright);border-radius:4px;padding:1px 4px;vertical-align:middle;}
+  .day-cell-input.is-usd{color:var(--blue-bright);}
+  .msum-usd{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:3px;}
+  body.hide-financials .fx-money,
+  body.hide-financials .fx-sub .fx-usd,
+  body.hide-financials .msum-usd .fx-money,
+  body.hide-financials .fx-rate-input{filter:blur(7px);user-select:none;pointer-events:none;}
+
+  @media(max-width:700px){
+    /* cada dia vira um cartão (em vez de uma tabela de 12 colunas espremida) */
+    .fin-table-wrap{overflow:visible;margin:0;padding:0;}
+    .fin-table{min-width:0;width:100%;display:block;font-size:13px;}
+    .fin-table thead{display:none;}
+    .fin-table tbody{display:flex;flex-direction:column;gap:10px;}
+    .fin-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;}
+    .fin-table tbody tr:hover td{background:transparent;}
+    .fin-table tbody td{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:none;text-align:left;}
+    .fin-table tbody td::before{content:attr(data-label);font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:4px;font-weight:400;}
+    .fin-table tbody td.fin-day{grid-column:1 / -1;flex-direction:row;align-items:center;gap:6px;font-weight:700;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+    .fin-table tbody td.fin-day::before{content:'Dia';margin:0;font-size:11px;}
+    .fin-table tbody td.fin-num{font-size:14px;font-weight:600;}
+    .fin-table tbody td.fin-num .day-cell-input{font-weight:400;}
+    .fin-table .day-cell-input{width:100%;min-width:0;box-sizing:border-box;text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 11px;font-size:16px;}
+    .fx-sub{justify-content:flex-start;}
+    .fx-rate-input{width:84px;padding:4px 6px;}
+    .month-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .month-summary .msum{min-width:0;padding:10px 12px;}
+    .gateway-manage-row{gap:10px;}
+    .gateway-manage-row input[type=text]{flex:1 1 150px;min-width:0;}
+    .meta-tax-ctl{margin-left:0;width:100%;}
+    .fx-seg-wrap{margin-left:0;width:100%;}
+    .fx-seg button{padding:8px 16px;}
+  }
+
+  /* ---------- NOTAS: barra de formatação que acompanha a tela + fonte ---------- */
+  .note-toolbar{position:sticky;top:0;z-index:30;background:var(--surface);padding-top:10px;margin-top:-10px;align-items:center;}
+  .note-tb-select{background:var(--surface3);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:5px 6px;font-size:12px;font-family:var(--sans);max-width:128px;cursor:pointer;}
+  .note-size-ctl{display:inline-flex;align-items:stretch;border:1px solid var(--border);border-radius:7px;overflow:hidden;background:var(--surface3);}
+  .note-size-ctl button{background:none;border:none;color:var(--muted);padding:0 9px;cursor:pointer;font-size:15px;font-weight:700;line-height:1;}
+  .note-size-ctl button:hover{color:var(--blue-bright);}
+  .note-size-ctl input{width:46px;text-align:center;background:transparent;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);color:var(--text);font-size:12px;font-family:var(--mono);padding:5px 2px;-moz-appearance:textfield;appearance:textfield;}
+  .note-size-ctl input::-webkit-outer-spin-button,
+  .note-size-ctl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  @media(max-width:700px){
+    .note-toolbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    .note-toolbar::-webkit-scrollbar{display:none;}
+    .note-toolbar > *{flex-shrink:0;}
+    .note-tb-btn{white-space:nowrap;}
+    .note-tb-sep{align-self:stretch;}
+  }
 </style>
 </head>
 <body>
@@ -2584,6 +2650,132 @@ function escapeHtml(s){ const d=document.createElement('div'); d.innerText=s; re
 function brl(n){ return (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 function usd(n){ return (Number(n)||0).toLocaleString('en-US',{style:'currency',currency:'USD'}); }
 function formatTicket(value, moeda){ return moeda==='USD' ? usd(value) : brl(value); }
+
+/* ---------- FATURAMENTO EM DÓLAR (US$) + COTAÇÃO AO VIVO ---------- */
+// Cada dia guarda a própria moeda: se foi lançado em US$, o valor em dólar fica salvo junto com a
+// cotação usada naquele dia (d.fxRate) e o faturamento em R$ (d.faturamento) é sempre a conversão.
+// Assim lucro, ROAS, gráficos e resumos continuam funcionando em reais, sem mudar nada neles.
+const FX_CACHE_KEY = 'laka_fx_usdbrl_v1';
+let fxLive = { rate:0, ts:0, src:'', status:'idle' }; // status: idle | loading | ok | error
+let fxTimer = null;
+(function fxLoadCache(){
+  try{
+    const c = JSON.parse(localStorage.getItem(FX_CACHE_KEY) || 'null');
+    if(c && Number(c.rate) > 0){ fxLive.rate = Number(c.rate); fxLive.ts = Number(c.ts) || 0; fxLive.src = c.src || ''; }
+  }catch(e){}
+})();
+function fxUsd(n){ return 'US$ ' + (Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function round2(n){ return Math.round((Number(n)||0) * 100) / 100; }
+function fxFmtRate(r){ return 'R$ ' + (Number(r)||0).toLocaleString('pt-BR', {minimumFractionDigits:4, maximumFractionDigits:4}); }
+async function fxFetchJson(url){
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const to = setTimeout(()=>{ try{ if(ctrl) ctrl.abort(); }catch(e){} }, 8000);
+  try{
+    const r = await fetch(url, { cache:'no-store', signal: ctrl ? ctrl.signal : undefined });
+    if(!r.ok) throw new Error('http ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+async function fxRefresh(force){
+  if(fxLive.status === 'loading') return;
+  if(!force && fxLive.status === 'ok' && fxLive.ts && Date.now() - fxLive.ts < 50000) return;
+  fxLive.status = 'loading';
+  fxUpdateWidget();
+  let rate = 0, src = '';
+  try{
+    const j = await fxFetchJson('https://economia.awesomeapi.com.br/json/last/USD-BRL');
+    const bid = j && j.USDBRL ? parseFloat(j.USDBRL.bid) : 0;
+    if(bid > 0){ rate = bid; src = 'AwesomeAPI'; }
+  }catch(e){}
+  if(!(rate > 0)){
+    try{
+      const j = await fxFetchJson('https://open.er-api.com/v6/latest/USD');
+      const r = j && j.rates ? Number(j.rates.BRL) : 0;
+      if(r > 0){ rate = r; src = 'ExchangeRate-API'; }
+    }catch(e){}
+  }
+  if(rate > 0){
+    fxLive = { rate, ts: Date.now(), src, status:'ok' };
+    try{ localStorage.setItem(FX_CACHE_KEY, JSON.stringify({ rate, ts: fxLive.ts, src })); }catch(e){}
+  } else {
+    fxLive.status = 'error';
+    if(force) showToast('Não consegui buscar a cotação agora. Confira a internet e tente de novo.', 'error');
+  }
+  fxUpdateWidget();
+}
+function fxEnsureTimer(){
+  if(fxTimer) return;
+  fxTimer = setInterval(()=>{
+    const v = document.getElementById('financeView');
+    if(document.hidden || !v || !v.classList.contains('active') || !document.getElementById('fxWidget')) return;
+    fxRefresh(false);
+  }, 60000);
+}
+function monthFatCur(m){ return (m && m.fatCur === 'USD') ? 'USD' : 'BRL'; }
+function dayIsUsd(d){ return !!d && d.cur === 'USD' && Number(d.fxRate) > 0; }
+function dayHasFat(d){
+  if(!d) return false;
+  if(Number(d.faturamento) > 0) return true;
+  return Object.values(d.gatewayFat || {}).some(v => Number(v) > 0);
+}
+// moeda em que os campos de faturamento do dia aparecem: a do próprio dia (se já tem valor) ou a padrão do mês
+function dayFatCur(d, monthObj){
+  if(dayIsUsd(d)) return 'USD';
+  if(dayHasFat(d)) return 'BRL';
+  return monthFatCur(monthObj);
+}
+function dayUsdTotal(d){
+  if(!dayIsUsd(d)) return 0;
+  let s = Object.values(d.gatewayFatUsd || {}).reduce((a,v)=> a + (Number(v)||0), 0);
+  s += Number(d.faturamentoUsd) || 0;
+  return s;
+}
+function fxMonthUsd(monthObj){
+  let u = 0, b = 0;
+  Object.values((monthObj && monthObj.days) || {}).forEach(d=>{
+    if(dayIsUsd(d)){ u += dayUsdTotal(d); b += Number(d.faturamento) || 0; }
+  });
+  return { usd: u, brl: b };
+}
+function fxUpdateWidget(){
+  const r = document.getElementById('fxWRate');
+  const t = document.getElementById('fxWTime');
+  if(r) r.textContent = fxLive.rate > 0 ? fxFmtRate(fxLive.rate) : (fxLive.status === 'loading' ? 'buscando…' : 'indisponível');
+  if(t){
+    const hh = fxLive.ts ? new Date(fxLive.ts).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit', second:'2-digit'}) : '';
+    if(fxLive.status === 'loading') t.textContent = 'atualizando…';
+    else if(fxLive.status === 'error') t.textContent = fxLive.rate > 0 ? ('sem conexão · última cotação às ' + hh) : 'sem conexão';
+    else t.textContent = hh ? ('atualizado às ' + hh + ' · ' + fxLive.src + ' · renova a cada 1 min') : '';
+  }
+  const mEl = document.getElementById('fxWMonth');
+  if(mEl){
+    const m = state.finance.months[state.finance.currentMonth];
+    const tot = fxMonthUsd(m);
+    if(tot.usd > 0){
+      const now = fxLive.rate > 0 ? (' · na cotação de agora: <b class="fx-money">' + brl(tot.usd * fxLive.rate) + '</b>') : '';
+      mEl.innerHTML = 'Faturamento em dólar no mês: <b class="fx-money">' + fxUsd(tot.usd) + '</b> → <b class="fx-money">' + brl(tot.brl) + '</b> (cotação de cada dia)' + now;
+    } else {
+      mEl.innerHTML = '';
+    }
+  }
+  fxConvUpdate();
+}
+function fxConvUpdate(){
+  const i = document.getElementById('fxConvIn');
+  const o = document.getElementById('fxConvOut');
+  if(!i || !o) return;
+  o.textContent = brl((Number(i.value) || 0) * (fxLive.rate || 0));
+}
+function setFatCurrency(cur){
+  const m = ensureMonth(state.finance.currentMonth);
+  m.fatCur = (cur === 'USD') ? 'USD' : 'BRL';
+  saveState();
+  renderFinanceTable();
+  if(m.fatCur === 'USD'){ fxEnsureTimer(); fxRefresh(true); }
+  showToast(m.fatCur === 'USD'
+    ? 'Dias sem faturamento lançado agora aceitam valores em US$ (dias já preenchidos mantêm a moeda deles).'
+    : 'Dias sem faturamento lançado voltam a aceitar valores em R$.');
+}
 function showToast(message, type){
   const container = document.getElementById('toastContainer');
   if(!container) return;
@@ -3753,12 +3945,12 @@ function renderOfferCard(o, insideGroup){
     </div>
   </div>`;
 }
-function renderOfferGroupCard(groupName, members){
+function renderOfferGroupCard(groupName, members, gIdx){
   const expanded = offerGroupExpanded[groupName] !== false;
   const onclickArg = escapeHtml(jsAttrEscape(groupName));
   const escaping = members.some(m=>OFFER_STATUS[m.status] && m.status==='escalando');
   return `
-  <div class="offer-group-card" ondragover="offerDragOverTarget(event)" ondragleave="offerDragLeaveTarget(event)" ondrop="offerDropOnGroup(event,'${onclickArg}')">
+  <div class="offer-group-card" data-g="${escA(groupName)}" ondragover="offerDragOverTarget(event)" ondragleave="offerDragLeaveTarget(event)" ondrop="offerDropOnGroup(event,'${onclickArg}')">
     <div class="mining-group-head" onclick="toggleOfferGroup('${onclickArg}')">
       <span class="mining-group-ico">🗂️</span>
       <div class="mining-group-title">
@@ -3767,7 +3959,7 @@ function renderOfferGroupCard(groupName, members){
       </div>
       <span class="mining-group-toggle-ico">${expanded ? '▴' : '▾'}</span>
     </div>
-    ${expanded ? `<div class="mining-group-body offer-group-body">${members.map(m=>renderOfferCard(m, true)).join('')}</div>` : ''}
+    ${expanded ? `<div class="mining-group-body offer-group-body" id="ogb-${gIdx}">${members.map(m=>renderOfferCard(m, true)).join('')}</div>` : ''}
   </div>`;
 }
 function renderOperacaoAtual(){
@@ -3795,12 +3987,98 @@ function renderOperacaoAtual(){
       if(renderedGroups.has(g)) return;
       renderedGroups.add(g);
       const members = state.offers.filter(x=>(x.produto||'').trim()===g);
-      blocks.push(renderOfferGroupCard(g, members));
+      blocks.push(renderOfferGroupCard(g, members, renderedGroups.size - 1));
     } else {
       blocks.push(renderOfferCard(o));
     }
   });
   el.innerHTML = blocks.join('');
+  attachOfferGroupSortables();
+}
+// ---------- arrastar oferta pelo ⠿ (mouse ou dedo) pra dentro de uma pasta + reordenar dentro dela ----------
+// Complementa o arraste pelo card (HTML5, só no computador): aqui funciona também no celular.
+// Soltar em cima de uma pasta (ou de uma oferta que já esteja numa pasta) move a oferta pra essa pasta;
+// soltar dentro da própria pasta só muda a ordem.
+let offerHoverEl = null;
+function offerClearHover(){
+  if(offerHoverEl){ offerHoverEl.classList.remove('offer-drop-hover'); offerHoverEl = null; }
+}
+function offerInsertRef(groupEl, y, selfId){
+  const cards = Array.from(groupEl.querySelectorAll('.offer-group-body > .offer-card[data-id]')).filter(c => c.dataset.id !== selfId);
+  for(const c of cards){
+    const r = c.getBoundingClientRect();
+    if(y < r.top + r.height / 2) return c.dataset.id;
+  }
+  return null;
+}
+function offerPointerTarget(x, y, dragEl){
+  const id = dragEl && dragEl.dataset ? dragEl.dataset.id : null;
+  const o = id ? state.offers.find(o => o.id === id) : null;
+  if(!o) return null;
+  const myGroup = (o.produto || '').trim();
+  const prev = dragEl.style.pointerEvents;
+  dragEl.style.pointerEvents = 'none';
+  const hit = document.elementFromPoint(x, y);
+  dragEl.style.pointerEvents = prev;
+  const listEl = document.getElementById('offersList');
+  if(!hit || !hit.closest || !listEl || !listEl.contains(hit)) return null;
+  const groupEl = hit.closest('.offer-group-card');
+  if(groupEl){
+    const g = groupEl.dataset.g || '';
+    if(!g || g === myGroup) return null; // mesma pasta: reordenação normal
+    return { el: groupEl, group: g, beforeId: offerInsertRef(groupEl, y, id) };
+  }
+  const cardEl = hit.closest('.offer-card[data-id]');
+  if(cardEl && cardEl.dataset.id !== id){
+    const t = state.offers.find(x => x.id === cardEl.dataset.id);
+    const tg = t ? (t.produto || '').trim() : '';
+    if(tg && tg !== myGroup) return { el: cardEl, group: tg, beforeId: cardEl.dataset.id };
+  }
+  return null;
+}
+function offerPointerHover(x, y, dragEl){
+  const t = offerPointerTarget(x, y, dragEl);
+  const el = t ? t.el : null;
+  if(el !== offerHoverEl){
+    offerClearHover();
+    if(el){ el.classList.add('offer-drop-hover'); offerHoverEl = el; }
+  }
+}
+function offerPointerDrop(x, y, dragEl){
+  const t = offerPointerTarget(x, y, dragEl);
+  offerClearHover();
+  if(!t) return false;
+  moveOfferToGroup(dragEl.dataset.id, t.group, t.beforeId);
+  return true;
+}
+function offerSortOpts(){
+  return { onHover: offerPointerHover, onDrop: offerPointerDrop, onHoverEnd: offerClearHover };
+}
+function moveOfferToGroup(id, produto, beforeId){
+  const idx = state.offers.findIndex(o => o.id === id);
+  if(idx < 0) return;
+  const item = state.offers.splice(idx, 1)[0];
+  const prevGroup = (item.produto || '').trim();
+  item.produto = produto;
+  let at;
+  if(beforeId){
+    at = state.offers.findIndex(o => o.id === beforeId);
+    if(at < 0) at = state.offers.length;
+  } else {
+    let last = -1;
+    state.offers.forEach((o, i)=>{ if((o.produto || '').trim() === produto) last = i; });
+    at = last >= 0 ? last + 1 : state.offers.length;
+  }
+  state.offers.splice(at, 0, item);
+  saveState();
+  renderOperacaoAtual();
+  if(prevGroup !== produto) showToast(`Oferta movida pro grupo "${produto}".`);
+}
+function attachOfferGroupSortables(){
+  const opts = offerSortOpts();
+  document.querySelectorAll('#offersList .offer-group-body').forEach(b=>{
+    if(b.id) attachSortable(b.id, ids => reorderArray('offers', ids), opts);
+  });
 }
 
 /* ---------- GERENTES DE CONTA ---------- */
@@ -6518,6 +6796,7 @@ function switchTab(tab){
     if(btn) btn.classList.toggle('active', tab===t);
   });
   window.scrollTo(0,0);
+  if(tab==='finance' && document.getElementById('fxWidget')) fxRefresh(false);
   if(tab==='products'){
     setTimeout(()=>{
       growAllTextareas('recoveryStepsList');
@@ -6708,6 +6987,7 @@ function ensureMonth(key){
     // mês novo herda a configuração do imposto do Meta do mês anterior (ex.: continua sem a coluna se você usa CA gringa)
     const prev = state.finance.months[shiftMonthKey(key, -1)];
     if(prev && prev.metaTax) state.finance.months[key].metaTax = { on: prev.metaTax.on !== false, rate: prev.metaTax.rate != null ? Number(prev.metaTax.rate) : 12 };
+    if(prev && prev.fatCur === 'USD') state.finance.months[key].fatCur = 'USD'; // mês novo continua na moeda do mês anterior
   }
   return state.finance.months[key];
 }
@@ -6782,20 +7062,103 @@ function recalcDayFaturamento(d){
   const gw = d.gatewayFat || {};
   d.faturamento = Object.values(gw).reduce((s,v)=> s + (Number(v)||0), 0);
 }
-function handleGatewayFatChange(day, gatewayName, value){
-  const monthObj = ensureMonth(state.finance.currentMonth);
-  const d = getDay(monthObj, day);
+// ---- faturamento em US$: ajudantes ----
+function normalizeDayCur(d){
+  // dia ficou sem faturamento → libera pra receber lançamento em qualquer moeda de novo
+  if(!dayHasFat(d)){ delete d.cur; delete d.fxRate; delete d.gatewayFatUsd; delete d.faturamentoUsd; }
+}
+function recomputeDayUsd(d){
+  // recalcula o R$ do dia a partir do US$ lançado e da cotação do dia
+  const rate = Number(d.fxRate) || 0;
   if(!d.gatewayFat) d.gatewayFat = {};
-  d.gatewayFat[gatewayName] = Number(value)||0;
-  recalcDayFaturamento(d);
+  Object.keys(d.gatewayFatUsd || {}).forEach(g=>{ d.gatewayFat[g] = round2((Number(d.gatewayFatUsd[g]) || 0) * rate); });
+  const gw = Object.values(d.gatewayFat).reduce((s,v)=> s + (Number(v)||0), 0);
+  d.faturamento = round2(gw + (Number(d.faturamentoUsd) || 0) * rate);
+}
+function fxApplyDayRate(d){
+  // trava a cotação do dia no primeiro lançamento em US$ (depois dá pra ajustar no campo "cot.")
+  if(d.cur === 'USD' && Number(d.fxRate) > 0) return true;
+  if(!(fxLive.rate > 0)){
+    showToast('A cotação do dólar ainda não carregou. Espere um instante (ou confira a internet) e digite de novo.', 'error');
+    fxRefresh(true);
+    return false;
+  }
+  d.cur = 'USD';
+  d.fxRate = fxLive.rate;
+  return true;
+}
+function fxSubInner(day, d, withUsd){
+  if(!dayIsUsd(d)) return '';
+  const input = `<input class="fx-rate-input" type="number" step="any" min="0" inputmode="decimal" value="${d.fxRate}" onchange="handleDayFxRate(${day},this.value)" title="cotação usada neste dia (R$ por US$) — dá pra ajustar">`;
+  return withUsd
+    ? `<span class="fx-usd">${fxUsd(dayUsdTotal(d))}</span><span class="fx-x">· cot.</span>${input}`
+    : `<span class="fx-x">cot.</span>${input}<span class="fx-x">=</span><span class="fx-usd">${brl(d.faturamento)}</span>`;
+}
+function fatTotalCellInner(day, d){
+  return brl(d.faturamento) + `<div class="fx-sub" id="fxsub-${day}">${fxSubInner(day, d, true)}</div>`;
+}
+function afterFatEdit(day, d){
+  const monthObj = ensureMonth(state.finance.currentMonth);
   monthObj.days[day] = d;
   saveState();
-  const totalCell = document.getElementById('fat-total-'+day);
-  if(totalCell) totalCell.innerText = brl(d.faturamento);
+  const totalCell = document.getElementById('fat-total-' + day);
+  if(totalCell) totalCell.innerHTML = fatTotalCellInner(day, d);
+  else { const sub = document.getElementById('fxsub-' + day); if(sub) sub.innerHTML = fxSubInner(day, d, false); }
   updateRowComputed(day);
   updateMonthSummary();
   updateTopStats();
   renderResumoMes(); renderTodayPanel();
+}
+function handleGatewayFatChange(day, gatewayName, value){
+  const monthObj = ensureMonth(state.finance.currentMonth);
+  const d = getDay(monthObj, day);
+  if(!d.gatewayFat) d.gatewayFat = {};
+  const v = Number(value) || 0;
+  if(dayFatCur(d, monthObj) === 'USD'){
+    if(!dayIsUsd(d) && v === 0) return; // nada pra converter
+    if(!fxApplyDayRate(d)){ renderFinanceTable(); return; }
+    if(!d.gatewayFatUsd) d.gatewayFatUsd = {};
+    d.gatewayFatUsd[gatewayName] = v;
+    recomputeDayUsd(d);
+  } else {
+    d.gatewayFat[gatewayName] = v;
+    recalcDayFaturamento(d);
+  }
+  normalizeDayCur(d);
+  afterFatEdit(day, d);
+}
+function handleSimpleFatChange(day, value){
+  // faturamento do dia quando NÃO há gateways acompanhados separadamente
+  const monthObj = ensureMonth(state.finance.currentMonth);
+  const d = getDay(monthObj, day);
+  const v = Number(value) || 0;
+  if(dayFatCur(d, monthObj) === 'USD'){
+    if(!dayIsUsd(d) && v === 0) return;
+    if(!fxApplyDayRate(d)){ renderFinanceTable(); return; }
+    d.faturamentoUsd = v;
+    recomputeDayUsd(d);
+  } else {
+    d.faturamento = v;
+    delete d.faturamentoUsd;
+  }
+  normalizeDayCur(d);
+  afterFatEdit(day, d);
+}
+function handleDayFxRate(day, value){
+  const r = Number(String(value).replace(',', '.'));
+  const monthObj = ensureMonth(state.finance.currentMonth);
+  const d = getDay(monthObj, day);
+  if(!dayIsUsd(d) || !(r > 0)){ renderFinanceTable(); return; }
+  d.fxRate = r;
+  recomputeDayUsd(d);
+  afterFatEdit(day, d);
+}
+function reorderDailyGateways(ids){
+  const cur = state.dailyGateways || [];
+  if(ids.length !== cur.length || ids.some(g => !cur.includes(g))){ renderFinanceTable(); return; }
+  state.dailyGateways = ids.slice();
+  saveState();
+  renderFinanceTable();
 }
 function addDailyGateway(){
   const input = document.getElementById('newDailyGatewayInput');
@@ -6816,6 +7179,7 @@ function removeDailyGateway(name){
 }
 
 function handleDayChange(day, field, value){
+  if(field === 'faturamento'){ handleSimpleFatChange(day, value); return; }
   const monthObj = ensureMonth(state.finance.currentMonth);
   const d = getDay(monthObj, day);
   d[field] = Number(value)||0;
@@ -6890,34 +7254,60 @@ function renderFinanceTable(){
     const lucro = d.faturamento - d.gasto;
     const margem = d.faturamento>0 ? (lucro/d.faturamento*100) : null;
     const roas = d.gasto>0 ? (d.faturamento/d.gasto) : null;
+    const usdIn = dayFatCur(d, monthObj) === 'USD'; // campos de faturamento deste dia estão em US$?
+    const ph = usdIn ? 'US$ 0' : 'R$ 0';
+    const usdCls = usdIn ? ' is-usd' : '';
     const fatCells = gateways.length>0
-      ? gateways.map(g=>`<td class="fin-num"><input class="day-cell-input" type="number" id="gw-${jsAttrEscape(g)}-${day}" value="${gatewayFatValue(d,g)||''}" placeholder="R$ 0" onchange="handleGatewayFatChange(${day},'${jsAttrEscape(g)}',this.value)"></td>`).join('')
-        + `<td class="fin-num fin-num-total" id="fat-total-${day}">${brl(d.faturamento)}</td>`
-      : `<td class="fin-num"><input class="day-cell-input" type="number" id="fat-${day}" value="${d.faturamento||''}" placeholder="R$ 0" onchange="handleDayChange(${day},'faturamento',this.value)"></td>`;
+      ? gateways.map(g=>`<td class="fin-num" data-label="${escA(g)}${usdIn?' (US$)':''}"><input class="day-cell-input${usdCls}" type="number" step="any" inputmode="decimal" id="gw-${jsAttrEscape(g)}-${day}" value="${usdIn ? ((d.gatewayFatUsd && d.gatewayFatUsd[g]) || '') : (gatewayFatValue(d,g)||'')}" placeholder="${ph}" onchange="handleGatewayFatChange(${day},'${jsAttrEscape(g)}',this.value)"></td>`).join('')
+        + `<td class="fin-num fin-num-total" id="fat-total-${day}" data-label="Faturamento total">${fatTotalCellInner(day, d)}</td>`
+      : `<td class="fin-num" data-label="Faturamento${usdIn?' (US$)':''}"><input class="day-cell-input${usdCls}" type="number" step="any" inputmode="decimal" id="fat-${day}" value="${usdIn ? (d.faturamentoUsd||'') : (d.faturamento||'')}" placeholder="${ph}" onchange="handleDayChange(${day},'faturamento',this.value)"><div class="fx-sub" id="fxsub-${day}">${fxSubInner(day, d, false)}</div></td>`;
     rows += `<tr data-day="${day}">
-      <td style="font-family:var(--mono);color:var(--muted);">${day}</td>
-      <td class="fin-num"><input class="day-cell-input" type="number" id="gasto-${day}" value="${d.gasto||''}" placeholder="R$ 0" onchange="handleDayChange(${day},'gasto',this.value)"></td>
-      ${taxCfg.on ? (()=>{ const t = dayMetaTax(d, taxCfg); const manual = (d.metaTax !== undefined && d.metaTax !== null && d.metaTax !== ''); return `<td class="fin-num"><input class="day-cell-input ${manual?'':'mtax-auto'}" type="number" step="0.01" id="mtax-${day}" value="${t>0 || manual ? t.toFixed(2) : ''}" placeholder="R$ 0" title="${manual?'valor ajustado por você (apague pra voltar ao automático)':'automático: '+taxCfg.rate+'% do gasto do dia — digite pra ajustar (ex.: 0 se foi CA gringa)'}" onchange="handleMetaTaxChange(${day},this.value)"></td>`; })() : ''}
-      ${taxCfg.on ? `<td class="fin-num fin-num-total" id="gtot-${day}">${brl(dayGastoTotal(d, taxCfg))}</td>` : ''}
+      <td class="fin-day" data-label="Dia" style="font-family:var(--mono);color:var(--muted);">${day}${dayIsUsd(d) ? '<span class="fx-day-badge" title="faturamento deste dia lançado em dólar">US$</span>' : ''}</td>
+      <td class="fin-num" data-label="Gasto"><input class="day-cell-input" type="number" step="any" inputmode="decimal" id="gasto-${day}" value="${d.gasto||''}" placeholder="R$ 0" onchange="handleDayChange(${day},'gasto',this.value)"></td>
+      ${taxCfg.on ? (()=>{ const t = dayMetaTax(d, taxCfg); const manual = (d.metaTax !== undefined && d.metaTax !== null && d.metaTax !== ''); return `<td class="fin-num" data-label="Imposto Meta"><input class="day-cell-input ${manual?'':'mtax-auto'}" type="number" step="0.01" inputmode="decimal" id="mtax-${day}" value="${t>0 || manual ? t.toFixed(2) : ''}" placeholder="R$ 0" title="${manual?'valor ajustado por você (apague pra voltar ao automático)':'automático: '+taxCfg.rate+'% do gasto do dia — digite pra ajustar (ex.: 0 se foi CA gringa)'}" onchange="handleMetaTaxChange(${day},this.value)"></td>`; })() : ''}
+      ${taxCfg.on ? `<td class="fin-num fin-num-total" id="gtot-${day}" data-label="Gasto total">${brl(dayGastoTotal(d, taxCfg))}</td>` : ''}
       ${fatCells}
-      <td class="fin-num ${lucro>=0?'pos':'neg'}" id="lucro-${day}">${brl(lucro)}</td>
-      ${taxCfg.on ? (()=>{ const lp = d.faturamento - dayGastoTotal(d, taxCfg); return `<td class="fin-num ${lp>=0?'pos':'neg'}" id="lucrop-${day}">${brl(lp)}</td>`; })() : ''}
-      <td class="fin-num" id="margem-${day}">${margem===null?'—':margem.toFixed(1)+'%'}</td>
-      <td class="fin-num" id="roas-${day}">${roas===null?'—':roas.toFixed(2)+'x'}</td>
+      <td class="fin-num ${lucro>=0?'pos':'neg'}" id="lucro-${day}" data-label="Lucro">${brl(lucro)}</td>
+      ${taxCfg.on ? (()=>{ const lp = d.faturamento - dayGastoTotal(d, taxCfg); return `<td class="fin-num ${lp>=0?'pos':'neg'}" id="lucrop-${day}" data-label="Lucro pós imposto">${brl(lp)}</td>`; })() : ''}
+      <td class="fin-num" id="margem-${day}" data-label="Margem">${margem===null?'—':margem.toFixed(1)+'%'}</td>
+      <td class="fin-num" id="roas-${day}" data-label="ROAS">${roas===null?'—':roas.toFixed(2)+'x'}</td>
     </tr>`;
   }
   tbody.innerHTML = rows;
   const gwManageEl = document.getElementById('gatewayManageRow');
   if(gwManageEl){
+    const curM = monthFatCur(monthObj);
+    const showFx = curM === 'USD' || fxMonthUsd(monthObj).usd > 0;
     gwManageEl.innerHTML = `
-      ${gateways.map(g=>`<span class="gw-tag">${escapeHtml(g)}</span>`).join('')}
+      <span class="gw-tags" id="gwTagsWrap">${gateways.map(g=>`<span class="gw-tag" data-id="${escA(g)}"><span class="drag-handle" title="arraste para mudar a ordem das colunas">⠿</span>${escapeHtml(g)}</span>`).join('')}</span>
       <input type="text" id="newDailyGatewayInput" placeholder="+ gateway (ex: Buckpay)" onkeydown="if(event.key==='Enter') addDailyGateway()">
       <button class="add-tool-btn" onclick="addDailyGateway()">+ adicionar</button>
       <span class="meta-tax-ctl" title="Desmarque se estiver usando CA gringa (sem imposto). Vale pro mês aberto e os próximos meses herdam.">
         <label><input type="checkbox" ${taxCfg.on?'checked':''} onchange="setMetaTaxOn(this.checked)"> Imposto do Meta</label>
         ${taxCfg.on ? `<input type="number" step="0.01" min="0" value="${taxCfg.rate}" onchange="setMetaTaxRate(this.value)" aria-label="percentual do imposto"> %` : ''}
       </span>
+      <span class="fx-seg-wrap" title="Moeda em que você digita o faturamento dos dias que ainda estão vazios. Dias já preenchidos mantêm a moeda deles.">
+        <span class="fx-seg-label">Faturamento em</span>
+        <span class="fx-seg">
+          <button type="button" class="${curM==='BRL'?'active':''}" onclick="setFatCurrency('BRL')">R$</button>
+          <button type="button" class="${curM==='USD'?'active':''}" onclick="setFatCurrency('USD')">US$</button>
+        </span>
+      </span>
+      ${showFx ? `
+      <div class="fx-widget" id="fxWidget">
+        <div class="fx-w-line">
+          <span>💵 <b>US$ 1</b> = <b class="fx-money" id="fxWRate">—</b></span>
+          <button type="button" class="fx-refresh" onclick="fxRefresh(true)" title="atualizar cotação agora">↻</button>
+          <span class="fx-w-time" id="fxWTime"></span>
+        </div>
+        <div class="fx-w-line">
+          <span class="fx-w-conv">converter <input type="number" step="any" min="0" inputmode="decimal" id="fxConvIn" placeholder="US$ 0" oninput="fxConvUpdate()"> = <b class="fx-money" id="fxConvOut">R$ 0,00</b></span>
+        </div>
+        <div class="fx-w-line fx-w-month" id="fxWMonth"></div>
+      </div>` : ''}
     `;
+    attachSortableGrid('gwTagsWrap', ids=>reorderDailyGateways(ids));
+    if(showFx){ fxEnsureTimer(); fxRefresh(false); }
   }
   updateMonthSummary();
 }
@@ -6969,6 +7359,7 @@ function updateMonthSummary(){
       Object.entries(d.gatewayFat).forEach(([g,v])=>{ gwTotals[g] = (gwTotals[g]||0) + (Number(v)||0); });
     }
   });
+  const usdTot = fxMonthUsd(monthObj);
   const lucroPre = totalFat - totalGasto;
   const imposto = Number(monthObj.imposto||0);
   const lucroReal = lucroPre - imposto;
@@ -6979,6 +7370,7 @@ function updateMonthSummary(){
     <div class="msum msum-gateway" onclick="openGatewayModal()" title="clique pra escolher o gateway do mês">
       <div class="l">Faturamento do mês</div>
       <div class="v">${brl(totalFat)}</div>
+      ${usdTot.usd > 0 ? `<div class="msum-usd">inclui <span class="fx-money">${fxUsd(usdTot.usd)}</span> lançados em dólar</div>` : ''}
       ${monthObj.gateway ? `<div class="gateway-chip">💳 ${escapeHtml(monthObj.gateway)}</div>` : `<div class="gateway-chip gateway-chip-empty">+ escolher gateway</div>`}
     </div>
     <div class="msum"><div class="l">Lucro pré-imposto</div><div class="v ${lucroPre>=0?'pos':'neg'}">${brl(lucroPre)}</div></div>
@@ -6995,6 +7387,7 @@ function updateMonthSummary(){
         + `<div class="msum msum-gw msum-gw-total"><div class="l">Soma dos gateways</div><div class="v">${brl(totalFat)}</div></div>`;
     }
   }
+  fxUpdateWidget();
   return lucroReal;
 }
 function updateImposto(value){
@@ -8011,11 +8404,351 @@ function toggleNoteCheck(el){
 function noteHighlight(){
   noteCmd('hiliteColor', 'rgba(242,169,60,0.35)');
 }
+function noteRemoveHighlight(){
+  const editor = document.getElementById('noteContentEditor');
+  if(!editor) return;
+  noteFocusEditor();
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0 || sel.isCollapsed || !editor.contains(sel.anchorNode)){
+    showToast('Selecione o trecho destacado pra tirar o destaque.', 'error');
+    return;
+  }
+  const range = sel.getRangeAt(0);
+  // trechos antigos marcados com <mark>: o fundo vem do CSS, então anulamos por estilo (sem mexer na estrutura)
+  editor.querySelectorAll('mark').forEach(m=>{
+    try{ if(range.intersectsNode(m)) m.style.backgroundColor = 'transparent'; }catch(e){}
+  });
+  try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+  document.execCommand('hiliteColor', false, 'transparent');
+  // reforço: elementos totalmente dentro da seleção que ainda tenham fundo próprio
+  editor.querySelectorAll('[style*="background"]').forEach(el=>{
+    if(el.tagName === 'MARK') return;
+    const bg = (el.style.backgroundColor || '').replace(/\s/g,'');
+    const isClear = (bg === '' || bg === 'transparent' || bg === 'rgba(0,0,0,0)');
+    let inside = false;
+    try{ inside = sel.containsNode(el, false); }catch(e){}
+    if(inside || isClear){
+      el.style.backgroundColor = '';
+      el.style.background = '';
+      if(!el.getAttribute('style')) el.removeAttribute('style');
+    }
+  });
+  onNoteContentInput();
+}
+
+// ---------- tamanho e estilo da fonte (barra de formatação) ----------
+let noteSavedRange = null;
+document.addEventListener('selectionchange', ()=>{
+  const editor = document.getElementById('noteContentEditor');
+  if(!editor) return;
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  if(editor.contains(sel.anchorNode) && editor.contains(sel.focusNode)){
+    noteSavedRange = sel.getRangeAt(0).cloneRange();
+    noteSyncToolbar();
+  }
+});
+function noteRestoreSel(){
+  const editor = document.getElementById('noteContentEditor');
+  if(!editor) return false;
+  editor.focus();
+  if(noteSavedRange){
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(noteSavedRange);
+  }
+  return true;
+}
+function noteSyncToolbar(){
+  const editor = document.getElementById('noteContentEditor');
+  const sizeEl = document.getElementById('noteFontSize');
+  const famEl = document.getElementById('noteFontFamily');
+  if(!editor || !sizeEl) return;
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0 || !sel.anchorNode) return;
+  const el = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+  if(!el || !editor.contains(el)) return;
+  const cs = window.getComputedStyle(el);
+  if(document.activeElement !== sizeEl) sizeEl.value = Math.round(parseFloat(cs.fontSize) || 14);
+  if(famEl && document.activeElement !== famEl){
+    const first = (cs.fontFamily || '').split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    const opt = Array.from(famEl.options).find(o => o.value && o.value !== '__default' && o.value.toLowerCase() === first);
+    famEl.value = opt ? opt.value : '';
+  }
+}
+function applyNoteFontSize(val){
+  const px = Math.round(Number(val));
+  const editor = document.getElementById('noteContentEditor');
+  if(!editor) return;
+  if(!(px >= 6 && px <= 200)){
+    noteSyncToolbar();
+    showToast('Use um tamanho entre 6 e 200.', 'error');
+    return;
+  }
+  noteRestoreSel();
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0 || !editor.contains(sel.anchorNode)){
+    showToast('Clique dentro da nota (ou selecione um trecho) primeiro.', 'error');
+    return;
+  }
+  if(sel.isCollapsed){
+    // sem texto selecionado: vale pro que você digitar a partir daqui (igual ao Word)
+    const p = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+    if(p && p.tagName === 'SPAN' && p !== editor && p.textContent.replace(/\u200B/g, '') === ''){
+      p.style.fontSize = px + 'px';
+    } else {
+      const span = document.createElement('span');
+      span.style.fontSize = px + 'px';
+      span.appendChild(document.createTextNode('\u200B'));
+      sel.getRangeAt(0).insertNode(span);
+      const r = document.createRange();
+      r.setStart(span.firstChild, 1);
+      r.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }
+  } else {
+    // o navegador só sabe tamanhos 1–7: aplica o 7 como "marcador" e troca pelo tamanho exato em px
+    const before = new Set(Array.from(editor.querySelectorAll('font[size="7"]')));
+    try{ document.execCommand('styleWithCSS', false, false); }catch(e){}
+    document.execCommand('fontSize', false, '7');
+    try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+    const made = [];
+    Array.from(editor.querySelectorAll('font[size="7"]')).forEach(f=>{
+      if(before.has(f)) return;
+      const span = document.createElement('span');
+      span.style.fontSize = px + 'px';
+      while(f.firstChild) span.appendChild(f.firstChild);
+      // tamanhos antigos aninhados dentro do trecho não podem sobrepor o novo
+      span.querySelectorAll('[style]').forEach(c=>{
+        if(c.style.fontSize){ c.style.fontSize = ''; if(!c.getAttribute('style')) c.removeAttribute('style'); }
+      });
+      f.parentNode.replaceChild(span, f);
+      made.push(span);
+    });
+    if(made.length){
+      const r = document.createRange();
+      r.setStartBefore(made[0]);
+      r.setEndAfter(made[made.length - 1]);
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }
+  }
+  onNoteContentInput();
+  noteSyncToolbar();
+}
+function stepNoteFontSize(delta){
+  const el = document.getElementById('noteFontSize');
+  const cur = Number(el && el.value) || 14;
+  applyNoteFontSize(cur + delta);
+}
+function applyNoteFontFamily(val){
+  const editor = document.getElementById('noteContentEditor');
+  if(!editor) return;
+  if(!val){ noteSyncToolbar(); return; }
+  noteRestoreSel();
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0 || !editor.contains(sel.anchorNode)){
+    showToast('Clique dentro da nota (ou selecione um trecho) primeiro.', 'error');
+    return;
+  }
+  let fam = val;
+  if(val === '__default'){
+    fam = (window.getComputedStyle(editor).fontFamily || 'sans-serif').split(',')[0].replace(/["']/g, '').trim();
+  }
+  try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+  document.execCommand('fontName', false, fam);
+  onNoteContentInput();
+  noteSyncToolbar();
+}
+
+// ---------- colar texto: limpa o "fundo"/cores/fontes que vêm junto da página copiada ----------
+// Ao copiar de um site, o navegador leva junto o estilo da página (fundo branco, cor, fonte, largura...),
+// e isso aparecia na nota como um bloco colorido que ia até o fim da linha. Aqui mantemos só a estrutura
+// e a ênfase básica (negrito, itálico, sublinhado, links, listas, títulos). O que é copiado de DENTRO
+// da própria nota continua colando igual (com suas cores e destaques).
+let noteInternalCopy = '';
+function noteTrackCopy(){
+  try{ noteInternalCopy = (window.getSelection().toString() || '').replace(/\s+/g, ' ').trim(); }catch(e){ noteInternalCopy = ''; }
+}
+const NOTE_PASTE_DROP = new Set(['SCRIPT','STYLE','META','LINK','TITLE','HEAD','NOSCRIPT','TEMPLATE','IFRAME','OBJECT','EMBED','CANVAS','SVG','VIDEO','AUDIO','BUTTON','INPUT','SELECT','TEXTAREA','OPTION']);
+const NOTE_PASTE_BLOCK = new Set(['P','DIV','SECTION','ARTICLE','HEADER','FOOTER','ASIDE','MAIN','NAV','FIGURE','FIGCAPTION','BLOCKQUOTE','ADDRESS','DETAILS','SUMMARY','FORM','FIELDSET','DL','DT','DD','PRE','CAPTION']);
+function noteIsBlockEl(n){ return n && n.nodeType === 1 && /^(P|H1|H2|UL|OL|LI|HR)$/.test(n.tagName); }
+function noteWrapInline(frag, tag){
+  const w = document.createElement(tag);
+  w.appendChild(frag);
+  const f = document.createDocumentFragment();
+  f.appendChild(w);
+  return f;
+}
+function noteCleanNode(n, out, inPre){
+  if(n.nodeType === 3){
+    let t = n.nodeValue;
+    if(inPre){
+      t.split('\n').forEach((line, i)=>{
+        if(i > 0) out.appendChild(document.createElement('br'));
+        if(line) out.appendChild(document.createTextNode(line));
+      });
+    } else {
+      t = t.replace(/[\s\u00a0]+/g, ' ');
+      if(t) out.appendChild(document.createTextNode(t));
+    }
+    return;
+  }
+  if(n.nodeType !== 1) return;
+  const tag = n.tagName;
+  if(NOTE_PASTE_DROP.has(tag)) return;
+  if(tag === 'BR'){ out.appendChild(document.createElement('br')); return; }
+  if(tag === 'HR'){ out.appendChild(document.createElement('hr')); return; }
+  if(tag === 'IMG'){
+    const src = n.getAttribute('src') || '';
+    if(/^(https?:|data:image\/)/i.test(src)){
+      const im = document.createElement('img');
+      im.src = src; im.style.maxWidth = '100%'; im.style.height = 'auto';
+      out.appendChild(im);
+    }
+    return;
+  }
+  const st = n.style || {};
+  const fw = String(st.fontWeight || '').toLowerCase();
+  const fwNum = parseInt(fw, 10);
+  const styleBold = (fw === 'bold' || fw === 'bolder' || fwNum >= 600);
+  const styleNormal = (fw === 'normal' || (!isNaN(fwNum) && fwNum < 600));
+  const bold = ((tag === 'B' || tag === 'STRONG') && !styleNormal) || styleBold;
+  const fs = String(st.fontStyle || '').toLowerCase();
+  const italic = (['I','EM','CITE','DFN'].includes(tag) && fs !== 'normal') || fs === 'italic' || fs === 'oblique';
+  const td = String(st.textDecorationLine || st.textDecoration || '').toLowerCase();
+  const underline = (tag === 'U' || tag === 'INS' || td.includes('underline')) && tag !== 'A';
+  const strike = (['S','STRIKE','DEL'].includes(tag) || td.includes('line-through'));
+
+  const inner = document.createDocumentFragment();
+  const childPre = inPre || tag === 'PRE';
+  Array.from(n.childNodes).forEach(ch => noteCleanNode(ch, inner, childPre));
+  let frag = inner;
+  if(bold) frag = noteWrapInline(frag, 'b');
+  if(italic) frag = noteWrapInline(frag, 'i');
+  if(underline) frag = noteWrapInline(frag, 'u');
+  if(strike) frag = noteWrapInline(frag, 's');
+
+  if(tag === 'A'){
+    const href = n.getAttribute('href') || '';
+    if(/^(https?:|mailto:|tel:)/i.test(href)){
+      const a = document.createElement('a');
+      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      a.appendChild(frag);
+      out.appendChild(a);
+    } else {
+      out.appendChild(frag);
+    }
+    return;
+  }
+  if(/^H[1-6]$/.test(tag)){
+    const h = document.createElement(tag === 'H1' ? 'h1' : 'h2');
+    h.appendChild(frag);
+    out.appendChild(h);
+    return;
+  }
+  if(tag === 'UL' || tag === 'OL'){
+    const l = document.createElement(tag.toLowerCase());
+    l.appendChild(frag);
+    out.appendChild(l);
+    return;
+  }
+  if(tag === 'LI'){
+    const li = document.createElement('li');
+    li.appendChild(frag);
+    // <li><p>…</p></li> vira só o texto (sem margem extra), com <br> entre parágrafos
+    Array.from(li.children).forEach(c=>{
+      if(c.tagName === 'P'){
+        if(c.previousSibling) li.insertBefore(document.createElement('br'), c);
+        while(c.firstChild) li.insertBefore(c.firstChild, c);
+        li.removeChild(c);
+      }
+    });
+    out.appendChild(li);
+    return;
+  }
+  if(tag === 'TD' || tag === 'TH'){
+    out.appendChild(frag);
+    out.appendChild(document.createTextNode(' '));
+    return;
+  }
+  if(tag === 'TR'){
+    const p = document.createElement('p');
+    p.appendChild(frag);
+    out.appendChild(p);
+    return;
+  }
+  if(tag === 'TABLE' || tag === 'THEAD' || tag === 'TBODY' || tag === 'TFOOT' || tag === 'COLGROUP' || tag === 'COL'){
+    out.appendChild(frag);
+    return;
+  }
+  if(NOTE_PASTE_BLOCK.has(tag)){
+    const hasBlock = Array.from(frag.childNodes).some(noteIsBlockEl);
+    if(hasBlock){
+      out.appendChild(frag);
+    } else if(frag.textContent.trim() !== '' || frag.querySelector('br,img')){
+      const p = document.createElement('p');
+      p.appendChild(frag);
+      out.appendChild(p);
+    }
+    return;
+  }
+  out.appendChild(frag); // span, font, code, mark, small... → só o conteúdo (sem cor/fundo/fonte)
+}
+function noteSanitizePaste(html){
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const root = document.createElement('div');
+  noteCleanNode(doc.body, root, false);
+  // espaços em volta de blocos e nas pontas de parágrafos/itens
+  Array.from(root.childNodes).forEach((c, i, arr)=>{
+    if(c.nodeType === 3 && c.nodeValue.trim() === ''){
+      const prev = arr[i-1], next = arr[i+1];
+      if(!prev || !next || noteIsBlockEl(prev) || noteIsBlockEl(next)) root.removeChild(c);
+    }
+  });
+  root.querySelectorAll('p,li,h1,h2').forEach(el=>{
+    const first = el.firstChild, last = el.lastChild;
+    if(first && first.nodeType === 3) first.nodeValue = first.nodeValue.replace(/^\s+/, '');
+    if(last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\s+$/, '');
+  });
+  root.querySelectorAll('p').forEach(p=>{
+    if(p.textContent.trim() === '' && !p.querySelector('br,img')) p.remove();
+  });
+  return root.innerHTML;
+}
+function noteHandlePaste(e){
+  const cd = e.clipboardData;
+  if(!cd) return;
+  const html = cd.getData('text/html');
+  if(!html) return; // texto puro: comportamento normal
+  const plain = cd.getData('text/plain') || '';
+  const plainNorm = plain.replace(/\s+/g, ' ').trim();
+  if(noteInternalCopy && plainNorm === noteInternalCopy) return; // copiado de dentro da própria nota: mantém tudo
+  e.preventDefault();
+  let clean = '';
+  try{ clean = noteSanitizePaste(html); }catch(err){ clean = ''; }
+  if(!clean.replace(/<[^>]*>/g, '').trim() && !/<(img|hr)/i.test(clean)){
+    if(plain) document.execCommand('insertText', false, plain);
+  } else {
+    document.execCommand('insertHTML', false, clean);
+  }
+  onNoteContentInput();
+}
 function toggleNoteColorMenu(ev){
   if(ev) ev.stopPropagation();
   const menu = document.getElementById('noteColorMenu');
   if(!menu) return;
   menu.classList.toggle('open');
+  // no celular a barra rola de lado (overflow), então o menu de cores precisa flutuar solto na tela
+  if(menu.classList.contains('open') && window.matchMedia('(max-width:700px)').matches && ev && ev.currentTarget){
+    const b = ev.currentTarget.getBoundingClientRect();
+    menu.style.position = 'fixed';
+    menu.style.top = (b.bottom + 6) + 'px';
+    menu.style.left = Math.max(8, Math.min(b.left, window.innerWidth - menu.offsetWidth - 8)) + 'px';
+  } else {
+    menu.style.position = ''; menu.style.top = ''; menu.style.left = '';
+  }
 }
 function applyNoteColor(color){
   noteCmd('foreColor', color);
@@ -8108,10 +8841,29 @@ function renderNoteEditor(){
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteCmd('formatBlock','H2')">Subtítulo</button>
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteCmd('formatBlock','P')">Normal</button>
       <div class="note-tb-sep"></div>
+      <select class="note-tb-select" id="noteFontFamily" title="estilo da fonte" onchange="applyNoteFontFamily(this.value)">
+        <option value="">Fonte</option>
+        <option value="__default">Padrão</option>
+        <option value="Arial" style="font-family:Arial;">Arial</option>
+        <option value="Verdana" style="font-family:Verdana;">Verdana</option>
+        <option value="Tahoma" style="font-family:Tahoma;">Tahoma</option>
+        <option value="Trebuchet MS" style="font-family:'Trebuchet MS';">Trebuchet MS</option>
+        <option value="Georgia" style="font-family:Georgia;">Georgia</option>
+        <option value="Times New Roman" style="font-family:'Times New Roman';">Times New Roman</option>
+        <option value="Courier New" style="font-family:'Courier New';">Courier New</option>
+        <option value="Comic Sans MS" style="font-family:'Comic Sans MS';">Comic Sans</option>
+      </select>
+      <div class="note-size-ctl" title="tamanho da fonte (px) — digite o número ou use − e +">
+        <button type="button" onmousedown="event.preventDefault()" onclick="stepNoteFontSize(-1)" aria-label="diminuir fonte">−</button>
+        <input type="number" id="noteFontSize" min="6" max="200" step="1" value="14" inputmode="numeric" aria-label="tamanho da fonte" onchange="applyNoteFontSize(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();applyNoteFontSize(this.value);}">
+        <button type="button" onmousedown="event.preventDefault()" onclick="stepNoteFontSize(1)" aria-label="aumentar fonte">+</button>
+      </div>
+      <div class="note-tb-sep"></div>
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteCmd('bold')"><b>N</b></button>
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteCmd('italic')"><i>I</i></button>
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteCmd('underline')"><u>S</u></button>
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteHighlight()" title="destacar">🖍 destacar</button>
+      <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteRemoveHighlight()" title="tirar o destaque do trecho selecionado">✕ tirar destaque</button>
       <div class="note-color-wrap">
         <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="toggleNoteColorMenu(event)" title="cor da fonte">🎨 cor</button>
         <div class="note-color-menu" id="noteColorMenu">
@@ -8131,7 +8883,7 @@ function renderNoteEditor(){
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteInsertLink()">🔗 link</button>
       <button type="button" class="note-tb-btn" onmousedown="event.preventDefault()" onclick="noteCmd('insertHorizontalRule')">― divisor</button>
     </div>
-    <div class="note-content-editor" id="noteContentEditor" contenteditable="true" data-placeholder="Escreva aqui..." oninput="onNoteContentInput()" onblur="linkifyEditorOnBlur()" onmouseup="noteEditorMouseUp()">${n.conteudo || ''}</div>
+    <div class="note-content-editor" id="noteContentEditor" contenteditable="true" data-placeholder="Escreva aqui..." oninput="onNoteContentInput()" onblur="linkifyEditorOnBlur()" onmouseup="noteEditorMouseUp()" onpaste="noteHandlePaste(event)" oncopy="noteTrackCopy()" oncut="noteTrackCopy()">${n.conteudo || ''}</div>
   `;
 }
 function renderNotes(){
@@ -8167,7 +8919,7 @@ function renderNotes(){
 //  3) O DOM só é reordenado de verdade UMA VEZ, no exato momento em que o usuário solta.
 // Resultado: zero jank durante o arraste, independente de quantos itens a lista tiver.
 let activeDragCleanup = null;
-function attachSortable(containerId, onReordered){
+function attachSortable(containerId, onReordered, opts){
   const container = document.getElementById(containerId);
   if(!container) return;
   // idempotência: se esse container já tem o motor de arrastar ligado nele, não liga de novo.
@@ -8250,6 +9002,7 @@ function attachSortable(containerId, onReordered){
     autoScrollRaf = requestAnimationFrame(autoScrollTick);
 
     let rafPending = false;
+    let lastX = e.clientX;
     let lastY = e.clientY;
     let scrollDelta = 0;
     const startScrollY = window.scrollY;
@@ -8260,6 +9013,7 @@ function attachSortable(containerId, onReordered){
       dragging.style.transform = `translateY(${deltaY}px) scale(1.015)`;
       const draggingCenter = rects[startIndex].top + rects[startIndex].height/2 + deltaY;
       applyShift(computeTargetIndex(draggingCenter));
+      if(opts && typeof opts.onHover === 'function'){ try{ opts.onHover(lastX, lastY, dragging); }catch(err){} }
     };
     // pointermove/pointerup/pointercancel ficam em `window`, não na alça. Assim o arraste
     // continua funcionando mesmo se o dedo/mouse escorregar pra fora do ícone ⠿ ou se
@@ -8268,12 +9022,17 @@ function attachSortable(containerId, onReordered){
     // listeners presos só na alça, que causava o card ficar "preso" no meio do arraste.
     const onMove = (ev)=>{
       if(ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+      lastX = ev.clientX;
       lastY = ev.clientY;
       pointerClientY = ev.clientY;
       if(Math.abs(ev.clientY - startY) > 2) moved = true;
       if(!rafPending){ rafPending = true; requestAnimationFrame(applyMove); }
     };
     const finish = ()=>{
+      // soltar em cima de outro destino (ex.: uma pasta de ofertas) é tratado por quem chamou
+      let handledOutside = false;
+      if(moved && opts && typeof opts.onDrop === 'function'){ try{ handledOutside = opts.onDrop(lastX, lastY, dragging) === true; }catch(err){} }
+      if(opts && typeof opts.onHoverEnd === 'function'){ try{ opts.onHoverEnd(); }catch(err){} }
       dragging.classList.remove('dragging');
       dragging.style.willChange = '';
       dragging.style.zIndex = '';
@@ -8282,7 +9041,7 @@ function attachSortable(containerId, onReordered){
       items.forEach(el=>{ if(el!==dragging){ el.style.transition = ''; el.style.transform = ''; } });
       setTimeout(()=>{ dragging.style.transition = ''; }, 200);
 
-      if(moved && currentIndex !== startIndex){
+      if(!handledOutside && moved && currentIndex !== startIndex){
         // 3) única reordenação real do DOM, feita de uma vez só
         const withoutDragging = items.filter(el=>el!==dragging);
         const insertAt = Math.max(0, Math.min(currentIndex, withoutDragging.length));
@@ -8839,7 +9598,7 @@ function reorderArray(key, ids){
 function setupDragHandlers(){
   attachSortable('urgentList', reorderTasksGroup);
   attachSortableGrid('processosList', ids=>reorderArray('processos', ids));
-  attachSortable('offersList', ids=>reorderArray('offers', ids));
+  attachSortable('offersList', ids=>reorderArray('offers', ids), offerSortOpts());
   attachSortable('costsList', ids=>reorderArray('costs', ids));
   attachSortableGrid('videosList', ids=>reorderArray('videos', ids));
   attachSortableGrid('toolsList', ids=>reorderArray('tools', ids));
