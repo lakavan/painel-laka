@@ -1587,6 +1587,10 @@
   .gw-tags{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;}
   .gw-tag{display:inline-flex;align-items:center;gap:5px;}
   .gw-tag .drag-handle{margin:0;padding:0 2px 0 0;font-size:11px;line-height:1;}
+  .gw-restore{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:var(--muted);}
+  .gw-restore-chip{background:var(--surface2);border:1px dashed var(--border);color:var(--text);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;}
+  .gw-restore-chip:hover{border-color:var(--blue);color:var(--blue-bright);}
+  .gw-restore-all{display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
   .gw-cur-btn{background:var(--surface3);border:1px solid var(--border);color:var(--muted);border-radius:5px;font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 6px;cursor:pointer;margin-left:2px;}
   .gw-cur-btn.is-usd{background:var(--blue-soft);color:var(--blue-bright);border-color:var(--blue);}
   .gw-cur-select{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 8px;font-size:12.5px;font-family:var(--mono);}
@@ -2741,6 +2745,49 @@ function simpleFatCur(d, monthObj){
   if(d.faturamentoUsd !== undefined) return 'USD';
   if(Number(d.faturamento) > 0) return 'BRL';
   return monthFatCur(monthObj);
+}
+function gwHiddenCandidates(monthObj){
+  // gateways que já existiram (em qualquer mês) mas não estão como coluna neste mês
+  const names = [];
+  const add = n=>{ n = String(n||'').trim(); if(n && !names.includes(n)) names.push(n); };
+  (state.dailyGateways || []).forEach(add);
+  Object.values(state.finance.months || {}).forEach(m=>{
+    (Array.isArray(m.gateways) ? m.gateways : []).forEach(add);
+    Object.values(m.days || {}).forEach(d=>{
+      Object.keys(d.gatewayFat || {}).forEach(add);
+      Object.keys(d.gatewayFatUsd || {}).forEach(add);
+    });
+  });
+  const shown = monthGateways(monthObj);
+  return names.filter(n => !shown.includes(n));
+}
+function gwInferCur(m, name){
+  const days = Object.values((m && m.days) || {});
+  if(days.some(d => d.gatewayFatUsd && d.gatewayFatUsd[name] !== undefined)) return 'USD';
+  if(m && m.gatewayCur && m.gatewayCur[name]) return m.gatewayCur[name];
+  if(days.some(d => Number((d.gatewayFat || {})[name]) > 0)) return 'BRL';
+  for(const mm of Object.values(state.finance.months || {})){
+    if(mm.gatewayCur && mm.gatewayCur[name]) return mm.gatewayCur[name];
+  }
+  return 'BRL';
+}
+function reactivateGateway(name){
+  const all = !!(document.getElementById('gwRestoreAll') && document.getElementById('gwRestoreAll').checked);
+  const curKey = state.finance.currentMonth;
+  const keys = all
+    ? Object.keys(state.finance.months).filter(k => k <= curKey && (k === curKey || Object.values(state.finance.months[k].days || {}).some(d => (d.gatewayFat && d.gatewayFat[name] !== undefined) || (d.gatewayFatUsd && d.gatewayFatUsd[name] !== undefined))))
+    : [curKey];
+  if(!keys.includes(curKey)) keys.push(curKey);
+  keys.forEach(k=>{
+    const m = ensureMonth(k);
+    const list = ownMonthGateways(m);
+    if(!list.includes(name)) list.push(name);
+    if(!m.gatewayCur) m.gatewayCur = {};
+    if(!m.gatewayCur[name]) m.gatewayCur[name] = gwInferCur(m, name);
+  });
+  saveState();
+  renderFinanceTable();
+  showToast(keys.length > 1 ? `Coluna "${name}" reativada em ${keys.length} meses.` : `Coluna "${name}" reativada neste mês.`);
 }
 function setGatewayCur(g, cur){
   const m = ensureMonth(state.finance.currentMonth);
@@ -7329,6 +7376,7 @@ function renderFinanceTable(){
   const gwManageEl = document.getElementById('gatewayManageRow');
   if(gwManageEl){
     const curM = monthFatCur(monthObj);
+    const hiddenGw = gwHiddenCandidates(monthObj);
     const showFx = (gateways.length>0 ? gateways.some(g=>gatewayCur(monthObj,g)==='USD') : curM === 'USD') || fxMonthUsd(monthObj).usd > 0;
     gwManageEl.innerHTML = `
       <span class="gw-tags" id="gwTagsWrap">${gateways.map(g=>`<span class="gw-tag" data-id="${escA(g)}"><span class="drag-handle" title="arraste para mudar a ordem das colunas">⠿</span>${escapeHtml(g)}<button type="button" class="gw-cur-btn ${gatewayCur(monthObj,g)==='USD'?'is-usd':''}" onclick="setGatewayCur('${jsAttrEscape(g)}','${gatewayCur(monthObj,g)==='USD'?'BRL':'USD'}')" title="moeda deste gateway neste mês — clique pra trocar">${gatewayCur(monthObj,g)==='USD'?'US$':'R$'}</button></span>`).join('')}</span>
@@ -7346,6 +7394,12 @@ function renderFinanceTable(){
           <button type="button" class="${curM==='USD'?'active':''}" onclick="setFatCurrency('USD')">US$</button>
         </span>
       </span>` : ''}
+      ${hiddenGw.length ? `
+      <div class="gw-restore">
+        <span class="gw-restore-label">Colunas ocultas — clique pra reativar:</span>
+        ${hiddenGw.map(g=>`<button type="button" class="gw-restore-chip" onclick="reactivateGateway('${jsAttrEscape(g)}')" title="reativar a coluna ${escA(g)}">↺ ${escapeHtml(g)}</button>`).join('')}
+        <label class="gw-restore-all"><input type="checkbox" id="gwRestoreAll"> também nos meses anteriores (onde houver lançamentos)</label>
+      </div>` : ''}
       ${showFx ? `
       <div class="fx-widget" id="fxWidget">
         <div class="fx-w-line">
