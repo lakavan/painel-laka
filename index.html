@@ -1587,6 +1587,9 @@
   .gw-tags{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;}
   .gw-tag{display:inline-flex;align-items:center;gap:5px;}
   .gw-tag .drag-handle{margin:0;padding:0 2px 0 0;font-size:11px;line-height:1;}
+  .gw-cur-btn{background:var(--surface3);border:1px solid var(--border);color:var(--muted);border-radius:5px;font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 6px;cursor:pointer;margin-left:2px;}
+  .gw-cur-btn.is-usd{background:var(--blue-soft);color:var(--blue-bright);border-color:var(--blue);}
+  .gw-cur-select{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 8px;font-size:12.5px;font-family:var(--mono);}
   .fx-seg-wrap{display:inline-flex;align-items:center;gap:8px;margin-left:10px;}
   .fx-seg-label{font-size:12.5px;color:var(--muted);}
   .fx-seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
@@ -2712,18 +2715,48 @@ function fxEnsureTimer(){
   }, 60000);
 }
 function monthFatCur(m){ return (m && m.fatCur === 'USD') ? 'USD' : 'BRL'; }
-function dayIsUsd(d){ return !!d && d.cur === 'USD' && Number(d.fxRate) > 0; }
+function monthGateways(m){
+  // lista de gateways do mês; meses antigos (sem lista própria) usam a lista geral antiga
+  return (m && Array.isArray(m.gateways)) ? m.gateways : (state.dailyGateways || []);
+}
+function ownMonthGateways(m){
+  // garante lista própria (copia a antiga na primeira alteração) pra mexer só neste mês
+  if(!Array.isArray(m.gateways)) m.gateways = (state.dailyGateways || []).slice();
+  return m.gateways;
+}
+function gatewayCur(m, g){
+  if(m && m.gatewayCur && (m.gatewayCur[g] === 'USD' || m.gatewayCur[g] === 'BRL')) return m.gatewayCur[g];
+  return (m && m.fatCur === 'USD') ? 'USD' : 'BRL';
+}
+function dayIsUsd(d){
+  return !!d && Number(d.fxRate) > 0 && (Object.keys(d.gatewayFatUsd || {}).length > 0 || d.faturamentoUsd !== undefined);
+}
+// moeda em que ESTE gateway aparece neste dia: a do valor já lançado, ou a configurada pro gateway no mês
+function gwEntryCur(d, g, monthObj){
+  if(d.gatewayFatUsd && d.gatewayFatUsd[g] !== undefined) return 'USD';
+  if(Number((d.gatewayFat || {})[g]) > 0) return 'BRL';
+  return gatewayCur(monthObj, g);
+}
+function simpleFatCur(d, monthObj){
+  if(d.faturamentoUsd !== undefined) return 'USD';
+  if(Number(d.faturamento) > 0) return 'BRL';
+  return monthFatCur(monthObj);
+}
+function setGatewayCur(g, cur){
+  const m = ensureMonth(state.finance.currentMonth);
+  if(!m.gatewayCur) m.gatewayCur = {};
+  m.gatewayCur[g] = (cur === 'USD') ? 'USD' : 'BRL';
+  saveState();
+  renderFinanceTable();
+  if(cur === 'USD'){ fxEnsureTimer(); fxRefresh(true); }
+}
 function dayHasFat(d){
   if(!d) return false;
   if(Number(d.faturamento) > 0) return true;
   return Object.values(d.gatewayFat || {}).some(v => Number(v) > 0);
 }
 // moeda em que os campos de faturamento do dia aparecem: a do próprio dia (se já tem valor) ou a padrão do mês
-function dayFatCur(d, monthObj){
-  if(dayIsUsd(d)) return 'USD';
-  if(dayHasFat(d)) return 'BRL';
-  return monthFatCur(monthObj);
-}
+function dayFatCur(d, monthObj){ return simpleFatCur(d, monthObj); }
 function dayUsdTotal(d){
   if(!dayIsUsd(d)) return 0;
   let s = Object.values(d.gatewayFatUsd || {}).reduce((a,v)=> a + (Number(v)||0), 0);
@@ -6987,7 +7020,11 @@ function ensureMonth(key){
     // mês novo herda a configuração do imposto do Meta do mês anterior (ex.: continua sem a coluna se você usa CA gringa)
     const prev = state.finance.months[shiftMonthKey(key, -1)];
     if(prev && prev.metaTax) state.finance.months[key].metaTax = { on: prev.metaTax.on !== false, rate: prev.metaTax.rate != null ? Number(prev.metaTax.rate) : 12 };
-    if(prev && prev.fatCur === 'USD') state.finance.months[key].fatCur = 'USD'; // mês novo continua na moeda do mês anterior
+    if(prev && prev.fatCur === 'USD') state.finance.months[key].fatCur = 'USD';
+    if(prev){ // mês novo começa com os mesmos gateways (e moedas) do mês anterior, mas a partir daí cada mês é independente
+      state.finance.months[key].gateways = monthGateways(prev).slice();
+      state.finance.months[key].gatewayCur = Object.assign({}, prev.gatewayCur || {});
+    }
   }
   return state.finance.months[key];
 }
@@ -7064,8 +7101,14 @@ function recalcDayFaturamento(d){
 }
 // ---- faturamento em US$: ajudantes ----
 function normalizeDayCur(d){
-  // dia ficou sem faturamento → libera pra receber lançamento em qualquer moeda de novo
-  if(!dayHasFat(d)){ delete d.cur; delete d.fxRate; delete d.gatewayFatUsd; delete d.faturamentoUsd; }
+  // sem nenhum valor em dólar no dia → limpa cotação e registros de US$
+  if(d.gatewayFatUsd){
+    Object.keys(d.gatewayFatUsd).forEach(g=>{ if(!(Number(d.gatewayFatUsd[g]) > 0)) delete d.gatewayFatUsd[g]; });
+    if(Object.keys(d.gatewayFatUsd).length === 0) delete d.gatewayFatUsd;
+  }
+  if(!(Number(d.faturamentoUsd) > 0)) delete d.faturamentoUsd;
+  if(!d.gatewayFatUsd && d.faturamentoUsd === undefined){ delete d.fxRate; delete d.cur; }
+  else d.cur = 'USD';
 }
 function recomputeDayUsd(d){
   // recalcula o R$ do dia a partir do US$ lançado e da cotação do dia
@@ -7077,13 +7120,12 @@ function recomputeDayUsd(d){
 }
 function fxApplyDayRate(d){
   // trava a cotação do dia no primeiro lançamento em US$ (depois dá pra ajustar no campo "cot.")
-  if(d.cur === 'USD' && Number(d.fxRate) > 0) return true;
+  if(Number(d.fxRate) > 0) return true;
   if(!(fxLive.rate > 0)){
     showToast('A cotação do dólar ainda não carregou. Espere um instante (ou confira a internet) e digite de novo.', 'error');
     fxRefresh(true);
     return false;
   }
-  d.cur = 'USD';
   d.fxRate = fxLive.rate;
   return true;
 }
@@ -7114,11 +7156,13 @@ function handleGatewayFatChange(day, gatewayName, value){
   const d = getDay(monthObj, day);
   if(!d.gatewayFat) d.gatewayFat = {};
   const v = Number(value) || 0;
-  if(dayFatCur(d, monthObj) === 'USD'){
-    if(!dayIsUsd(d) && v === 0) return; // nada pra converter
+  if(gwEntryCur(d, gatewayName, monthObj) === 'USD'){
+    const had = d.gatewayFatUsd && d.gatewayFatUsd[gatewayName] !== undefined;
+    if(!had && v === 0) return; // nada pra converter
     if(!fxApplyDayRate(d)){ renderFinanceTable(); return; }
     if(!d.gatewayFatUsd) d.gatewayFatUsd = {};
     d.gatewayFatUsd[gatewayName] = v;
+    if(v === 0){ delete d.gatewayFatUsd[gatewayName]; d.gatewayFat[gatewayName] = 0; }
     recomputeDayUsd(d);
   } else {
     d.gatewayFat[gatewayName] = v;
@@ -7132,8 +7176,8 @@ function handleSimpleFatChange(day, value){
   const monthObj = ensureMonth(state.finance.currentMonth);
   const d = getDay(monthObj, day);
   const v = Number(value) || 0;
-  if(dayFatCur(d, monthObj) === 'USD'){
-    if(!dayIsUsd(d) && v === 0) return;
+  if(simpleFatCur(d, monthObj) === 'USD'){
+    if(d.faturamentoUsd === undefined && v === 0) return;
     if(!fxApplyDayRate(d)){ renderFinanceTable(); return; }
     d.faturamentoUsd = v;
     recomputeDayUsd(d);
@@ -7154,9 +7198,10 @@ function handleDayFxRate(day, value){
   afterFatEdit(day, d);
 }
 function reorderDailyGateways(ids){
-  const cur = state.dailyGateways || [];
+  const m = ensureMonth(state.finance.currentMonth);
+  const cur = monthGateways(m);
   if(ids.length !== cur.length || ids.some(g => !cur.includes(g))){ renderFinanceTable(); return; }
-  state.dailyGateways = ids.slice();
+  m.gateways = ids.slice();
   saveState();
   renderFinanceTable();
 }
@@ -7164,15 +7209,21 @@ function addDailyGateway(){
   const input = document.getElementById('newDailyGatewayInput');
   const name = input.value.trim();
   if(!name) return;
-  if(!state.dailyGateways) state.dailyGateways = [];
-  if(!state.dailyGateways.includes(name)) state.dailyGateways.push(name);
+  const curSel = document.getElementById('newDailyGatewayCur');
+  const m = ensureMonth(state.finance.currentMonth);
+  const list = ownMonthGateways(m);
+  if(!list.includes(name)) list.push(name);
+  if(!m.gatewayCur) m.gatewayCur = {};
+  m.gatewayCur[name] = (curSel && curSel.value === 'USD') ? 'USD' : 'BRL';
   input.value = '';
   saveState();
   renderFinanceTable();
 }
 function removeDailyGateway(name){
-  openConfirmModal(`Parar de acompanhar "${name}" separadamente? Os valores já lançados continuam somados no faturamento total, só a coluna some da tabela.`, ()=>{
-    state.dailyGateways = (state.dailyGateways||[]).filter(g=>g!==name);
+  openConfirmModal(`Parar de acompanhar "${name}" separadamente só neste mês? Os valores já lançados continuam somados no faturamento total e os outros meses não mudam — só a coluna some daqui.`, ()=>{
+    const m = ensureMonth(state.finance.currentMonth);
+    m.gateways = ownMonthGateways(m).filter(g => g !== name);
+    if(m.gatewayCur) delete m.gatewayCur[name];
     saveState();
     renderFinanceTable();
   });
@@ -7232,7 +7283,7 @@ function renderFinanceTable(){
   const monthObj = ensureMonth(key);
   document.getElementById('monthLabel').innerText = monthLabel(key);
   const totalDays = daysInMonth(key);
-  const gateways = state.dailyGateways || [];
+  const gateways = monthGateways(monthObj);
   const taxCfg = metaTaxCfg(monthObj);
   const theadRow = document.getElementById('finTableHeadRow');
   if(theadRow){
@@ -7254,13 +7305,14 @@ function renderFinanceTable(){
     const lucro = d.faturamento - d.gasto;
     const margem = d.faturamento>0 ? (lucro/d.faturamento*100) : null;
     const roas = d.gasto>0 ? (d.faturamento/d.gasto) : null;
-    const usdIn = dayFatCur(d, monthObj) === 'USD'; // campos de faturamento deste dia estão em US$?
-    const ph = usdIn ? 'US$ 0' : 'R$ 0';
-    const usdCls = usdIn ? ' is-usd' : '';
+    const simpleUsd = simpleFatCur(d, monthObj) === 'USD';
     const fatCells = gateways.length>0
-      ? gateways.map(g=>`<td class="fin-num" data-label="${escA(g)}${usdIn?' (US$)':''}"><input class="day-cell-input${usdCls}" type="number" step="any" inputmode="decimal" id="gw-${jsAttrEscape(g)}-${day}" value="${usdIn ? ((d.gatewayFatUsd && d.gatewayFatUsd[g]) || '') : (gatewayFatValue(d,g)||'')}" placeholder="${ph}" onchange="handleGatewayFatChange(${day},'${jsAttrEscape(g)}',this.value)"></td>`).join('')
+      ? gateways.map(g=>{
+          const gu = gwEntryCur(d, g, monthObj) === 'USD';
+          return `<td class="fin-num" data-label="${escA(g)}${gu?' (US$)':''}"><input class="day-cell-input${gu?' is-usd':''}" type="number" step="any" inputmode="decimal" id="gw-${jsAttrEscape(g)}-${day}" value="${gu ? ((d.gatewayFatUsd && d.gatewayFatUsd[g]) || '') : (gatewayFatValue(d,g)||'')}" placeholder="${gu?'US$ 0':'R$ 0'}" onchange="handleGatewayFatChange(${day},'${jsAttrEscape(g)}',this.value)"></td>`;
+        }).join('')
         + `<td class="fin-num fin-num-total" id="fat-total-${day}" data-label="Faturamento total">${fatTotalCellInner(day, d)}</td>`
-      : `<td class="fin-num" data-label="Faturamento${usdIn?' (US$)':''}"><input class="day-cell-input${usdCls}" type="number" step="any" inputmode="decimal" id="fat-${day}" value="${usdIn ? (d.faturamentoUsd||'') : (d.faturamento||'')}" placeholder="${ph}" onchange="handleDayChange(${day},'faturamento',this.value)"><div class="fx-sub" id="fxsub-${day}">${fxSubInner(day, d, false)}</div></td>`;
+      : `<td class="fin-num" data-label="Faturamento${simpleUsd?' (US$)':''}"><input class="day-cell-input${simpleUsd?' is-usd':''}" type="number" step="any" inputmode="decimal" id="fat-${day}" value="${simpleUsd ? (d.faturamentoUsd||'') : (d.faturamento||'')}" placeholder="${simpleUsd?'US$ 0':'R$ 0'}" onchange="handleDayChange(${day},'faturamento',this.value)"><div class="fx-sub" id="fxsub-${day}">${fxSubInner(day, d, false)}</div></td>`;
     rows += `<tr data-day="${day}">
       <td class="fin-day" data-label="Dia" style="font-family:var(--mono);color:var(--muted);">${day}${dayIsUsd(d) ? '<span class="fx-day-badge" title="faturamento deste dia lançado em dólar">US$</span>' : ''}</td>
       <td class="fin-num" data-label="Gasto"><input class="day-cell-input" type="number" step="any" inputmode="decimal" id="gasto-${day}" value="${d.gasto||''}" placeholder="R$ 0" onchange="handleDayChange(${day},'gasto',this.value)"></td>
@@ -7277,22 +7329,23 @@ function renderFinanceTable(){
   const gwManageEl = document.getElementById('gatewayManageRow');
   if(gwManageEl){
     const curM = monthFatCur(monthObj);
-    const showFx = curM === 'USD' || fxMonthUsd(monthObj).usd > 0;
+    const showFx = (gateways.length>0 ? gateways.some(g=>gatewayCur(monthObj,g)==='USD') : curM === 'USD') || fxMonthUsd(monthObj).usd > 0;
     gwManageEl.innerHTML = `
-      <span class="gw-tags" id="gwTagsWrap">${gateways.map(g=>`<span class="gw-tag" data-id="${escA(g)}"><span class="drag-handle" title="arraste para mudar a ordem das colunas">⠿</span>${escapeHtml(g)}</span>`).join('')}</span>
+      <span class="gw-tags" id="gwTagsWrap">${gateways.map(g=>`<span class="gw-tag" data-id="${escA(g)}"><span class="drag-handle" title="arraste para mudar a ordem das colunas">⠿</span>${escapeHtml(g)}<button type="button" class="gw-cur-btn ${gatewayCur(monthObj,g)==='USD'?'is-usd':''}" onclick="setGatewayCur('${jsAttrEscape(g)}','${gatewayCur(monthObj,g)==='USD'?'BRL':'USD'}')" title="moeda deste gateway neste mês — clique pra trocar">${gatewayCur(monthObj,g)==='USD'?'US$':'R$'}</button></span>`).join('')}</span>
       <input type="text" id="newDailyGatewayInput" placeholder="+ gateway (ex: Buckpay)" onkeydown="if(event.key==='Enter') addDailyGateway()">
+      <select id="newDailyGatewayCur" class="gw-cur-select" title="moeda em que você recebe nesse gateway"><option value="BRL">R$</option><option value="USD">US$</option></select>
       <button class="add-tool-btn" onclick="addDailyGateway()">+ adicionar</button>
       <span class="meta-tax-ctl" title="Desmarque se estiver usando CA gringa (sem imposto). Vale pro mês aberto e os próximos meses herdam.">
         <label><input type="checkbox" ${taxCfg.on?'checked':''} onchange="setMetaTaxOn(this.checked)"> Imposto do Meta</label>
         ${taxCfg.on ? `<input type="number" step="0.01" min="0" value="${taxCfg.rate}" onchange="setMetaTaxRate(this.value)" aria-label="percentual do imposto"> %` : ''}
       </span>
-      <span class="fx-seg-wrap" title="Moeda em que você digita o faturamento dos dias que ainda estão vazios. Dias já preenchidos mantêm a moeda deles.">
+      ${gateways.length===0 ? `<span class="fx-seg-wrap" title="Moeda em que você digita o faturamento dos dias que ainda estão vazios. Dias já preenchidos mantêm a moeda deles.">
         <span class="fx-seg-label">Faturamento em</span>
         <span class="fx-seg">
           <button type="button" class="${curM==='BRL'?'active':''}" onclick="setFatCurrency('BRL')">R$</button>
           <button type="button" class="${curM==='USD'?'active':''}" onclick="setFatCurrency('USD')">US$</button>
         </span>
-      </span>
+      </span>` : ''}
       ${showFx ? `
       <div class="fx-widget" id="fxWidget">
         <div class="fx-w-line">
@@ -7351,7 +7404,7 @@ function updateMonthSummary(){
   let totalGasto=0, totalFat=0, totalMetaTax=0;
   const taxCfgM = metaTaxCfg(monthObj);
   const gwTotals = {};
-  (state.dailyGateways||[]).forEach(g=> gwTotals[g] = 0);
+  monthGateways(monthObj).forEach(g=> gwTotals[g] = 0);
   Object.values(monthObj.days).forEach(d=>{
     totalGasto += Number(d.gasto||0); totalFat += Number(d.faturamento||0);
     totalMetaTax += dayMetaTax(d, taxCfgM);
