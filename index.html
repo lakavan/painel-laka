@@ -1671,13 +1671,13 @@
   .fn-group-title .cnt{font-family:var(--mono);font-size:10.5px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:1px 8px;letter-spacing:0.4px;}
   .fn-mini-add{background:none;border:1px dashed var(--border-strong);color:var(--muted);font-family:var(--sans);font-size:12px;font-weight:600;border-radius:8px;padding:6px 11px;cursor:pointer;transition:all .15s;}
   .fn-mini-add:hover{border-color:var(--blue);color:var(--blue-bright);background:var(--blue-soft);}
-  .fn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+  .fn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;}
   .fn-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;transition:border-color .15s, transform .15s;}
   .fn-card:hover{border-color:var(--blue);transform:translateY(-1px);}
   .fn-card.paused{opacity:.62;}
   .fn-card-head{display:flex;align-items:center;gap:8px;}
   .fn-card-name{flex:1;font-family:var(--display);font-weight:700;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  .fn-card-prev{height:86px;background:var(--bg);border:1px solid var(--border);border-radius:9px;margin:11px 0 10px;overflow:hidden;}
+  .fn-card-prev{height:140px;background:var(--bg);border:1px solid var(--border);border-radius:9px;margin:11px 0 10px;overflow:hidden;}
   .fn-card-prev svg{width:100%;height:100%;display:block;}
   .fn-card-meta{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--muted);}
   .fn-card-meta .ok{color:var(--ok);} .fn-card-meta .off{color:var(--muted2);}
@@ -1707,7 +1707,7 @@
   .fn-zoom button:hover{color:var(--text);background:var(--surface3);}
   .fn-zoom span{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:42px;text-align:center;}
 
-  .fn-scroll{position:relative;overflow:auto;height:max(520px,66vh);border:1px solid var(--border);border-radius:var(--radius-lg);background-color:var(--bg);background-image:radial-gradient(circle,rgba(255,255,255,0.07) 1px,transparent 1.2px);background-size:22px 22px;background-attachment:local;}
+  .fn-scroll{position:relative;overflow:auto;height:max(820px,90vh);border:1px solid var(--border);border-radius:var(--radius-lg);background-color:var(--bg);background-image:radial-gradient(circle,rgba(255,255,255,0.07) 1px,transparent 1.2px);background-size:22px 22px;background-attachment:local;}
   .fn-sizer{position:relative;}
   .fn-world{position:absolute;left:0;top:0;transform-origin:0 0;}
   .fn-edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1;}
@@ -1724,19 +1724,18 @@
   .fn-empty-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted2);font-size:13px;pointer-events:none;padding:30px;z-index:0;}
   .fn-empty-hint b{display:block;font-family:var(--display);color:var(--muted);font-size:15px;margin-bottom:4px;}
 
-  .fn-node{--c:var(--blue);--cl:rgba(59,130,246,0.5);--cs:var(--blue-soft);position:absolute;width:190px;background:var(--surface);border:1px solid var(--cl);border-radius:14px;padding:10px;box-shadow:0 8px 24px -10px rgba(0,0,0,0.7), 0 0 0 1px var(--cs);user-select:none;-webkit-user-select:none;transition:box-shadow .15s,border-color .15s;}
+  .fn-node{--c:var(--blue);--cl:rgba(59,130,246,0.5);--cs:var(--blue-soft);position:absolute;width:220px;background:var(--surface);border:1px solid var(--cl);border-radius:14px;padding:12px;box-shadow:0 8px 24px -10px rgba(0,0,0,0.7), 0 0 0 1px var(--cs);user-select:none;-webkit-user-select:none;transition:box-shadow .15s,border-color .15s;}
   .fn-node:hover{border-color:var(--c);}
-  .fn-node.t-checkout,.fn-node.t-upsell,.fn-node.t-obrigado{--c:var(--green);--cl:rgba(34,197,94,0.5);--cs:var(--green-soft);}
+  .fn-node.t-checkout,.fn-node.t-upsell,.fn-node.t-obrigado,.fn-node.t-recorrencia,.fn-node.t-orderbump{--c:var(--green);--cl:rgba(34,197,94,0.5);--cs:var(--green-soft);}
   .fn-node.t-downsell{--c:var(--warn);--cl:rgba(242,169,60,0.55);--cs:rgba(242,169,60,0.12);}
   .fn-node.t-backredirect,.fn-node.t-trafego{--c:var(--muted);--cl:var(--border-strong);--cs:rgba(255,255,255,0.03);}
-  .fn-node.t-backredirect{border-style:dashed;}
   .fn-node.dragging{z-index:30;cursor:grabbing;box-shadow:0 18px 40px -12px rgba(0,0,0,0.85), 0 0 0 2px var(--c);}
   .fn-node.drop-target{box-shadow:0 0 0 2px var(--green), 0 0 24px rgba(34,197,94,0.35);}
   .fn-node.flash{animation:fnFlash 1.1s ease;}
   @keyframes fnFlash{0%{box-shadow:0 0 0 3px var(--blue-bright),0 0 30px rgba(59,130,246,0.6);}100%{box-shadow:0 8px 24px -10px rgba(0,0,0,0.7), 0 0 0 1px var(--cs);}}
   .fn-node.inactive .fn-node-body{opacity:.42;filter:grayscale(.6);}
   .fn-node-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:9px;}
-  .fn-chip{display:inline-flex;align-items:center;gap:5px;max-width:128px;background:var(--cs);border:1px solid var(--cl);color:var(--c);font-family:var(--display);font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px 3px 6px;cursor:grab;touch-action:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fn-chip{display:inline-flex;align-items:center;gap:5px;max-width:170px;background:var(--cs);border:1px solid var(--cl);color:var(--c);font-family:var(--display);font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px 3px 6px;cursor:grab;touch-action:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .fn-chip .fn-grip{font-size:12px;opacity:.7;flex-shrink:0;}
   .fn-head-r{display:flex;align-items:center;gap:6px;}
   .fn-note{font-size:11px;opacity:.8;cursor:help;}
@@ -1745,11 +1744,14 @@
   .fn-switch.on{background:var(--green);border-color:var(--green);}
   .fn-switch.on::after{transform:translateX(13px);background:#fff;}
   .fn-node-body{text-align:center;transition:opacity .15s;}
-  .fn-ico{width:100%;height:64px;border-radius:10px;background:linear-gradient(145deg,var(--cs),rgba(255,255,255,0.02));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:9px;}
-  .fn-title{font-family:var(--display);font-weight:700;font-size:13.5px;line-height:1.25;word-break:break-word;border-radius:5px;padding:1px 3px;}
-  .fn-sub{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.3;word-break:break-word;border-radius:5px;padding:1px 3px;min-height:15px;}
+  .fn-ico{width:100%;height:84px;border-radius:10px;background:linear-gradient(145deg,var(--cs),rgba(255,255,255,0.02));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:10px;transition:border-color .15s;}
+  .fn-node:not(.t-trafego) .fn-ico{cursor:pointer;}
+  .fn-node:not(.t-trafego) .fn-ico:hover{border-color:var(--c);}
+  .fn-preview .fn-ico{cursor:inherit !important;}
+  .fn-title{font-family:var(--display);font-weight:700;font-size:15px;line-height:1.25;word-break:break-word;border-radius:5px;padding:1px 3px;}
+  .fn-sub{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.3;word-break:break-word;border-radius:5px;padding:1px 3px;min-height:15px;}
   .fn-title.editing,.fn-sub.editing{background:var(--bg);outline:1px solid var(--blue);user-select:text;-webkit-user-select:text;cursor:text;}
-  .fn-url{font-family:var(--mono);font-size:10px;color:var(--blue-bright);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .fn-url{font-family:var(--mono);font-size:11px;color:var(--blue-bright);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .fn-url.empty{color:var(--muted2);font-style:italic;font-family:var(--sans);}
   .fn-row{display:flex;align-items:center;gap:9px;text-align:left;}
   .fn-row .fn-ico{width:38px;height:38px;font-size:19px;margin:0;flex-shrink:0;}
@@ -1758,16 +1760,18 @@
   .fn-src{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:6px 9px;font-size:12px;font-weight:600;text-align:left;}
   .fn-src span{font-size:14px;width:18px;text-align:center;flex-shrink:0;}
   .fn-src.empty{color:var(--muted2);font-style:italic;font-weight:400;}
-  .fn-actions{display:flex;gap:5px;margin-top:10px;}
-  .fn-act{flex:1;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:all .15s;}
+  .fn-actions{display:flex;flex-direction:column;gap:6px;margin-top:11px;}
+  .fn-act-row{display:flex;gap:5px;}
+  .fn-act{flex:1;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:all .15s;}
   .fn-act svg{width:14px;height:14px;}
   .fn-act:hover{border-color:var(--blue);color:var(--blue-bright);}
   .fn-act.has-link{background:var(--blue-soft);border-color:rgba(59,130,246,0.5);color:var(--blue-bright);}
-  .fn-port{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--surface);border:2px solid var(--c);z-index:3;transition:transform .12s,background .12s;}
+  .fn-port{position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;cursor:crosshair;touch-action:none;border-radius:50%;background:var(--surface);border:2px solid var(--c);z-index:3;transition:transform .12s,background .12s;}
   .fn-port::before{content:'';position:absolute;inset:-9px;}
-  .fn-port.in{left:-8px;}
-  .fn-port.out{right:-8px;cursor:crosshair;touch-action:none;}
-  .fn-port.out:hover{background:var(--c);transform:scale(1.3);}
+  .fn-port.l{left:-9px;}
+  .fn-port.r{right:-9px;}
+  .fn-port:hover{background:var(--c);transform:scale(1.3);}
+  .fn-port.hot{background:var(--green);border-color:var(--green);transform:scale(1.55);box-shadow:0 0 0 4px rgba(34,197,94,0.25);}
   .fn-connecting .fn-node:not(.t-trafego):hover{border-color:var(--green);}
   .fn-preview .fn-port,.fn-preview .fn-actions,.fn-preview .fn-switch,.fn-preview .fn-grip{display:none;}
   .fn-preview .fn-chip{cursor:pointer;touch-action:auto;}
@@ -1798,6 +1802,34 @@
   .fn-form .full{grid-column:1/-1;}
   .fn-form input[type=text],.fn-form select,.fn-form textarea{width:100%;min-width:0;}
   .fn-form textarea{min-height:64px;}
+
+  /* botão "Abrir página" dentro de cada página do funil */
+  .fn-open{width:100%;height:32px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-family:var(--sans);font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 1px 8px rgba(59,130,246,0.35);transition:background .15s,box-shadow .15s,transform .1s;}
+  .fn-open:hover{background:#2563eb;border-color:#2563eb;box-shadow:0 2px 12px rgba(59,130,246,0.55);}
+  .fn-open:active{transform:translateY(1px);}
+  .fn-open.no-link{background:transparent;color:var(--blue-bright);border-style:dashed;box-shadow:none;}
+  .fn-open.no-link:hover{background:var(--blue-soft);}
+  .fn-open-inline{flex-shrink:0;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:8px;padding:0 14px;font-family:var(--sans);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .fn-open-inline:hover{background:#2563eb;}
+
+  /* seletor de emojis (ícones das páginas do funil) */
+  .fn-emoji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin-top:4px;}
+  .fn-emoji-opt{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 4px 5px;cursor:pointer;color:var(--text);font-family:var(--sans);transition:all .12s;}
+  .fn-emoji-opt span{font-size:24px;line-height:1.1;}
+  .fn-emoji-opt small{font-size:10.5px;color:var(--muted);line-height:1.15;text-align:center;}
+  .fn-emoji-opt:hover{border-color:var(--blue);background:var(--blue-soft);transform:translateY(-1px);}
+  .fn-emoji-opt.sel{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 1px var(--blue);}
+  .fn-emoji-opt.sel small{color:var(--blue-bright);}
+  .fn-emoji-custom{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;color:var(--muted);}
+  .fn-form .fn-emoji-custom input[type=text]{width:90px;flex:none;text-align:center;}
+  .fn-menu.fn-emoji-menu{width:min(400px,calc(100vw - 16px));max-height:62vh;overflow:auto;padding:10px;}
+  .fn-emoji-menu-title{font-family:var(--mono);font-size:10px;letter-spacing:1.2px;color:var(--muted2);text-transform:uppercase;margin:0 2px 8px;}
+
+  /* funis dentro da aba Produtos */
+  .funis-section{margin-top:0;}
+  .funis-section .panel-head{margin-bottom:12px;}
+  .funis-section #funisEditor.fn-full{position:fixed;inset:0;z-index:95;background:var(--bg);padding:16px 20px;overflow:auto;display:flex;flex-direction:column;}
+  .funis-section #funisEditor.fn-full .fn-scroll{height:auto;flex:1;min-height:420px;}
   .fn-form-check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;}
   .fn-modal-actions{display:flex;gap:10px;margin-top:16px;align-items:center;}
   .fn-modal-actions .spacer{flex:1;}
@@ -2271,6 +2303,101 @@
           </div>
         </div>
 
+        <div class="panel funis-section" id="funisPanel">
+
+          <!-- LISTA DE FUNIS DO PRODUTO -->
+          <div id="funisListWrap">
+            <div class="panel-head">
+              <h2><span class="sub">estrutura de páginas desta oferta — monte, conecte e abra cada página</span>Funis <span class="funnel-links-count" id="funisCount"></span></h2>
+              <button class="funnel-add-btn" id="newFunilToggleBtn" onclick="toggleNewFunilForm(true)">+ Criar novo funil</button>
+            </div>
+
+            <div class="add-form" id="newFunilRow">
+              <div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+                  <div>
+                    <label class="field-label">nome do funil</label>
+                    <input type="text" id="newFunilNome" placeholder="ex: Funil principal — Curso X" style="width:100%;" onkeydown="if(event.key==='Enter')addFunil()">
+                  </div>
+                  <div>
+                    <label class="field-label">produto / oferta principal</label>
+                    <select id="newFunilProduto" style="width:100%;"></select>
+                  </div>
+                  <div>
+                    <label class="field-label">começar com</label>
+                    <select id="newFunilModelo" style="width:100%;">
+                      <option value="modelo">modelo completo (presell → vendas → checkout → upsell/downsell → obrigado)</option>
+                      <option value="branco">funil em branco</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="add-row">
+                  <button class="add" onclick="addFunil()">criar funil</button>
+                  <button class="add-cost-cancel-btn" onclick="toggleNewFunilForm(false)">cancelar</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="funisGrid" style="margin-top:6px;"></div>
+          </div>
+
+          <!-- EDITOR VISUAL DO FUNIL -->
+          <div id="funisEditor" style="display:none;">
+            <div class="fn-head">
+              <button class="back-btn" onclick="closeFunil()">← voltar aos funis</button>
+              <div class="fn-name-wrap">
+                <input type="text" id="fnNome" class="fn-name-input" placeholder="nome do funil" onchange="fnRenameFunil(this.value)">
+                <div class="fn-name-sub">Monte e organize o funil arrastando as páginas e conectando as etapas.</div>
+              </div>
+              <select id="fnProduto" onchange="fnSetProduto(this.value)" title="produto / oferta deste funil"></select>
+              <button class="fn-save-btn" onclick="fnSaveNow()">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Salvar funil
+              </button>
+            </div>
+
+            <div class="fn-toolbar" id="fnToolbar">
+              <span class="lbl">adicionar página</span>
+              <span id="fnPalette" style="display:contents;"></span>
+              <span class="grow"></span>
+              <button class="fn-tool-btn" id="fnImportBtn" onclick="fnImportProductLinks()" title="cria uma página no funil pra cada link cadastrado em Links do funil">⬇ importar links do produto</button>
+              <button class="fn-tool-btn" onclick="fnAutoLayout()" title="reorganiza as páginas em colunas automaticamente">✨ organizar</button>
+              <button class="fn-tool-btn" id="fnFullBtn" onclick="fnToggleFull()" title="abre o funil em tela cheia (Esc pra sair)">⛶ tela cheia</button>
+              <div class="fn-zoom">
+                <button onclick="fnZoom(-0.1)" title="diminuir zoom">−</button>
+                <span id="fnZoomLabel">100%</span>
+                <button onclick="fnZoom(0.1)" title="aumentar zoom">+</button>
+                <button onclick="fnFit()" title="ajustar tudo na tela" style="font-size:12px;width:34px;">⤢</button>
+              </div>
+            </div>
+
+            <div class="fn-scroll" id="fnScroll">
+              <div class="fn-sizer" id="fnSizer">
+                <div class="fn-world" id="fnWorld">
+                  <svg class="fn-edges" id="fnEdges" xmlns="http://www.w3.org/2000/svg"></svg>
+                  <div class="fn-nodes" id="fnNodes"></div>
+                  <div class="fn-edge-tools" id="fnEdgeTools"></div>
+                </div>
+              </div>
+              <div class="fn-empty-hint" id="fnEmptyHint" style="display:none;"><div><b>Funil vazio</b>Use os botões “+ adicionar página” acima pra começar a montar a estrutura.</div></div>
+            </div>
+            <div class="fn-hint" id="fnHint"></div>
+
+            <div class="fn-stats">
+              <div class="stat"><div class="ico">📄</div><div><div class="l">total de páginas</div><div class="n" id="fnStatTotal">0</div></div></div>
+              <div class="stat ok"><div class="ico">✓</div><div><div class="l">funil ativo</div><button class="fn-ativo-btn" id="fnStatAtivo" onclick="fnToggleFunilAtivo()">Sim</button></div></div>
+              <div class="stat info"><div class="ico">📈</div><div><div class="l">taxa de conversão (você informa)</div><input type="text" id="fnConversao" placeholder="ex: 8,7%" oninput="fnSetConversao(this.value)"></div></div>
+              <div class="grow"></div>
+              <div class="fn-bottom-actions">
+                <button id="fnPreviewBtn" onclick="fnTogglePreview()">👁 Visualizar funil</button>
+                <button onclick="fnDuplicateFunil()">⧉ Duplicar funil</button>
+                <button class="danger" onclick="fnDeleteFunil()">🗑 Excluir funil</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
         <div class="panel" id="funnelMetricsPanel">
           <div class="panel-head">
             <h2><span class="sub">do clique no anúncio até o upsell — crie um funil por período, criativo ou página e ajuste as etapas como quiser</span>Conversão do funil <span class="funnel-links-count" id="funnelMetricsCount"></span></h2>
@@ -2333,102 +2460,6 @@
         <div class="empty-block-title">Nenhum produto selecionado ainda</div>
         <div class="empty-block-sub">Cria um produto acima ou seleciona um existente pra começar a montar o funil de mensagens.</div>
       </div>
-    </div>
-
-    <div class="tab-view" id="funisView">
-
-      <!-- LISTA DE FUNIS (agrupados por produto) -->
-      <div id="funisListWrap">
-        <div class="panel full" id="funisPanel">
-          <div class="panel-head">
-            <h2><span class="sub">estrutura de páginas de cada oferta</span>Funis</h2>
-            <button class="add-tool-btn" id="newFunilToggleBtn" onclick="toggleNewFunilForm(true)">+ Criar novo funil</button>
-          </div>
-
-          <div class="add-form" id="newFunilRow">
-            <div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
-                <div>
-                  <label class="field-label">nome do funil</label>
-                  <input type="text" id="newFunilNome" placeholder="ex: Funil principal — Curso X" style="width:100%;" onkeydown="if(event.key==='Enter')addFunil()">
-                </div>
-                <div>
-                  <label class="field-label">produto / oferta principal</label>
-                  <select id="newFunilProduto" style="width:100%;"></select>
-                </div>
-                <div>
-                  <label class="field-label">começar com</label>
-                  <select id="newFunilModelo" style="width:100%;">
-                    <option value="modelo">modelo completo (presell → vendas → checkout → upsell/downsell → obrigado)</option>
-                    <option value="branco">funil em branco</option>
-                  </select>
-                </div>
-              </div>
-              <div class="add-row">
-                <button class="add" onclick="addFunil()">criar funil</button>
-                <button class="add-cost-cancel-btn" onclick="toggleNewFunilForm(false)">cancelar</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="funisGrid" style="margin-top:6px;"></div>
-        </div>
-      </div>
-
-      <!-- EDITOR VISUAL DO FUNIL -->
-      <div id="funisEditor" style="display:none;">
-        <div class="fn-head">
-          <button class="back-btn" onclick="closeFunil()">← voltar aos funis</button>
-          <div class="fn-name-wrap">
-            <input type="text" id="fnNome" class="fn-name-input" placeholder="nome do funil" onchange="fnRenameFunil(this.value)">
-            <div class="fn-name-sub">Monte e organize o funil arrastando as páginas e conectando as etapas.</div>
-          </div>
-          <select id="fnProduto" onchange="fnSetProduto(this.value)" title="produto / oferta deste funil"></select>
-          <button class="fn-save-btn" onclick="fnSaveNow()">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            Salvar funil
-          </button>
-        </div>
-
-        <div class="fn-toolbar" id="fnToolbar">
-          <span class="lbl">adicionar página</span>
-          <span id="fnPalette" style="display:contents;"></span>
-          <span class="grow"></span>
-          <button class="fn-tool-btn" id="fnImportBtn" onclick="fnImportProductLinks()" title="cria uma página no funil pra cada link cadastrado em Produtos → Links do funil">⬇ importar links do produto</button>
-          <button class="fn-tool-btn" onclick="fnAutoLayout()" title="reorganiza as páginas em colunas automaticamente">✨ organizar</button>
-          <div class="fn-zoom">
-            <button onclick="fnZoom(-0.1)" title="diminuir zoom">−</button>
-            <span id="fnZoomLabel">100%</span>
-            <button onclick="fnZoom(0.1)" title="aumentar zoom">+</button>
-            <button onclick="fnFit()" title="ajustar tudo na tela" style="font-size:12px;width:34px;">⤢</button>
-          </div>
-        </div>
-
-        <div class="fn-scroll" id="fnScroll">
-          <div class="fn-sizer" id="fnSizer">
-            <div class="fn-world" id="fnWorld">
-              <svg class="fn-edges" id="fnEdges" xmlns="http://www.w3.org/2000/svg"></svg>
-              <div class="fn-nodes" id="fnNodes"></div>
-              <div class="fn-edge-tools" id="fnEdgeTools"></div>
-            </div>
-          </div>
-          <div class="fn-empty-hint" id="fnEmptyHint" style="display:none;"><div><b>Funil vazio</b>Use os botões “+ adicionar página” acima pra começar a montar a estrutura.</div></div>
-        </div>
-        <div class="fn-hint" id="fnHint">arraste as páginas pelo cartão (no celular, pela etiqueta colorida) · puxe a bolinha da direita de uma página até outra pra conectar · clique numa seta pra tracejar ou excluir · dois cliques no título pra editar o texto na hora</div>
-
-        <div class="fn-stats">
-          <div class="stat"><div class="ico">📄</div><div><div class="l">total de páginas</div><div class="n" id="fnStatTotal">0</div></div></div>
-          <div class="stat ok"><div class="ico">✓</div><div><div class="l">funil ativo</div><button class="fn-ativo-btn" id="fnStatAtivo" onclick="fnToggleFunilAtivo()">Sim</button></div></div>
-          <div class="stat info"><div class="ico">📈</div><div><div class="l">taxa de conversão (você informa)</div><input type="text" id="fnConversao" placeholder="ex: 8,7%" oninput="fnSetConversao(this.value)"></div></div>
-          <div class="grow"></div>
-          <div class="fn-bottom-actions">
-            <button id="fnPreviewBtn" onclick="fnTogglePreview()">👁 Visualizar funil</button>
-            <button onclick="fnDuplicateFunil()">⧉ Duplicar funil</button>
-            <button class="danger" onclick="fnDeleteFunil()">🗑 Excluir funil</button>
-          </div>
-        </div>
-      </div>
-
     </div>
 
     <div class="tab-view" id="miningView">
@@ -2817,7 +2848,7 @@
 </div>
 
 <div class="modal-overlay" id="fnEditModal" onclick="if(event.target===this) fnCloseModal()">
-  <div class="modal-box" style="max-width:520px;max-height:90vh;overflow:auto;">
+  <div class="modal-box" style="max-width:620px;max-height:90vh;overflow:auto;">
     <div class="modal-head">
       <h3>Editar página</h3>
       <button class="modal-close" onclick="fnCloseModal()">✕</button>
@@ -2835,17 +2866,24 @@
         <label class="field-label">título</label>
         <input type="text" id="fnmTitulo" placeholder="nome da página" onkeydown="if(event.key==='Enter')fnModalSave()">
       </div>
-      <div id="fnmSubWrap">
+      <div class="full" id="fnmSubWrap">
         <label class="field-label">descrição curta</label>
         <input type="text" id="fnmSub" placeholder="ex: Oferta principal" onkeydown="if(event.key==='Enter')fnModalSave()">
       </div>
-      <div id="fnmEmojiWrap">
-        <label class="field-label">ícone (emoji)</label>
-        <input type="text" id="fnmEmoji" maxlength="4" placeholder="🛍️" onkeydown="if(event.key==='Enter')fnModalSave()">
+      <div class="full" id="fnmEmojiWrap">
+        <label class="field-label">ícone da página — escolha o que representa essa etapa</label>
+        <div class="fn-emoji-grid" id="fnmEmojiGrid"></div>
+        <div class="fn-emoji-custom">
+          <span>ou digite outro emoji:</span>
+          <input type="text" id="fnmEmoji" maxlength="4" placeholder="🛍️" oninput="fnMarkEmojiGrid()" onkeydown="if(event.key==='Enter')fnModalSave()">
+        </div>
       </div>
       <div class="full" id="fnmUrlWrap">
         <label class="field-label">link da página</label>
-        <input type="text" id="fnmUrl" placeholder="https://seusite.com/pagina" onkeydown="if(event.key==='Enter')fnModalSave()">
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="fnmUrl" placeholder="https://seusite.com/pagina" onkeydown="if(event.key==='Enter')fnModalSave()" style="flex:1;min-width:0;">
+          <button type="button" class="fn-open-inline" onclick="fnModalOpenUrl()" title="abrir esta página em outra aba">↗ Abrir página</button>
+        </div>
       </div>
       <div class="full" id="fnmFontesWrap" style="display:none;">
         <label class="field-label">fontes de tráfego (uma por linha)</label>
@@ -2925,7 +2963,7 @@ const defaultState = {
   currentProjectId: null,
   notes: [],
   currentNoteId: null,
-  tabOrder: ['finance','processos','products','funis','mining','projects','tools','content','warmup','notes','contacts','info'],
+  tabOrder: ['finance','processos','products','mining','projects','tools','content','warmup','notes','contacts','info'],
   miningGroups: [],
   funis: [],
   currentFunilId: null,
@@ -2947,7 +2985,7 @@ function currentMonthKey(){
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
 }
 
-let state = { tasks:[], infra:[], offers:[], costs:[], logs:[], finance:{currentMonth:currentMonthKey(), months:{}}, managers:[], assets:[], phones:[], products:[], currentProductId:null, mining:[], videos:[], tools:[], warmupGroups:[], customGateways:[], dailyGateways:['Pepper','Buckpay'], customProductStatuses:[], projects:[], currentProjectId:null, notes:[], currentNoteId:null, avisos:[], contacts:[], contactsMigratedFromManagers:false, tabOrder:['finance','processos','products','funis','mining','projects','tools','content','warmup','notes','contacts','info'], miningGroups:[], emails:[], funis:[], currentFunilId:null, processos:[], checklist:{template:[],today:{date:'',doneIds:[]}}, planner:{focoSemana:'', days:{seg:[],ter:[],qua:[],qui:[],sex:[],sab:[],dom:[]}} };
+let state = { tasks:[], infra:[], offers:[], costs:[], logs:[], finance:{currentMonth:currentMonthKey(), months:{}}, managers:[], assets:[], phones:[], products:[], currentProductId:null, mining:[], videos:[], tools:[], warmupGroups:[], customGateways:[], dailyGateways:['Pepper','Buckpay'], customProductStatuses:[], projects:[], currentProjectId:null, notes:[], currentNoteId:null, avisos:[], contacts:[], contactsMigratedFromManagers:false, tabOrder:['finance','processos','products','mining','projects','tools','content','warmup','notes','contacts','info'], miningGroups:[], emails:[], funis:[], currentFunilId:null, processos:[], checklist:{template:[],today:{date:'',doneIds:[]}}, planner:{focoSemana:'', days:{seg:[],ter:[],qua:[],qui:[],sex:[],sab:[],dom:[]}} };
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
 function escapeHtml(s){ const d=document.createElement('div'); d.innerText=s; return d.innerHTML; }
@@ -3505,8 +3543,8 @@ async function loadState(){
       if(!state.customGateways) state.customGateways = [];
       if(!state.customProductStatuses) state.customProductStatuses = [];
       if(!state.homePeriod) state.homePeriod = 'mes';
-      if(!state.tabOrder || !Array.isArray(state.tabOrder)) state.tabOrder = ['finance','processos','products','funis','mining','projects','tools','content','warmup','notes'];
-      if(!state.tabOrder.includes('funis')){ const iP = state.tabOrder.indexOf('products'); state.tabOrder.splice(iP>=0 ? iP+1 : state.tabOrder.length, 0, 'funis'); }
+      if(!state.tabOrder || !Array.isArray(state.tabOrder)) state.tabOrder = ['finance','processos','products','mining','projects','tools','content','warmup','notes'];
+      state.tabOrder = state.tabOrder.filter(k=>k!=='funis'); // Funis agora fica dentro de Produtos
       fnNormalizeState();
       if(!state.tabOrder.includes('notes')) state.tabOrder.push('notes');
       if(!state.tabOrder.includes('contacts')) state.tabOrder.push('contacts');
@@ -5548,6 +5586,8 @@ function renderProducts(){
   const listPanel = document.getElementById('productsPanel');
   const emptyMsg = document.getElementById('productEmpty');
   if(!product){
+    window.__fnShownProduct = null;
+    fnExitFull();
     detail.style.display = 'none';
     if(listPanel) listPanel.style.display = 'block';
     if(emptyMsg) emptyMsg.style.display = 'block';
@@ -5556,6 +5596,13 @@ function renderProducts(){
   detail.style.display = 'block';
   if(listPanel) listPanel.style.display = 'none';
   if(emptyMsg) emptyMsg.style.display = 'none';
+  // Funis ficam dentro do produto: ao trocar de produto, fecha o editor e mostra os funis do novo produto
+  if(window.__fnShownProduct !== product.id){
+    window.__fnShownProduct = product.id;
+    if(state.currentFunilId){ fnCloseModal(); fnCloseMenu(); fnExitFull(); state.currentFunilId = null; fnPreview = false; fnSelEdge = null; }
+    renderFunis();
+  }
+  setTimeout(()=>{ if(fnCur()) fnLayout(); }, 0);
   const titleInput = document.getElementById('prodDetailTitleInput');
   if(titleInput && document.activeElement !== titleInput) titleInput.value = product.nome;
   renderProductStatusSelect();
@@ -7147,9 +7194,9 @@ function applyHideValuesPreference(){
   document.querySelectorAll('.eye-icon').forEach(icon=>{ icon.innerHTML = hidden ? EYE_CLOSED_SVG : EYE_OPEN_SVG; });
   document.querySelectorAll('.hide-values-btn').forEach(btn=>{ btn.classList.toggle('active', hidden); });
 }
-const TAB_NAMES = ['home','finance','processos','products','funis','mining','projects','tools','content','warmup','notes','contacts','info'];
+const TAB_NAMES = ['home','finance','processos','products','mining','projects','tools','content','warmup','notes','contacts','info'];
 const TAB_LABELS = {
-  home:'Início', finance:'Financeiro mensal', processos:'Processos', products:'Produtos', funis:'Funis',
+  home:'Início', finance:'Financeiro mensal', processos:'Processos', products:'Produtos',
   mining:'Mineração', projects:'Projetos', tools:'Ferramentas', content:'Biblioteca de Conteúdo', warmup:'Aquecimento de Chip',
   notes:'Notas', contacts:'Contatos', info:'Minhas informações'
 };
@@ -7175,7 +7222,7 @@ function switchTab(tab){
     if(btn) btn.classList.toggle('active', tab===t);
   });
   window.scrollTo(0,0);
-  if(tab==='funis') fnOnShow();
+  if(tab==='products') fnOnShow();
   if(tab==='finance' && document.getElementById('fxWidget')) fxRefresh(false);
   if(tab==='products'){
     setTimeout(()=>{
@@ -10029,7 +10076,8 @@ function setupDragHandlers(){
 /* ---------- FUNIS (construtor visual: páginas arrastáveis + conexões, um funil por oferta) ---------- */
 /* Dados: state.funis = [{id, nome, produtoId, ativo, conversao, zoom, nodes:[{id,tipo,chip,titulo,subtitulo,url,emoji,notas,ativo,x,y,fontes?}], edges:[{id,from,to,dash}]}]
    Tudo é salvo no mesmo state (Supabase) das outras abas, via saveState(). */
-const FN_W = 190;
+const FN_W = 220;
+const FN_STEP = FN_W + 80; // distância horizontal padrão entre colunas
 const FN_TYPES = {
   trafego:     { label:'Fontes de tráfego', short:'Tráfego',     titulo:'Fontes de tráfego',   sub:'',                      emoji:'🚦' },
   presell:     { label:'Página inicial',    short:'Presell',     titulo:'Presell',             sub:'Página de aquecimento', emoji:'🖼️' },
@@ -10038,12 +10086,22 @@ const FN_TYPES = {
   upsell:      { label:'Upsell',            short:'Upsell',      titulo:'Oferta Especial',     sub:'Upgrade',               emoji:'🎁' },
   downsell:    { label:'Downsell',          short:'Downsell',    titulo:'Oferta Alternativa',  sub:'Plano básico',          emoji:'🏷️' },
   obrigado:    { label:'Thank You',         short:'Obrigado',    titulo:'Página de Obrigado',  sub:'Agradecimento',         emoji:'✅' },
+  orderbump:   { label:'Order Bump',        short:'Order bump',  titulo:'Order Bump',          sub:'Oferta no checkout',    emoji:'📦' },
+  recorrencia: { label:'Recorrência',       short:'Recorrência', titulo:'Recorrência',         sub:'Assinatura / cobrança recorrente', emoji:'🔁' },
   backredirect:{ label:'Backredirect',      short:'Backredirect',titulo:'Backredirect',        sub:'Redirecionamento',      emoji:'↩️' },
   outra:       { label:'Página',            short:'Outra',       titulo:'Nova página',         sub:'Descrição',             emoji:'📄' }
 };
-const FN_PALETTE = ['trafego','presell','vendas','checkout','upsell','downsell','obrigado','backredirect','outra'];
+const FN_PALETTE = ['trafego','presell','vendas','checkout','orderbump','upsell','downsell','recorrencia','obrigado','backredirect','outra'];
+/* emojis que representam cada etapa do funil (aparecem no seletor de ícone) */
+const FN_EMOJIS = [
+  {e:'🚦',l:'Tráfego'},{e:'🖼️',l:'Presell'},{e:'🎬',l:'VSL'},{e:'🛍️',l:'Vendas'},{e:'🔥',l:'Oferta'},{e:'⏳',l:'Escassez'},
+  {e:'🛒',l:'Checkout'},{e:'💳',l:'Pagamento'},{e:'📦',l:'Order bump'},{e:'🎁',l:'Upsell'},{e:'🏷️',l:'Downsell'},{e:'🔁',l:'Recorrência'},
+  {e:'🗓️',l:'Mensalidade'},{e:'✅',l:'Obrigado'},{e:'↩️',l:'Backredirect'},{e:'🧲',l:'Captura'},{e:'📝',l:'Formulário'},{e:'❓',l:'Quiz'},
+  {e:'🎓',l:'Área de membros'},{e:'🏆',l:'Bônus'},{e:'🔒',l:'Acesso'},{e:'💬',l:'WhatsApp'},{e:'📧',l:'E-mail'},{e:'📞',l:'Contato'},
+  {e:'🤝',l:'Afiliados'},{e:'📱',l:'App'},{e:'🎯',l:'Meta'},{e:'📄',l:'Outra'}
+];
 const FN_DEFAULT_SOURCES = ['Facebook','Google Ads','Busca','Afiliados','Outros'];
-const FN_MINI_COLOR = { trafego:'#57606f', backredirect:'#57606f', checkout:'#22c55e', upsell:'#22c55e', obrigado:'#22c55e', downsell:'#f2a93c' };
+const FN_MINI_COLOR = { trafego:'#57606f', backredirect:'#57606f', checkout:'#22c55e', upsell:'#22c55e', obrigado:'#22c55e', orderbump:'#22c55e', recorrencia:'#22c55e', downsell:'#f2a93c' };
 const FN_ICONS = {
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
@@ -10056,6 +10114,8 @@ let fnSelEdge = null;
 let fnEditingNodeId = null;
 let fnDrag = null;
 let fnConn = null;
+let fnLastDrag = 0;
+let fnFull = false;
 
 function fnEsc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function fnCur(){ return (state.funis||[]).find(f=>f.id===state.currentFunilId) || null; }
@@ -10085,11 +10145,12 @@ function fnNewNode(tipo, x, y, extra){
 }
 function fnNodeH(n){
   const el = document.querySelector('.fn-node[data-nid="'+n.id+'"]');
-  return (el && el.offsetHeight) ? el.offsetHeight : (n.tipo==='trafego' ? 250 : n.tipo==='backredirect' ? 96 : 190);
+  return (el && el.offsetHeight) ? el.offsetHeight : (n.tipo==='trafego' ? 300 : 300);
 }
 function fnTemplateData(){
-  const t=fnNewNode('trafego',40,90), p=fnNewNode('presell',300,100), v=fnNewNode('vendas',560,100), c=fnNewNode('checkout',820,100),
-        u=fnNewNode('upsell',1080,10), d=fnNewNode('downsell',1080,290), o=fnNewNode('obrigado',1340,100), b=fnNewNode('backredirect',680,340);
+  const S=FN_STEP;
+  const t=fnNewNode('trafego',40,120), p=fnNewNode('presell',40+S,130), v=fnNewNode('vendas',40+S*2,130), c=fnNewNode('checkout',40+S*3,130),
+        u=fnNewNode('upsell',40+S*4,0), d=fnNewNode('downsell',40+S*4,350), o=fnNewNode('obrigado',40+S*5,130), b=fnNewNode('backredirect',40+S*2,470);
   const e=(a,z,dash)=>({ id:uid(), from:a.id, to:z.id, dash:!!dash });
   return { nodes:[t,p,v,c,u,d,o,b], edges:[e(t,p),e(p,v),e(v,c),e(c,u),e(c,d),e(u,o),e(d,o),e(d,b,true),e(b,p,true)] };
 }
@@ -10115,7 +10176,7 @@ function toggleNewFunilForm(show, produtoId){
   document.getElementById('newFunilToggleBtn').style.display = show ? 'none' : 'inline-flex';
   document.getElementById('funisPanel').classList.toggle('panel-editing', show);
   if(show){
-    fnFillProductSelect('newFunilProduto', produtoId||'');
+    fnFillProductSelect('newFunilProduto', produtoId || state.currentProductId || '');
     document.getElementById('newFunilNome').focus();
   } else {
     document.getElementById('newFunilNome').value = '';
@@ -10142,14 +10203,15 @@ function addFunil(){
 }
 function fnMiniPreview(f){
   if(!f.nodes.length) return '<div class="fn-empty-grp" style="padding:32px 0;text-align:center;">funil vazio</div>';
-  const hOf = n => n.tipo==='trafego' ? 240 : n.tipo==='backredirect' ? 80 : 170;
+  const hOf = n => 290;
   let minX=1e9, minY=1e9, maxX=0, maxY=0;
   f.nodes.forEach(n=>{ minX=Math.min(minX,n.x); minY=Math.min(minY,n.y); maxX=Math.max(maxX,n.x+FN_W); maxY=Math.max(maxY,n.y+hOf(n)); });
   const pad=24, w=maxX-minX+pad*2, h=maxY-minY+pad*2;
   const byId = {}; f.nodes.forEach(n=>byId[n.id]=n);
   const lines = f.edges.map(e=>{
     const a=byId[e.from], b=byId[e.to]; if(!a||!b) return '';
-    return `<line x1="${a.x+FN_W}" y1="${a.y+hOf(a)/2}" x2="${b.x}" y2="${b.y+hOf(b)/2}" stroke="${e.dash?'#57606f':'#3b82f6'}" stroke-width="7" stroke-opacity="0.7" ${e.dash?'stroke-dasharray="16 12"':''}/>`;
+    const x1 = e.fs==='l' ? a.x : a.x+FN_W, x2 = e.ts==='r' ? b.x+FN_W : b.x;
+    return `<line x1="${x1}" y1="${a.y+hOf(a)/2}" x2="${x2}" y2="${b.y+hOf(b)/2}" stroke="${e.dash?'#57606f':'#3b82f6'}" stroke-width="7" stroke-opacity="0.7" ${e.dash?'stroke-dasharray="16 12"':''}/>`;
   }).join('');
   const rects = f.nodes.map(n=>{
     const c = FN_MINI_COLOR[n.tipo] || '#3b82f6';
@@ -10157,46 +10219,47 @@ function fnMiniPreview(f){
   }).join('');
   return `<svg viewBox="${minX-pad} ${minY-pad} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${lines}${rects}</svg>`;
 }
+function fnCardHtml(f){
+  const nPag = f.nodes.filter(n=>n.tipo!=='trafego').length;
+  const ativo = f.ativo!==false;
+  return `
+  <div class="fn-card ${ativo?'':'paused'}" data-id="${f.id}" onclick="openFunil('${f.id}')">
+    <div class="fn-card-head">
+      <span class="drag-handle" onclick="event.stopPropagation()">⠿</span>
+      <div class="fn-card-name" title="${fnEsc(f.nome)}">${fnEsc(f.nome)}</div>
+    </div>
+    <div class="fn-card-prev">${fnMiniPreview(f)}</div>
+    <div class="fn-card-meta">
+      <span>${nPag} página${nPag===1?'':'s'}</span>
+      <span class="${ativo?'ok':'off'}">● ${ativo?'ativo':'pausado'}</span>
+      ${f.conversao ? `<span>📈 ${fnEsc(f.conversao)}</span>` : ''}
+    </div>
+  </div>`;
+}
 function renderFunisList(){
   const el = document.getElementById('funisGrid');
   if(!el) return;
   const funis = state.funis || [];
   const prods = state.products || [];
-  if(!funis.length && !prods.length){
-    el.innerHTML = '<div class="empty-block"><div class="empty-block-icon">🔀</div><div class="empty-block-title">Nenhum funil criado ainda</div><div class="empty-block-sub">Use o botão “+ Criar novo funil” acima. Dica: cadastre seus produtos na aba Produtos pra montar um funil por oferta principal.</div></div>';
-    return;
-  }
-  const groups = prods.map(p=>({ key:p.id, pid:p.id, nome:p.nome, items:funis.filter(f=>f.produtoId===p.id) }));
+  const cur = state.currentProductId;
+  const mine = funis.filter(f=>f.produtoId===cur);
   const orphans = funis.filter(f=>!f.produtoId || !prods.some(p=>p.id===f.produtoId));
-  if(orphans.length) groups.push({ key:'none', pid:'', nome:'Sem produto', items:orphans });
-  el.innerHTML = groups.map(g=>{
-    const cards = g.items.map(f=>{
-      const nPag = f.nodes.filter(n=>n.tipo!=='trafego').length;
-      const ativo = f.ativo!==false;
-      return `
-      <div class="fn-card ${ativo?'':'paused'}" data-id="${f.id}" onclick="openFunil('${f.id}')">
-        <div class="fn-card-head">
-          <span class="drag-handle" onclick="event.stopPropagation()">⠿</span>
-          <div class="fn-card-name" title="${fnEsc(f.nome)}">${fnEsc(f.nome)}</div>
-        </div>
-        <div class="fn-card-prev">${fnMiniPreview(f)}</div>
-        <div class="fn-card-meta">
-          <span>${nPag} página${nPag===1?'':'s'}</span>
-          <span class="${ativo?'ok':'off'}">● ${ativo?'ativo':'pausado'}</span>
-          ${f.conversao ? `<span>📈 ${fnEsc(f.conversao)}</span>` : ''}
-        </div>
-      </div>`;
-    }).join('');
-    return `
-    <div class="fn-group">
-      <div class="fn-group-head">
-        <div class="fn-group-title">🧩 <b>${fnEsc(g.nome)}</b><span class="cnt">${g.items.length} funil${g.items.length===1?'':'s'}</span></div>
-        <button class="fn-mini-add" onclick="toggleNewFunilForm(true,'${g.pid}')">+ funil pra esta oferta</button>
-      </div>
-      ${g.items.length ? `<div class="fn-grid" id="fnGrid-${g.key}">${cards}</div>` : '<div class="fn-empty-grp">nenhum funil pra esta oferta ainda.</div>'}
+  const cnt = document.getElementById('funisCount');
+  if(cnt) cnt.innerText = mine.length===0 ? '' : (mine.length===1 ? '1 funil' : mine.length+' funis');
+  let html = '';
+  if(mine.length){
+    html += `<div class="fn-grid" id="fnGrid-mine">${mine.map(fnCardHtml).join('')}</div>`;
+  } else {
+    html += '<div class="empty-block"><div class="empty-block-icon">🔀</div><div class="empty-block-title">Nenhum funil neste produto ainda</div><div class="empty-block-sub">Use o botão “+ Criar novo funil” acima pra montar a estrutura de páginas desta oferta.</div></div>';
+  }
+  if(orphans.length){
+    html += `<div class="fn-group" style="margin-top:20px;">
+      <div class="fn-group-head"><div class="fn-group-title">📎 <b>Funis sem produto</b><span class="cnt">${orphans.length}</span></div></div>
+      <div class="fn-grid" id="fnGrid-none">${orphans.map(fnCardHtml).join('')}</div>
     </div>`;
-  }).join('');
-  groups.forEach(g=>{ if(g.items.length) attachSortableGrid('fnGrid-'+g.key, ids=>reorderArray('funis', ids)); });
+  }
+  el.innerHTML = html;
+  ['mine','none'].forEach(k=>{ if(document.getElementById('fnGrid-'+k)) attachSortableGrid('fnGrid-'+k, ids=>reorderArray('funis', ids)); });
 }
 
 /* ---------- ABRIR / FECHAR ---------- */
@@ -10204,10 +10267,11 @@ function openFunil(id){
   state.currentFunilId = id;
   fnPreview = false; fnSelEdge = null;
   renderFunis();
-  window.scrollTo(0,0);
+  const pn = document.getElementById('funisPanel');
+  if(pn){ try{ pn.scrollIntoView({ block:'start', behavior:'smooth' }); }catch(e){} }
 }
 function closeFunil(){
-  fnCloseModal(); fnCloseMenu();
+  fnCloseModal(); fnCloseMenu(); fnExitFull();
   state.currentFunilId = null;
   fnPreview = false; fnSelEdge = null;
   renderFunis();
@@ -10243,7 +10307,7 @@ function fnRenderEditor(){
 }
 function fnNodeHtml(n){
   const t = FN_TYPES[n.tipo] || FN_TYPES.outra;
-  const isT = n.tipo==='trafego', isB = n.tipo==='backredirect';
+  const isT = n.tipo==='trafego';
   const url = n.url || '';
   const emoji = fnEsc(n.emoji || t.emoji);
   const urlLine = `<div class="fn-url ${url?'':'empty'}" title="${fnEsc(url)}">${url ? '🔗 '+fnEsc(fnShortUrl(url)) : 'sem link'}</div>`;
@@ -10252,22 +10316,26 @@ function fnNodeHtml(n){
   if(isT){
     const fontes = n.fontes || [];
     body = `<div class="fn-sources">${fontes.length ? fontes.map(s=>`<div class="fn-src"><span>${fnSrcIcon(s)}</span>${fnEsc(s)}</div>`).join('') : '<div class="fn-src empty">sem fontes — clique em editar</div>'}</div>`;
-  } else if(isB){
-    body = `<div class="fn-row"><div class="fn-ico">${emoji}</div><div class="fn-txt">${textBlock}</div></div>${urlLine}`;
   } else {
-    body = `<div class="fn-ico">${emoji}</div>${textBlock}${urlLine}`;
+    // todas as páginas (inclusive o backredirect) usam o mesmo modelo de cartão
+    body = `<div class="fn-ico" title="clique pra trocar o ícone" onclick="fnNodeEmojiMenu('${n.id}',event)">${emoji}</div>${textBlock}${urlLine}`;
   }
   const sw = isT ? '' : `<button class="fn-switch ${n.ativo!==false?'on':''}" title="${n.ativo!==false?'página ativa — clique pra desativar':'página desativada — clique pra ativar'}" onclick="fnToggleNode('${n.id}',event)"></button>`;
   const note = n.notas ? `<span class="fn-note" title="${fnEsc(n.notas)}">📝</span>` : '';
+  const openBtn = isT ? '' : (url
+    ? `<button class="fn-open" onclick="fnOpenLink('${n.id}',event)" title="abrir ${fnEsc(url)} em outra aba">↗ Abrir página</button>`
+    : `<button class="fn-open no-link" onclick="fnOpenLink('${n.id}',event)" title="esta página ainda não tem link — clique pra adicionar">＋ Adicionar link</button>`);
   const actions = `
-    ${isT ? '' : `<button class="fn-act ${url?'has-link':''}" onclick="fnOpenLink('${n.id}',event)" title="${url?'abrir link da página':'adicionar link'}">${FN_ICONS.link}</button>`}
-    <button class="fn-act" onclick="fnEditNode('${n.id}',event)" title="editar textos e link">${FN_ICONS.edit}</button>
-    ${isT ? '' : `<button class="fn-act" onclick="fnDupNode('${n.id}',event)" title="duplicar página">${FN_ICONS.copy}</button>`}
-    <button class="fn-act" onclick="fnNodeMenu('${n.id}',event)" title="mais opções">${FN_ICONS.dots}</button>`;
+    ${openBtn}
+    <div class="fn-act-row">
+      <button class="fn-act" onclick="fnEditNode('${n.id}',event)" title="editar textos, ícone e link">${FN_ICONS.edit}</button>
+      ${isT ? '' : `<button class="fn-act" onclick="fnDupNode('${n.id}',event)" title="duplicar página">${FN_ICONS.copy}</button>`}
+      <button class="fn-act" onclick="fnNodeMenu('${n.id}',event)" title="mais opções">${FN_ICONS.dots}</button>
+    </div>`;
   return `
   <div class="fn-node t-${n.tipo} ${n.ativo===false?'inactive':''}" data-nid="${n.id}" data-tipo="${n.tipo}" style="left:${n.x}px;top:${n.y}px;">
-    ${isT ? '' : '<div class="fn-port in"></div>'}
-    <div class="fn-port out"></div>
+    <div class="fn-port l" data-side="l" title="puxe esta bolinha até outra página pra conectar"></div>
+    <div class="fn-port r" data-side="r" title="puxe esta bolinha até outra página pra conectar"></div>
     <div class="fn-node-head">
       <span class="fn-chip" title="arraste pra mover"><span class="fn-grip">⠿</span>${fnEsc(n.chip || t.label)}</span>
       <span class="fn-head-r">${note}${sw}</span>
@@ -10299,10 +10367,28 @@ function fnLayout(){
   fnRenderEdges();
 }
 function fnGeom(n){ const h=fnNodeH(n); return { l:n.x, r:n.x+FN_W, t:n.y, b:n.y+h, cx:n.x+FN_W/2, cy:n.y+h/2 }; }
-function fnEdgePath(a, b){
+function fnEdgePath(a, b, fs, ts){
   const GAP = 9; // deixa a ponta da seta visível fora da bolinha de conexão
   let p0, p3, c1, c2, c;
-  if(b.l >= a.r-12){
+  if(fs || ts){
+    // seta com os lados escolhidos pelo usuário (esquerda 'l' / direita 'r' de cada página)
+    fs = fs || 'r'; ts = ts || 'l';
+    const d0 = fs==='l' ? -1 : 1, d3 = ts==='l' ? -1 : 1;
+    p0 = [fs==='l' ? a.l : a.r, a.cy];
+    p3 = [ts==='l' ? b.l-GAP : b.r+GAP, b.cy];
+    const dx = Math.abs(p3[0]-p0[0]), sx = p3[0]>=p0[0] ? 1 : -1;
+    c = Math.max(60, dx*0.5);
+    // se a seta sai "pra longe" do destino ou chega "de costas" (ex: esquerda→esquerda, direita→direita, volta pra trás),
+    // faz um arco por cima/por baixo pra contornar as páginas em vez de virar uma reta escondida atrás delas
+    const outMis = d0!==sx, inMis = (-d3)!==sx;
+    let v = 0;
+    if(outMis || inMis){
+      const dir = (p3[1] > p0[1] + 40) ? 1 : -1;
+      v = dir * (220 + Math.min(120, dx*0.1));
+    }
+    const cs = outMis ? 90 : c, ce = inMis ? 90 : c;
+    c1 = [p0[0]+d0*cs, p0[1]+v]; c2 = [p3[0]+d3*ce, p3[1]+v];
+  } else if(b.l >= a.r-12){
     p0=[a.r,a.cy]; p3=[b.l-GAP,b.cy]; c=Math.max(50,Math.abs(p3[0]-p0[0])*0.5); c1=[p0[0]+c,p0[1]]; c2=[p3[0]-c,p3[1]];
   } else if(b.r <= a.l+12 && b.b < a.cy){
     // volta pra uma página mais à esquerda e mais acima (ex: backredirect → presell): sai pela lateral e sobe entrando por baixo
@@ -10331,7 +10417,7 @@ function fnRenderEdges(){
   f.edges.forEach(e=>{
     const a = fnNode(f,e.from), b = fnNode(f,e.to);
     if(!a || !b) return;
-    const g = fnEdgePath(fnGeom(a), fnGeom(b));
+    const g = fnEdgePath(fnGeom(a), fnGeom(b), e.fs, e.ts);
     const sel = fnSelEdge===e.id;
     if(sel){ selMid = g.mid; selEdge = e; }
     html += `<path class="fn-edge ${e.dash?'dash':''} ${sel?'sel':''}" d="${g.d}" marker-end="url(#${sel?'fnArrS':(e.dash?'fnArrD':'fnArr')})"/>`;
@@ -10357,7 +10443,7 @@ function fnRenderStats(){
   pb.innerText = fnPreview ? '✎ Voltar a editar' : '👁 Visualizar funil';
   document.getElementById('fnHint').innerText = fnPreview
     ? 'modo visualização: clique numa página pra abrir o link dela. As edições ficam travadas até voltar a editar.'
-    : 'arraste as páginas pelo cartão (no celular, pela etiqueta colorida) · puxe a bolinha da direita de uma página até outra pra conectar · clique numa seta pra tracejar ou excluir · dois cliques no título pra editar o texto na hora';
+    : 'arraste as páginas pelo cartão (no celular, pela etiqueta colorida) · puxe qualquer bolinha (esquerda ou direita) de uma página até outra pra conectar · clique no ícone da página pra trocar o emoji · clique numa seta pra tracejar ou excluir · dois cliques no título pra editar o texto na hora';
 }
 
 /* ---------- AÇÕES DO FUNIL ---------- */
@@ -10371,7 +10457,7 @@ function fnDuplicateFunil(){
   const f = fnCur(); if(!f) return;
   const map = {};
   const nodes = f.nodes.map(n=>{ const c=JSON.parse(JSON.stringify(n)); c.id=uid(); map[n.id]=c.id; return c; });
-  const edges = f.edges.filter(e=>map[e.from]&&map[e.to]).map(e=>({ id:uid(), from:map[e.from], to:map[e.to], dash:!!e.dash }));
+  const edges = f.edges.filter(e=>map[e.from]&&map[e.to]).map(e=>({ id:uid(), from:map[e.from], to:map[e.to], dash:!!e.dash, fs:e.fs, ts:e.ts }));
   const copy = Object.assign({}, JSON.parse(JSON.stringify(f)), { id:uid(), nome:f.nome+' (cópia)', nodes, edges, criadoEm:Date.now() });
   const i = state.funis.findIndex(x=>x.id===f.id);
   state.funis.splice(i+1, 0, copy);
@@ -10398,7 +10484,7 @@ function fnAddNode(tipo){
   let x=x0, y=y0, guard=0;
   while(guard++<300 && f.nodes.some(n=>Math.abs(n.x-x)<FN_W+20 && Math.abs(n.y-y)<fnNodeH(n)+20)){
     x += FN_W+50;
-    if(x > viewR){ x = x0; y += 240; }
+    if(x > viewR){ x = x0; y += 340; }
   }
   const n = fnNewNode(tipo, x, y);
   f.nodes.push(n);
@@ -10407,6 +10493,16 @@ function fnAddNode(tipo){
   const el = document.querySelector('.fn-node[data-nid="'+n.id+'"]');
   if(el){ el.classList.add('flash'); try{ el.scrollIntoView({ block:'nearest', inline:'nearest', behavior:'smooth' }); }catch(e){} }
 }
+function fnApplyFull(){
+  const ed = document.getElementById('funisEditor'); if(!ed) return;
+  ed.classList.toggle('fn-full', fnFull);
+  document.body.style.overflow = fnFull ? 'hidden' : '';
+  const b = document.getElementById('fnFullBtn');
+  if(b){ b.classList.toggle('active', fnFull); b.innerText = fnFull ? '✕ sair da tela cheia' : '⛶ tela cheia'; }
+  setTimeout(()=>{ if(fnCur()) fnLayout(); }, 30);
+}
+function fnToggleFull(){ fnFull = !fnFull; fnApplyFull(); }
+function fnExitFull(){ if(fnFull){ fnFull = false; fnApplyFull(); } }
 function fnToggleNode(id, ev){
   if(ev) ev.stopPropagation();
   const f=fnCur(), n=f&&fnNode(f,id); if(!n) return;
@@ -10463,7 +10559,9 @@ function fnNodeMenu(id, ev){
   const hasEdges = f.edges.some(e=>e.from===id || e.to===id);
   const host = document.getElementById('fnMenuHost');
   host.innerHTML = `<div class="fn-menu" id="fnMenu">
+    ${n.url ? `<button onclick="fnCloseMenu();fnOpenLink('${id}')">↗ Abrir página</button>` : ''}
     ${n.url ? `<button onclick="fnCloseMenu();fnCopyLink('${id}')">📋 Copiar link</button>` : ''}
+    <button onclick="fnCloseMenu();fnEditNode('${id}')">🎨 Trocar ícone</button>
     ${hasEdges ? `<button onclick="fnCloseMenu();fnDisconnectNode('${id}')">✂️ Remover setas desta página</button>` : ''}
     <button class="danger" onclick="fnCloseMenu();fnDeleteNode('${id}')">✕ Excluir página</button>
   </div>`;
@@ -10481,6 +10579,42 @@ function fnModalToggleGroups(tipo){
   ['fnmTitleWrap','fnmSubWrap','fnmEmojiWrap','fnmUrlWrap','fnmAtivoWrap'].forEach(id=>{ document.getElementById(id).style.display = isT ? 'none' : ''; });
   document.getElementById('fnmFontesWrap').style.display = isT ? '' : 'none';
 }
+function fnRenderEmojiGrid(){
+  const g = document.getElementById('fnmEmojiGrid'); if(!g) return;
+  g.innerHTML = FN_EMOJIS.map(o=>`<button type="button" class="fn-emoji-opt" data-e="${fnEsc(o.e)}" onclick="fnPickEmoji('${o.e}')" title="${fnEsc(o.l)}"><span>${o.e}</span><small>${fnEsc(o.l)}</small></button>`).join('');
+  fnMarkEmojiGrid();
+}
+function fnMarkEmojiGrid(){
+  const cur = (document.getElementById('fnmEmoji').value||'').trim();
+  document.querySelectorAll('#fnmEmojiGrid .fn-emoji-opt').forEach(b=>b.classList.toggle('sel', b.dataset.e===cur));
+}
+function fnPickEmoji(e){ document.getElementById('fnmEmoji').value = e; fnMarkEmojiGrid(); }
+function fnModalOpenUrl(){
+  const u = document.getElementById('fnmUrl').value.trim();
+  if(!u){ showToast('Cole o link da página primeiro.', 'error'); document.getElementById('fnmUrl').focus(); return; }
+  window.open(fnNormUrl(u), '_blank', 'noopener');
+}
+function fnNodeEmojiMenu(id, ev){
+  if(ev) ev.stopPropagation();
+  if(fnPreview || Date.now()-fnLastDrag < 300) return;
+  fnCloseMenu();
+  const f=fnCur(), n=f&&fnNode(f,id); if(!n || n.tipo==='trafego') return;
+  const host = document.getElementById('fnMenuHost');
+  host.innerHTML = `<div class="fn-menu fn-emoji-menu" id="fnMenu">
+    <div class="fn-emoji-menu-title">Escolha o ícone desta página</div>
+    <div class="fn-emoji-grid">${FN_EMOJIS.map(o=>`<button type="button" class="fn-emoji-opt ${o.e===n.emoji?'sel':''}" onclick="fnSetNodeEmoji('${id}','${o.e}')" title="${fnEsc(o.l)}"><span>${o.e}</span><small>${fnEsc(o.l)}</small></button>`).join('')}</div>
+  </div>`;
+  const m = document.getElementById('fnMenu');
+  const x = ev ? ev.clientX : 40, y = ev ? ev.clientY : 40;
+  const left = Math.max(8, Math.min(x - 20, window.innerWidth - m.offsetWidth - 8));
+  const top = (y + 12 + m.offsetHeight > window.innerHeight) ? Math.max(8, window.innerHeight - m.offsetHeight - 8) : y + 12;
+  m.style.left = left+'px'; m.style.top = top+'px';
+  setTimeout(()=>document.addEventListener('click', fnCloseMenu, { once:true }), 0);
+}
+function fnSetNodeEmoji(id, e){
+  const f=fnCur(), n=f&&fnNode(f,id); if(!n) return;
+  n.emoji = e; saveState(); fnCloseMenu(); fnRenderCanvas();
+}
 function fnEditNode(id, ev, focusId){
   if(ev) ev.stopPropagation();
   const f=fnCur(), n=f&&fnNode(f,id); if(!n) return;
@@ -10492,6 +10626,7 @@ function fnEditNode(id, ev, focusId){
   document.getElementById('fnmTitulo').value = n.titulo || '';
   document.getElementById('fnmSub').value = n.subtitulo || '';
   document.getElementById('fnmEmoji').value = n.emoji || '';
+  fnRenderEmojiGrid();
   document.getElementById('fnmUrl').value = n.url || '';
   document.getElementById('fnmFontes').value = (n.fontes||[]).join('\n');
   document.getElementById('fnmNotas').value = n.notas || '';
@@ -10508,6 +10643,7 @@ function fnModalTypeChanged(){
   if(!t.value.trim() || t.value.trim()===prev.titulo) t.value = next.titulo;
   if(!s.value.trim() || s.value.trim()===prev.sub) s.value = next.sub;
   if(!e.value.trim() || e.value.trim()===prev.emoji) e.value = next.emoji;
+  fnMarkEmojiGrid();
   if(sel.value==='trafego' && !fo.value.trim()) fo.value = FN_DEFAULT_SOURCES.join('\n');
   sel.dataset.prev = sel.value;
   fnModalToggleGroups(sel.value);
@@ -10572,8 +10708,8 @@ function fnWorldPoint(ev){
 }
 function fnToggleEdgeDash(){ const f=fnCur(); const e=f&&f.edges.find(x=>x.id===fnSelEdge); if(!e) return; e.dash=!e.dash; saveState(); fnRenderEdges(); }
 function fnDeleteEdge(){ const f=fnCur(); if(!f||!fnSelEdge) return; f.edges=f.edges.filter(e=>e.id!==fnSelEdge); fnSelEdge=null; saveState(); fnRenderEdges(); }
-function fnStartConnect(ev, fromId){
-  fnConn = { from:fromId };
+function fnStartConnect(ev, fromId, side){
+  fnConn = { from:fromId, side:(side==='l'?'l':'r'), hover:null };
   fnSelEdge = null;
   document.getElementById('fnScroll').classList.add('fn-connecting');
   window.addEventListener('pointermove', fnConnMove);
@@ -10581,42 +10717,59 @@ function fnStartConnect(ev, fromId){
   window.addEventListener('pointercancel', fnConnCancel);
   fnConnMove(ev);
 }
+/* página (e lado) que está sob o ponteiro: se soltar em cima de uma bolinha, usa esse lado; senão, o lado mais próximo */
+function fnDropTarget(ev){
+  if(!fnConn) return null;
+  const under = document.elementFromPoint(ev.clientX, ev.clientY);
+  const nel = under && under.closest('.fn-node');
+  if(!nel || nel.dataset.nid===fnConn.from || nel.dataset.tipo==='trafego') return null;
+  const portEl = under.closest('.fn-port');
+  let side;
+  if(portEl && nel.contains(portEl)) side = portEl.dataset.side;
+  else { const r = nel.getBoundingClientRect(); side = ev.clientX < r.left + r.width/2 ? 'l' : 'r'; }
+  return { nid:nel.dataset.nid, side, el:nel };
+}
 function fnConnMove(ev){
   if(!fnConn) return;
   const f=fnCur(); const a=f&&fnNode(f,fnConn.from); if(!a) return;
   const g=fnGeom(a), p=fnWorldPoint(ev);
   const tmp=document.getElementById('fnTemp');
-  const c=Math.max(40,Math.abs(p.x-g.r)*0.5);
-  tmp.setAttribute('d', `M${g.r},${g.cy} C${g.r+c},${g.cy} ${p.x-c},${p.y} ${p.x},${p.y}`);
+  const x0 = fnConn.side==='l' ? g.l : g.r, d0 = fnConn.side==='l' ? -1 : 1;
+  const c=Math.max(40,Math.abs(p.x-x0)*0.5);
+  tmp.setAttribute('d', `M${x0},${g.cy} C${x0+d0*c},${g.cy} ${p.x-d0*c},${p.y} ${p.x},${p.y}`);
   tmp.style.display='';
   document.querySelectorAll('.fn-node.drop-target').forEach(x=>x.classList.remove('drop-target'));
-  const under=document.elementFromPoint(ev.clientX,ev.clientY);
-  const nel=under&&under.closest('.fn-node');
-  if(nel && nel.dataset.nid!==fnConn.from && nel.dataset.tipo!=='trafego') nel.classList.add('drop-target');
+  document.querySelectorAll('.fn-port.hot').forEach(x=>x.classList.remove('hot'));
+  const h = fnDropTarget(ev);
+  fnConn.hover = h;
+  if(h){
+    h.el.classList.add('drop-target');
+    const pt = h.el.querySelector('.fn-port[data-side="'+h.side+'"]'); if(pt) pt.classList.add('hot');
+  }
 }
 function fnConnCleanup(){
   window.removeEventListener('pointermove', fnConnMove);
   window.removeEventListener('pointerup', fnConnEnd);
   window.removeEventListener('pointercancel', fnConnCancel);
   document.querySelectorAll('.fn-node.drop-target').forEach(x=>x.classList.remove('drop-target'));
+  document.querySelectorAll('.fn-port.hot').forEach(x=>x.classList.remove('hot'));
   const sc=document.getElementById('fnScroll'); if(sc) sc.classList.remove('fn-connecting');
 }
 function fnConnCancel(){ fnConn=null; fnConnCleanup(); fnRenderEdges(); }
 function fnConnEnd(ev){
-  const conn = fnConn; fnConn = null;
+  const conn = fnConn;
+  const h = conn ? fnDropTarget(ev) : null;
+  fnConn = null;
   fnConnCleanup();
   const f=fnCur();
-  if(conn && f){
-    const under=document.elementFromPoint(ev.clientX,ev.clientY);
-    const nel=under&&under.closest('.fn-node');
-    if(nel && nel.dataset.nid!==conn.from && nel.dataset.tipo!=='trafego'){
-      const to = nel.dataset.nid;
-      if(f.edges.some(e=>e.from===conn.from && e.to===to)){ showToast('Essas duas páginas já estão conectadas.', 'error'); }
-      else {
-        const a=fnNode(f,conn.from), b=fnNode(f,to);
-        f.edges.push({ id:uid(), from:conn.from, to, dash:(a.tipo==='backredirect'||b.tipo==='backredirect') });
-        saveState();
-      }
+  if(conn && f && h){
+    const fs = conn.side, ts = h.side;
+    const jaExiste = f.edges.some(e=>e.from===conn.from && e.to===h.nid && (e.fs||'r')===fs && (e.ts||'l')===ts);
+    if(jaExiste){ showToast('Essas duas páginas já estão conectadas por esses lados.', 'error'); }
+    else {
+      const a=fnNode(f,conn.from), b=fnNode(f,h.nid);
+      f.edges.push({ id:uid(), from:conn.from, to:h.nid, fs, ts, dash:(a.tipo==='backredirect'||b.tipo==='backredirect') });
+      saveState();
     }
   }
   fnRenderEdges();
@@ -10628,8 +10781,8 @@ function fnPointerDown(ev){
   const f=fnCur(); if(!f) return;
   if(ev.button!==undefined && ev.button!==0) return;
   const nodeEl = ev.target.closest('.fn-node');
-  const portOut = ev.target.closest('.fn-port.out');
-  if(portOut && nodeEl){ ev.preventDefault(); fnStartConnect(ev, nodeEl.dataset.nid); return; }
+  const port = ev.target.closest('.fn-port');
+  if(port && nodeEl){ ev.preventDefault(); fnStartConnect(ev, nodeEl.dataset.nid, port.dataset.side); return; }
   if(!nodeEl){
     if(fnSelEdge && !ev.target.closest('.fn-edge-hit,.fn-edge-tools')){ fnSelEdge=null; fnRenderEdges(); }
     return;
@@ -10655,7 +10808,7 @@ function fnDragMove(ev){
   if(ev.clientX>r.right-40) scroll.scrollLeft+=18; else if(ev.clientX<r.left+40) scroll.scrollLeft-=18;
   if(ev.clientY>r.bottom-40) scroll.scrollTop+=18; else if(ev.clientY<r.top+40) scroll.scrollTop-=18;
   if(nx===n.x && ny===n.y) return;
-  n.x=nx; n.y=ny;
+  n.x=nx; n.y=ny; fnDrag.moved=true;
   fnDrag.el.style.left=nx+'px'; fnDrag.el.style.top=ny+'px';
   if(!fnDrag.raf) fnDrag.raf=requestAnimationFrame(()=>{ if(fnDrag) fnDrag.raf=null; fnRenderEdges(); });
 }
@@ -10665,6 +10818,7 @@ function fnDragEnd(){
   window.removeEventListener('pointercancel', fnDragEnd);
   if(!fnDrag) return;
   fnDrag.el.classList.remove('dragging');
+  if(fnDrag.moved) fnLastDrag = Date.now();
   if(fnDrag.raf) cancelAnimationFrame(fnDrag.raf);
   fnDrag = null;
   saveState();
@@ -10674,7 +10828,7 @@ function fnDragEnd(){
 /* ---------- ZOOM, ORGANIZAR, IMPORTAR ---------- */
 function fnZoom(delta){
   const f=fnCur(); if(!f) return;
-  f.zoom = Math.min(1.6, Math.max(0.4, Math.round(((f.zoom||1)+delta)*10)/10));
+  f.zoom = Math.min(2, Math.max(0.4, Math.round(((f.zoom||1)+delta)*10)/10));
   saveState(); fnLayout();
 }
 function fnFit(){
@@ -10705,12 +10859,12 @@ function fnAutoLayout(){
   let bottom = 0;
   colKeys.forEach((k,i)=>{
     let y = 40 + (maxH-colH[k])/2;
-    cols[k].forEach(n=>{ n.x = 40 + i*260; n.y = Math.round(y/10)*10; y += fnNodeH(n)+40; bottom = Math.max(bottom, n.y+fnNodeH(n)); });
+    cols[k].forEach(n=>{ n.x = 40 + i*FN_STEP; n.y = Math.round(y/10)*10; y += fnNodeH(n)+40; bottom = Math.max(bottom, n.y+fnNodeH(n)); });
   });
   side.forEach((n,i)=>{
     const links = f.edges.filter(e=>e.from===n.id||e.to===n.id).map(e=>byId[e.from===n.id?e.to:e.from]).filter(Boolean);
     const avgX = links.length ? links.reduce((s,m)=>s+m.x,0)/links.length : 300;
-    n.x = Math.max(40, Math.round(avgX/10)*10); n.y = Math.round((bottom+60+Math.floor(i/3)*130)/10)*10;
+    n.x = Math.max(40, Math.round(avgX/10)*10); n.y = Math.round((bottom+60+Math.floor(i/3)*(fnNodeH(n)+40))/10)*10;
   });
   saveState(); fnRenderCanvas();
   showToast('Páginas organizadas.');
@@ -10719,9 +10873,11 @@ function fnGuessType(nome){
   const s=(nome||'').toLowerCase();
   if(/back\s*-?redirect/.test(s)) return 'backredirect';
   if(/presell|pre-sell|aquec|quiz|advertorial/.test(s)) return 'presell';
+  if(/order\s*-?bump|\bbump\b/.test(s)) return 'orderbump';
   if(/checkout|pagamento/.test(s)) return 'checkout';
   if(/downsell|down sell/.test(s)) return 'downsell';
-  if(/upsell|up sell|\boto\b|bump/.test(s)) return 'upsell';
+  if(/upsell|up sell|\boto\b/.test(s)) return 'upsell';
+  if(/recorr|assinatur|mensalidade|subscri/.test(s)) return 'recorrencia';
   if(/obrigad|thank|agradec/.test(s)) return 'obrigado';
   if(/vend|vsl|sales|oferta|landing|\blp\b/.test(s)) return 'vendas';
   return 'outra';
@@ -10733,7 +10889,7 @@ function fnImportProductLinks(){
   const have = new Set(f.nodes.map(n=>fnNormUrl(n.url)).filter(Boolean));
   const novos = prod.funnelLinks.filter(l=>l.url && !have.has(fnNormUrl(l.url)));
   if(!novos.length){ showToast('Todos os links do produto já estão neste funil.'); return; }
-  let x = f.nodes.length ? Math.max.apply(null, f.nodes.map(n=>n.x))+260 : 40;
+  let x = f.nodes.length ? Math.max.apply(null, f.nodes.map(n=>n.x))+FN_STEP : 40;
   const y = f.nodes.length ? 100 : 60;
   let prev = null;
   novos.forEach(l=>{
@@ -10741,7 +10897,7 @@ function fnImportProductLinks(){
     const n = fnNewNode(tipo, x, y, { titulo:l.nome || FN_TYPES[tipo].titulo, url:fnNormUrl(l.url), ativo:l.ativo!==false });
     f.nodes.push(n);
     if(prev) f.edges.push({ id:uid(), from:prev.id, to:n.id, dash:false });
-    prev = n; x += 260;
+    prev = n; x += FN_STEP;
   });
   saveState(); fnRenderCanvas(); fnRenderStats();
   showToast(novos.length+' página'+(novos.length===1?'':'s')+' importada'+(novos.length===1?'':'s')+' do produto.');
@@ -10773,7 +10929,7 @@ function fnImportProductLinks(){
   }, { passive:false });
   document.addEventListener('keydown', ev=>{
     if(!fnCur()) return;
-    if(ev.key==='Escape'){ fnCloseMenu(); if(document.getElementById('fnEditModal').classList.contains('open')) fnCloseModal(); else if(fnSelEdge){ fnSelEdge=null; fnRenderEdges(); } return; }
+    if(ev.key==='Escape'){ fnCloseMenu(); if(document.getElementById('fnEditModal').classList.contains('open')) fnCloseModal(); else if(fnSelEdge){ fnSelEdge=null; fnRenderEdges(); } else if(fnFull) fnExitFull(); return; }
     if((ev.key==='Delete'||ev.key==='Backspace') && fnSelEdge && !ev.target.closest('input,textarea,select,[contenteditable="true"]')){ ev.preventDefault(); fnDeleteEdge(); }
   });
   let rz; window.addEventListener('resize', ()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(fnCur()) fnLayout(); }, 150); });
