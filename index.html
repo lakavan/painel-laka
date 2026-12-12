@@ -1885,6 +1885,11 @@
   .prod-fn-prev svg{width:100%;height:100%;display:block;}
   .prod-fn-conv{margin-top:10px;font-size:12.5px;color:var(--muted);}
   .prod-fn-conv b{color:var(--text);}
+
+  /* ticket no editor de página do funil: campo grande, fácil de ver o que está digitando */
+  #fnmTicketWrap .ticket-input-group{gap:10px;}
+  #fnmTicketWrap .ticket-input-group input{height:58px;font-size:22px !important;font-weight:700;padding:0 18px !important;border-radius:12px;}
+  #fnmTicketWrap .ticket-input-group select{width:96px;height:58px;font-size:17px !important;font-weight:700;border-radius:12px;}
 </style>
 </head>
 <body>
@@ -2332,14 +2337,6 @@
           <div id="customStatusManageList" style="margin-top:10px;"></div>
         </div>
 
-        <div class="panel" id="productFunisPanel">
-          <div class="panel-head">
-            <h2><span class="sub">o fluxo visual das páginas desta oferta — clique pra abrir e editar</span>Funil do produto <span class="funnel-links-count" id="productFunisCount"></span></h2>
-            <button class="funnel-add-btn" onclick="productNewFunil()">+ Criar funil</button>
-          </div>
-          <div id="productFunisList"></div>
-        </div>
-
         <div class="panel funnel-links-panel" id="funnelLinksPanel">
           <div class="panel-head funnel-links-head">
             <h2><span class="sub">ARRASTE PARA REORGANIZAR</span>Links do funil <span class="funnel-links-count" id="funnelLinksCount"></span></h2>
@@ -2358,6 +2355,25 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="panel" id="productFunisPanel">
+          <div class="panel-head">
+            <h2><span class="sub">o fluxo visual das páginas desta oferta — clique pra abrir e editar</span>Funil do produto <span class="funnel-links-count" id="productFunisCount"></span></h2>
+            <button class="funnel-add-btn" onclick="toggleProductNewFunil(true)">+ Criar funil</button>
+          </div>
+          <div class="add-form" id="productNewFunilRow">
+            <div class="add-row" style="flex-wrap:wrap;">
+              <input type="text" id="productNewFunilNome" placeholder="nome do funil (ex: Funil principal)" style="flex:1;min-width:200px;" onkeydown="if(event.key==='Enter')productCreateFunil()">
+              <select id="productNewFunilModelo">
+                <option value="modelo">modelo completo (presell → vendas → checkout → upsell → obrigado)</option>
+                <option value="branco">funil em branco</option>
+              </select>
+              <button class="add" onclick="productCreateFunil()">criar funil</button>
+              <button class="add-cost-cancel-btn" onclick="toggleProductNewFunil(false)">cancelar</button>
+            </div>
+          </div>
+          <div id="productFunisList"></div>
         </div>
 
         <div class="panel" id="funnelMetricsPanel">
@@ -2429,6 +2445,7 @@
       <!-- LISTA DE FUNIS (agrupados por produto) -->
       <div id="funisListWrap">
         <div class="panel full" id="funisPanel">
+          <button class="back-btn" onclick="switchTab('products')">← voltar aos produtos</button>
           <div class="panel-head">
             <h2><span class="sub">estrutura de páginas de cada oferta</span>Funis</h2>
             <button class="add-tool-btn" id="newFunilToggleBtn" onclick="toggleNewFunilForm(true)">+ Criar novo funil</button>
@@ -2467,7 +2484,7 @@
       <!-- EDITOR VISUAL DO FUNIL -->
       <div id="funisEditor" style="display:none;">
         <div class="fn-head">
-          <button class="back-btn" onclick="closeFunil()">← voltar aos funis</button>
+          <button class="back-btn" id="fnBackBtn" onclick="closeFunil()">← voltar aos funis</button>
           <div class="fn-name-wrap">
             <input type="text" id="fnNome" class="fn-name-input" placeholder="nome do funil" onchange="fnRenameFunil(this.value)">
             <div class="fn-name-sub">Monte e organize o funil arrastando as páginas e conectando as etapas.</div>
@@ -5889,14 +5906,39 @@ function renderProductFunis(){
     </div>`;
   }).join('');
 }
+let fnReturnToProduct = false;
 function openProductFunil(id){
+  fnReturnToProduct = true;
   switchTab('funis');
   openFunil(id);
+  fnSetBackLabel();
 }
-function productNewFunil(){
+function fnSetBackLabel(){
+  const b = document.getElementById('fnBackBtn');
+  if(b) b.innerText = fnReturnToProduct ? '← voltar ao produto' : '← voltar aos funis';
+}
+function toggleProductNewFunil(show){
+  const row = document.getElementById('productNewFunilRow');
+  if(!row) return;
+  row.classList.toggle('open', !!show);
+  if(show){ const i = document.getElementById('productNewFunilNome'); if(i) i.focus(); }
+}
+function productCreateFunil(){
   const p = currentProduct();
+  if(!p) return;
+  const nome = document.getElementById('productNewFunilNome').value.trim();
+  if(!nome){ showToast('Dá um nome pro funil antes de criar.', 'error'); document.getElementById('productNewFunilNome').focus(); return; }
+  const base = document.getElementById('productNewFunilModelo').value === 'modelo' ? fnTemplateData() : { nodes:[], edges:[] };
+  const f = { id:uid(), nome, produtoId:p.id, ativo:true, conversao:'', zoom:1, nodes:base.nodes, edges:base.edges, criadoEm:Date.now() };
+  state.funis.push(f);
+  document.getElementById('productNewFunilNome').value = '';
+  toggleProductNewFunil(false);
+  saveState();
+  fnReturnToProduct = true;
   switchTab('funis');
-  toggleNewFunilForm(true, p ? p.id : '');
+  openFunil(f.id);
+  fnSetBackLabel();
+  if(f.nodes.length) fnFit();
 }
 function renderProducts(){
   renderProductSelect();
@@ -7582,8 +7624,8 @@ const TAB_LABELS = {
 function renderTabNav(){
   const nav = document.getElementById('tabNav');
   if(!nav) return;
-  const order = (state.tabOrder||[]).filter(k=>TAB_LABELS[k] && k!=='home');
-  TAB_NAMES.forEach(k=>{ if(k!=='home' && !order.includes(k)) order.push(k); }); // inclui abas novas que ainda não estão na ordem salva
+  const order = (state.tabOrder||[]).filter(k=>TAB_LABELS[k] && k!=='home' && k!=='funis'); // 'funis' só abre de dentro de cada produto
+  TAB_NAMES.forEach(k=>{ if(k!=='home' && k!=='funis' && !order.includes(k)) order.push(k); }); // inclui abas novas que ainda não estão na ordem salva
   const activeBtn = nav.querySelector('.tab-btn.active');
   const activeTab = activeBtn ? activeBtn.id.replace('tabBtn','').toLowerCase() : 'home';
   nav.innerHTML = `<button class="tab-btn ${activeTab==='home'?'active':''}" id="tabBtnHome" onclick="switchTab('home')">Início</button>`
@@ -10661,6 +10703,7 @@ function closeFunil(){
   state.currentFunilId = null;
   fnPreview = false; fnSelEdge = null;
   renderFunis();
+  if(fnReturnToProduct){ fnReturnToProduct = false; fnSetBackLabel(); switchTab('products'); renderProducts(); }
 }
 function renderFunis(){
   const listW = document.getElementById('funisListWrap'), ed = document.getElementById('funisEditor');
