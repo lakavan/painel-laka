@@ -1845,6 +1845,46 @@
 
   #offersList.offer-drop-hover{outline:2px dashed var(--blue);outline-offset:4px;border-radius:12px;}
   .mining-group-head .drag-handle{margin-right:2px;}
+
+  /* ---------- saldo nos gateways ---------- */
+  .balances-panel{margin-top:18px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+  .bal-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+  .bal-row{display:grid;grid-template-columns:150px repeat(3,minmax(110px,1fr)) minmax(120px,auto);gap:10px;align-items:center;}
+  .bal-head{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  .bal-gw{font-weight:700;font-size:13px;}
+  .bal-gw em{font-style:normal;font-family:var(--mono);font-size:9.5px;font-weight:700;background:var(--surface3);border:1px solid var(--border);border-radius:5px;padding:1px 6px;color:var(--muted);margin-left:4px;}
+  .bal-gw em.is-usd{background:var(--blue-soft);color:var(--blue-bright);border-color:var(--blue);}
+  .bal-cell input{width:100%;box-sizing:border-box;}
+  .bal-sum{font-family:var(--mono);font-weight:700;font-size:13px;text-align:right;}
+  .bal-sum small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);}
+  .bal-totals{margin:4px 0 12px;}
+  .bal-note,.bal-hint,.bal-empty{font-size:12px;color:var(--muted);}
+  .bal-note{flex-basis:100%;color:#f5a623;}
+  .bal-move{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;}
+  .bal-move-label{font-size:12.5px;color:var(--muted);}
+  .bal-move input{width:110px;}
+  body.hide-financials .bal-money,
+  body.hide-financials .bal-cell input{filter:blur(7px);user-select:none;}
+  @media(max-width:700px){
+    .bal-head{display:none;}
+    .bal-row{grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;}
+    .bal-gw{grid-column:1 / -1;}
+    .bal-cell::before,.bal-sum::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:3px;font-weight:400;}
+    .bal-sum{text-align:left;}
+    .bal-move > *{flex:1 1 130px;min-width:0;max-width:100%;}
+    .bal-move #balMoveType{flex-basis:100%;}
+  }
+
+  /* ---------- funil dentro do produto ---------- */
+  .prod-fn-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;}
+  .prod-fn-card.paused{opacity:.65;}
+  .prod-fn-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);}
+  .prod-fn-head b{color:var(--text);font-size:14px;margin-right:auto;}
+  .prod-fn-head .ok{color:var(--green);} .prod-fn-head .off{color:var(--muted2);}
+  .prod-fn-prev{height:230px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-top:10px;overflow:hidden;cursor:pointer;}
+  .prod-fn-prev svg{width:100%;height:100%;display:block;}
+  .prod-fn-conv{margin-top:10px;font-size:12.5px;color:var(--muted);}
+  .prod-fn-conv b{color:var(--text);}
 </style>
 </head>
 <body>
@@ -2151,6 +2191,7 @@
 
           <div class="month-summary" id="monthSummary"></div>
           <div class="month-summary month-summary-gateways" id="monthSummaryGateways"></div>
+          <div class="balances-panel" id="balancesPanel"></div>
           <div class="refunds-panel" id="refundsPanel"></div>
         </div>
 
@@ -2289,6 +2330,14 @@
             </div>
           </div>
           <div id="customStatusManageList" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="panel" id="productFunisPanel">
+          <div class="panel-head">
+            <h2><span class="sub">o fluxo visual das páginas desta oferta — clique pra abrir e editar</span>Funil do produto <span class="funnel-links-count" id="productFunisCount"></span></h2>
+            <button class="funnel-add-btn" onclick="productNewFunil()">+ Criar funil</button>
+          </div>
+          <div id="productFunisList"></div>
         </div>
 
         <div class="panel funnel-links-panel" id="funnelLinksPanel">
@@ -3100,6 +3149,114 @@ function removeRefund(id){
     updateMonthSummary();
   });
 }
+/* ---------- SALDO NOS GATEWAYS (disponível / a receber / reserva) ---------- */
+// Valores digitados por você, por gateway e por mês (o mês novo começa com o saldo do mês anterior).
+// Em gateway de dólar o saldo é em US$; os totais são convertidos pra R$ pela cotação ao vivo.
+const BAL_FIELDS = [['disp','Disponível pra sacar'], ['rec','A receber'], ['res','Reserva de emergência']];
+const BAL_MOVES = [
+  ['venda',   'Nova venda (entra em "A receber")'],
+  ['liberou', 'Liberou ("A receber" → "Disponível")'],
+  ['saque',   'Saque (sai do "Disponível")'],
+  ['reemb_d', 'Reembolso (sai do "Disponível")'],
+  ['reemb_r', 'Reembolso (sai do "A receber")'],
+  ['reserva', 'Mandar pra reserva ("Disponível" → "Reserva")'],
+  ['volta',   'Liberar da reserva ("Reserva" → "Disponível")']
+];
+function balVal(m, g, k){ return Number(((m && m.saldos && m.saldos[g]) || {})[k]) || 0; }
+function balBrl(m, g, v){ return gatewayCur(m, g) === 'USD' ? v * (fxLive.rate || 0) : v; }
+function balTotals(m){
+  const gws = monthGateways(m);
+  const t = { disp:0, rec:0, res:0, needRate:false };
+  gws.forEach(g=>{
+    if(gatewayCur(m, g) === 'USD' && !(fxLive.rate > 0)) t.needRate = true;
+    BAL_FIELDS.forEach(([k])=>{ t[k] += balBrl(m, g, balVal(m, g, k)); });
+  });
+  return t;
+}
+function balTotalsHtml(m){
+  const t = balTotals(m);
+  const box = (l, v, cls)=>`<div class="msum"><div class="l">${l}</div><div class="v bal-money ${cls||''}">${brl(v)}</div></div>`;
+  return box('Disponível pra sacar', t.disp, t.disp<0?'neg':'pos')
+    + box('A receber', t.rec, t.rec<0?'neg':'')
+    + box('Reserva de emergência', t.res, t.res<0?'neg':'')
+    + box('Total nos gateways', t.disp + t.rec + t.res, '')
+    + (t.needRate ? '<div class="bal-note">⚠️ a cotação do dólar ainda não carregou — os gateways em US$ entram nos totais só quando ela chegar.</div>' : '');
+}
+function balRowTotal(m, g){
+  const sum = BAL_FIELDS.reduce((s,[k])=> s + balVal(m, g, k), 0);
+  return gatewayCur(m, g) === 'USD'
+    ? `${fxUsd(sum)}${fxLive.rate>0 ? `<small>≈ ${brl(sum * fxLive.rate)}</small>` : ''}`
+    : brl(sum);
+}
+function renderBalances(){
+  const el = document.getElementById('balancesPanel');
+  if(!el) return;
+  const m = ensureMonth(state.finance.currentMonth);
+  const gws = monthGateways(m);
+  if(!gws.length){
+    el.innerHTML = `<div class="refunds-head"><h3>💰 Saldo nos gateways</h3></div><div class="bal-empty">Cadastre os gateways deste mês (campo "+ gateway", mais acima) pra acompanhar o quanto tem disponível pra sacar, a receber e na reserva de emergência em cada um.</div>`;
+    return;
+  }
+  const at = m.saldosAt ? new Date(m.saldosAt).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
+  el.innerHTML = `
+    <div class="refunds-head">
+      <h3>💰 Saldo nos gateways</h3>
+      <div class="refund-total">${at ? 'atualizado em ' + at : 'ainda sem valores — preencha abaixo'}</div>
+    </div>
+    <div class="bal-grid">
+      <div class="bal-row bal-head"><span>gateway</span>${BAL_FIELDS.map(([,l])=>`<span>${l}</span>`).join('')}<span>total</span></div>
+      ${gws.map(g=>{
+        const usdG = gatewayCur(m, g) === 'USD';
+        return `<div class="bal-row">
+          <span class="bal-gw">${escapeHtml(g)} <em class="${usdG?'is-usd':''}">${usdG?'US$':'R$'}</em></span>
+          ${BAL_FIELDS.map(([k,l])=>`<label class="bal-cell" data-label="${l}"><input type="number" step="any" inputmode="decimal" id="bal-${jsAttrEscape(g)}-${k}" value="${balVal(m,g,k) || ''}" placeholder="${usdG?'US$ 0':'R$ 0'}" onchange="setBalance('${jsAttrEscape(g)}','${k}',this.value)"></label>`).join('')}
+          <span class="bal-sum bal-money" id="balsum-${jsAttrEscape(g)}" data-label="total">${balRowTotal(m, g)}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="month-summary bal-totals" id="balTotals">${balTotalsHtml(m)}</div>
+    <div class="bal-move">
+      <span class="bal-move-label">Movimentar:</span>
+      <select id="balMoveGw">${gws.map(g=>`<option value="${escA(g)}">${escapeHtml(g)}</option>`).join('')}</select>
+      <select id="balMoveType">${BAL_MOVES.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
+      <input type="number" step="any" inputmode="decimal" id="balMoveVal" placeholder="valor" onkeydown="if(event.key==='Enter')balMove()">
+      <button class="add" onclick="balMove()">aplicar</button>
+    </div>
+    <div class="bal-hint">Edite os campos direto, ou use "Movimentar" pra aplicar uma venda, liberação, saque ou reembolso sem refazer a conta. Esses valores não mexem nos dias nem no lucro.</div>`;
+}
+function balTouch(m){ m.saldosAt = Date.now(); }
+function setBalance(g, k, value){
+  const m = ensureMonth(state.finance.currentMonth);
+  if(!m.saldos) m.saldos = {};
+  if(!m.saldos[g]) m.saldos[g] = {};
+  m.saldos[g][k] = Number(value) || 0;
+  balTouch(m);
+  saveState();
+  const s = document.getElementById('balsum-' + g); if(s) s.innerHTML = balRowTotal(m, g);
+  const t = document.getElementById('balTotals'); if(t) t.innerHTML = balTotalsHtml(m);
+}
+function balMove(){
+  const m = ensureMonth(state.finance.currentMonth);
+  const g = document.getElementById('balMoveGw').value;
+  const type = document.getElementById('balMoveType').value;
+  const v = Number(document.getElementById('balMoveVal').value) || 0;
+  if(!g || !(v > 0)){ showToast('Digite o valor da movimentação.', 'error'); return; }
+  if(!m.saldos) m.saldos = {};
+  const s = m.saldos[g] = Object.assign({disp:0, rec:0, res:0}, m.saldos[g] || {});
+  ['disp','rec','res'].forEach(k=>{ s[k] = Number(s[k]) || 0; });
+  if(type === 'venda') s.rec += v;
+  else if(type === 'liberou'){ s.rec -= v; s.disp += v; }
+  else if(type === 'saque') s.disp -= v;
+  else if(type === 'reemb_d') s.disp -= v;
+  else if(type === 'reemb_r') s.rec -= v;
+  else if(type === 'reserva'){ s.disp -= v; s.res += v; }
+  else if(type === 'volta'){ s.res -= v; s.disp += v; }
+  ['disp','rec','res'].forEach(k=>{ s[k] = round2(s[k]); });
+  balTouch(m);
+  saveState();
+  renderBalances();
+  showToast('Saldo atualizado.');
+}
 function round2(n){ return Math.round((Number(n)||0) * 100) / 100; }
 function fxFmtRate(r){ return 'R$ ' + (Number(r)||0).toLocaleString('pt-BR', {minimumFractionDigits:4, maximumFractionDigits:4}); }
 async function fxFetchJson(url){
@@ -3266,6 +3423,8 @@ function fxUpdateWidget(){
       mEl.innerHTML = '';
     }
   }
+  const bt = document.getElementById('balTotals');
+  if(bt){ const mm = state.finance.months[state.finance.currentMonth]; if(mm) bt.innerHTML = balTotalsHtml(mm); }
   fxConvUpdate();
 }
 function fxConvUpdate(){
@@ -5703,6 +5862,42 @@ function growAllTextareas(containerId){
   if(!container) return;
   container.querySelectorAll('textarea').forEach(autoGrow);
 }
+/* ---------- FUNIL VISUAL DENTRO DE CADA PRODUTO ---------- */
+function renderProductFunis(){
+  const el = document.getElementById('productFunisList');
+  const p = currentProduct();
+  if(!el || !p) return;
+  const list = (state.funis || []).filter(f => f.produtoId === p.id);
+  const cnt = document.getElementById('productFunisCount');
+  if(cnt) cnt.innerText = list.length === 0 ? '' : (list.length === 1 ? '1 funil' : list.length + ' funis');
+  if(!list.length){
+    el.innerHTML = `<div class="fn-empty-grp">Este produto ainda não tem funil. Clique em "+ Criar funil" pra montar o fluxo das páginas (vendas, checkout, upsell...).</div>`;
+    return;
+  }
+  el.innerHTML = list.map(f=>{
+    const nPag = f.nodes.filter(n => n.tipo !== 'trafego').length;
+    const ativo = f.ativo !== false;
+    return `<div class="prod-fn-card ${ativo?'':'paused'}">
+      <div class="prod-fn-head">
+        <b>${fnEsc(f.nome)}</b>
+        <span>${nPag} página${nPag===1?'':'s'}</span>
+        <span class="${ativo?'ok':'off'}">● ${ativo?'ativo':'pausado'}</span>
+        <button class="fm-btn" onclick="openProductFunil('${f.id}')">abrir / editar funil</button>
+      </div>
+      <div class="prod-fn-prev" onclick="openProductFunil('${f.id}')" title="clique pra abrir o funil no editor">${fnMiniPreview(f, true)}</div>
+      ${f.conversao ? `<div class="prod-fn-conv">📈 conversão do funil: <b>${fnEsc(f.conversao)}</b></div>` : ''}
+    </div>`;
+  }).join('');
+}
+function openProductFunil(id){
+  switchTab('funis');
+  openFunil(id);
+}
+function productNewFunil(){
+  const p = currentProduct();
+  switchTab('funis');
+  toggleNewFunilForm(true, p ? p.id : '');
+}
 function renderProducts(){
   renderProductSelect();
   const product = currentProduct();
@@ -5722,6 +5917,7 @@ function renderProducts(){
   if(titleInput && document.activeElement !== titleInput) titleInput.value = product.nome;
   renderProductStatusSelect();
   renderCustomStatusManageList();
+  renderProductFunis();
   document.getElementById('funnelLinksList').innerHTML = funnelLinksHtml(product.funnelLinks||[]);
   const countEl = document.getElementById('funnelLinksCount');
   if(countEl){
@@ -7598,6 +7794,7 @@ function ensureMonth(key){
     const prev = state.finance.months[shiftMonthKey(key, -1)];
     if(prev && prev.metaTax) state.finance.months[key].metaTax = { on: prev.metaTax.on !== false, rate: prev.metaTax.rate != null ? Number(prev.metaTax.rate) : 12 };
     if(prev && prev.fatCur === 'USD') state.finance.months[key].fatCur = 'USD';
+    if(prev && prev.saldos){ state.finance.months[key].saldos = JSON.parse(JSON.stringify(prev.saldos)); state.finance.months[key].saldosAt = prev.saldosAt; }
     if(prev){ // mês novo começa com os mesmos gateways (e moedas) do mês anterior, mas a partir daí cada mês é independente
       state.finance.months[key].gateways = monthGateways(prev).slice();
       state.finance.months[key].gatewayCur = Object.assign({}, prev.gatewayCur || {});
@@ -7947,6 +8144,7 @@ function renderFinanceTable(){
     if(showFx){ fxEnsureTimer(); fxRefresh(false); }
   }
   updateMonthSummary();
+  renderBalances();
   renderRefunds();
 }
 
@@ -10377,7 +10575,7 @@ function addFunil(){
   openFunil(f.id);
   if(f.nodes.length) fnFit(); // funil novo já abre com tudo visível na tela
 }
-function fnMiniPreview(f){
+function fnMiniPreview(f, labels){
   if(!f.nodes.length) return '<div class="fn-empty-grp" style="padding:32px 0;text-align:center;">funil vazio</div>';
   const hOf = n => n.tipo==='trafego' ? 240 : n.tipo==='backredirect' ? 80 : 170;
   let minX=1e9, minY=1e9, maxX=0, maxY=0;
@@ -10392,7 +10590,22 @@ function fnMiniPreview(f){
     const c = FN_MINI_COLOR[n.tipo] || '#3b82f6';
     return `<rect x="${n.x}" y="${n.y}" width="${FN_W}" height="${hOf(n)}" rx="18" fill="${c}" fill-opacity="${n.ativo===false?0.12:0.3}" stroke="${c}" stroke-width="5"/>`;
   }).join('');
-  return `<svg viewBox="${minX-pad} ${minY-pad} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${lines}${rects}</svg>`;
+  // com labels=true (tela do produto): escreve emoji, nome e ticket dentro de cada página
+  const texts = labels ? f.nodes.map(n=>{
+    const cx = n.x + FN_W/2, cy = n.y + hOf(n)/2;
+    const nome = String(n.titulo || '').slice(0, 15);
+    const tk = (FN_TICKET_TYPES.includes(n.tipo) && Number(n.ticket) > 0) ? formatTicket(n.ticket, n.ticketMoeda) : '';
+    if(hOf(n) < 100){ // página baixinha (backredirect): só nome + ticket, sem emoji
+      return `<g text-anchor="middle" style="pointer-events:none"><text x="${cx}" y="${cy - (tk?4:-8)}" font-size="22" font-weight="700" fill="#e6edf3">${fnEsc(nome)}</text>`
+        + (tk ? `<text x="${cx}" y="${cy + 22}" font-size="20" font-weight="700" fill="#22c55e">${fnEsc(tk)}</text>` : '') + `</g>`;
+    }
+    return `<g text-anchor="middle" style="pointer-events:none">`
+      + `<text x="${cx}" y="${cy - (tk?14:2)}" font-size="46">${n.emoji ? fnEsc(n.emoji) : ''}</text>`
+      + `<text x="${cx}" y="${cy + (tk?26:40)}" font-size="22" font-weight="700" fill="#e6edf3">${fnEsc(nome)}</text>`
+      + (tk ? `<text x="${cx}" y="${cy + 54}" font-size="20" font-weight="700" fill="#22c55e">${fnEsc(tk)}</text>` : '')
+      + `</g>`;
+  }).join('') : '';
+  return `<svg viewBox="${minX-pad} ${minY-pad} ${w} ${h}" preserveAspectRatio="xMidYMid meet">${lines}${rects}${texts}</svg>`;
 }
 function renderFunisList(){
   const el = document.getElementById('funisGrid');
