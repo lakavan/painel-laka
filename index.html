@@ -1929,7 +1929,7 @@
   .wal-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);}
   .wal-line input{width:105px;max-width:52%;box-sizing:border-box;text-align:right;font-family:var(--mono);font-size:12.5px;font-weight:600;padding:4px 7px;background:transparent;border:1px solid transparent;}
   .wal-line input:hover,.wal-line input:focus{border-color:var(--border);background:var(--bg);}
-  .wal-card-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--wc-bd);padding-top:7px;margin-top:3px;font-size:12px;font-weight:700;}
+  .wal-card-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--wc-bd);padding-top:7px;margin-top:3px;font-size:12px;font-weight:700;}
   .wal-card-total b{font-family:var(--mono);font-size:13.5px;text-align:right;}
   .wal-card-total small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);}
   .wal-card-total.sub{border-top:none;padding-top:0;margin-top:0;font-weight:400;color:var(--muted);font-size:11px;}
@@ -1985,6 +1985,78 @@
   .wal-leg i{width:11px;height:11px;border-radius:3px;flex-shrink:0;}
   .wal-leg span{flex:1;min-width:0;}
   .wal-leg em{font-style:normal;font-family:var(--mono);color:var(--muted);font-size:11.5px;}
+
+  /* ===== topo da Central financeira (cards, meta, seções de totais) ===== */
+  .wk-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
+  .wk-card{--wk-a:#0b2a6b;--wk-b:#071a3f;--wk-bd:rgba(59,130,246,.65);--wk-glow:rgba(59,130,246,.65);--wk-tc:#8ec5ff;position:relative;overflow:hidden;min-width:0;border-radius:14px;padding:16px 18px;border:1px solid var(--wk-bd);background:linear-gradient(135deg,var(--wk-a),var(--wk-b));box-shadow:0 12px 32px -16px var(--wk-glow);}
+  .wk-card.red{--wk-a:#3d0b1b;--wk-b:#1b0610;--wk-bd:rgba(240,69,92,.65);--wk-glow:rgba(240,69,92,.6);--wk-tc:#ff8aa0;}
+  .wk-card.gold{--wk-a:#0b2a5c;--wk-b:#071a3b;--wk-bd:rgba(59,130,246,.6);--wk-glow:rgba(34,184,230,.5);--wk-tc:#ffc46b;}
+  .wk-card-h{position:relative;z-index:1;display:flex;align-items:center;gap:12px;}
+  .wk-card-ico{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--wk-tc);}
+  .wk-card-ico svg{width:34px;height:34px;}
+  .wk-card.gold .wk-card-ico{color:#38c8f0;}
+  .wk-card-t{font-family:var(--display);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--wk-tc);line-height:1.15;}
+  .wk-card-s{font-size:12.5px;color:#b6c2d9;margin-top:2px;}
+  .wk-card-v{position:relative;z-index:1;font-family:var(--display);font-size:32px;font-weight:800;color:#fff;margin-top:8px;overflow-wrap:anywhere;line-height:1.1;}
+  .wk-card-v.neg{color:#ff8aa0;}
+  .wk-spark{position:absolute;right:0;bottom:0;width:58%;height:62%;pointer-events:none;color:var(--wk-tc);}
+  .wk-alert{position:absolute;right:14px;top:14px;z-index:1;width:30px;height:30px;border-radius:50%;background:#f0455c;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(240,69,92,.8);}
+  .wk-alert svg{width:16px;height:16px;}
+
+  .wk-meta{display:grid;grid-template-columns:minmax(210px,auto) 1fr minmax(190px,auto);align-items:center;gap:22px;padding:16px 22px;margin-bottom:14px;border-radius:14px;border:1px solid rgba(59,130,246,.5);background:linear-gradient(135deg,#0a1f4d,#071634);box-shadow:0 12px 32px -18px rgba(59,130,246,.7);}
+  .wk-meta-l{display:flex;align-items:center;gap:14px;min-width:0;}
+  .wk-meta-l .tro{width:48px;height:48px;color:#f5b942;flex-shrink:0;}
+  .wk-meta-title{font-family:var(--display);font-size:19px;font-weight:800;color:#f5b942;line-height:1.1;}
+  .wk-meta-sub{font-size:12.5px;color:#b6c2d9;margin-top:3px;}
+  .wk-barwrap{position:relative;padding-top:30px;min-width:0;}
+  .wk-bubble{position:absolute;top:0;transform:translateX(-50%);background:linear-gradient(135deg,#1d8bff,#2563eb);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px;box-shadow:0 0 14px rgba(34,150,255,.6);white-space:nowrap;transition:left .35s;}
+  .wk-bar{height:14px;border-radius:999px;background:rgba(148,163,184,.14);border:1px solid rgba(59,130,246,.28);overflow:hidden;}
+  .wk-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1d6fff,#22b8f0);box-shadow:0 0 14px rgba(34,150,255,.7);transition:width .35s;}
+  .wk-barnote{margin-top:8px;font-size:13px;color:#b6c2d9;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .wk-barnote b{color:#fff;font-family:var(--mono);font-size:13px;}
+  .wk-barnote input.wk-meta-input{width:116px;min-width:0;flex:0 0 auto;padding:3px 7px;font-family:var(--mono);font-size:13px;font-weight:700;background:transparent;border:1px solid transparent;color:var(--text);}
+  .wk-barnote input.wk-meta-input:hover,.wk-barnote input.wk-meta-input:focus{border-color:var(--border-strong);background:var(--bg);}
+  .wk-meta-r{display:flex;align-items:center;gap:14px;border-left:1px solid var(--border-strong);padding-left:22px;}
+  .wk-meta-r .tg{width:40px;height:40px;color:#38c8f0;flex-shrink:0;}
+  .wk-meta-r small{display:block;font-size:12.5px;color:#d3dbea;}
+  .wk-meta-r b{display:block;font-family:var(--display);font-size:21px;font-weight:800;color:#38c8f0;}
+
+  .wk-sec{background:rgba(255,255,255,.012);border:1px solid var(--border);border-radius:14px;padding:12px 14px 14px;margin-bottom:12px;}
+  .wk-sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-family:var(--display);font-weight:700;font-size:15px;}
+  .wk-sec-h svg{width:22px;height:22px;color:#3b9bff;flex-shrink:0;}
+  .wk-sec-h small{font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--muted2);}
+  .wk-grid{display:grid;gap:10px;}
+  .wk-grid.k3{grid-template-columns:repeat(3,1fr);}
+  .wk-grid.k4{grid-template-columns:repeat(4,1fr);}
+  .wk-grid.k5{grid-template-columns:repeat(5,1fr);}
+  .wk-tile{min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));border:1px solid var(--border);border-radius:11px;padding:12px 14px;}
+  .wk-tile .l{font-size:12px;color:#d3dbea;text-transform:uppercase;letter-spacing:.3px;line-height:1.3;}
+  .wk-tile .s{font-size:10.5px;color:var(--muted);line-height:1.3;}
+  .wk-tile .v{font-family:var(--display);font-size:22px;font-weight:800;margin-top:6px;overflow-wrap:anywhere;}
+  .wk-tile .v.neg{color:#ff6b84;}
+  .wk-tile.hl{display:flex;align-items:center;gap:12px;border-color:rgba(59,130,246,.7);background:linear-gradient(135deg,rgba(37,99,235,.26),rgba(8,20,50,.6));box-shadow:0 0 18px -6px rgba(59,130,246,.7);}
+  .wk-tile.hl .l,.wk-tile.hl .v{color:#38c8f0;}
+  .wk-tile.hl .wk-hl-ico{width:34px;height:34px;color:#5ea8ff;flex-shrink:0;}
+  .wk-tile.row{display:flex;align-items:center;gap:12px;}
+  .wk-tile.row .l{text-transform:none;font-size:12px;color:#c3cddf;letter-spacing:0;}
+  .wk-tile.row .v{font-size:19px;margin-top:2px;}
+  .wk-tile.plain{background:transparent;border-color:transparent;}
+  .wk-tile.plain .l{text-transform:none;font-size:12.5px;}
+  .wk-ic{--ic:#3b82f6;--ic-bg:rgba(59,130,246,.16);--ic-bd:rgba(59,130,246,.5);width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--ic-bg);border:1px solid var(--ic-bd);color:var(--ic);}
+  .wk-ic svg{width:20px;height:20px;}
+  .wk-ic.red{--ic:#ff4d6a;--ic-bg:rgba(240,69,92,.16);--ic-bd:rgba(240,69,92,.5);}
+  .wk-ic.green{--ic:#22c55e;--ic-bg:rgba(34,197,94,.14);--ic-bd:rgba(34,197,94,.5);}
+  @media(max-width:1000px){
+    .wk-hero{grid-template-columns:1fr;}
+    .wk-meta{grid-template-columns:1fr;gap:14px;}
+    .wk-meta-r{border-left:none;padding-left:0;}
+    .wk-grid.k4,.wk-grid.k5{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:700px){
+    .wk-grid.k3{grid-template-columns:1fr;}
+    .wk-grid.k4,.wk-grid.k5{grid-template-columns:1fr;}
+    .wk-card-v{font-size:27px;}
+  }
 
   body.hide-financials .wal-money,
   body.hide-financials .wal-line input,
@@ -3193,6 +3265,13 @@ function formatTicket(value, moeda){
 // Assim lucro, ROAS, gráficos e resumos continuam funcionando em reais, sem mudar nada neles.
 const FX_CACHE_KEY = 'laka_fx_usdbrl_v1';
 let fxLive = { rate:0, ts:0, src:'', status:'idle' }; // status: idle | loading | ok | error
+/* CDI ao vivo (% ao ano) — série 4389 do Banco Central; se falhar, Selic meta (série 432) − 0,10; guarda o último valor no aparelho */
+const CDI_CACHE_KEY = 'laka_cdi_v1';
+let cdiLive = { rate:0, ts:0, src:'', date:'', status:'idle', tryTs:0 }; // status: idle | loading | ok | cache | error
+try{
+  const c = JSON.parse(localStorage.getItem(CDI_CACHE_KEY) || 'null');
+  if(c && c.rate > 0) cdiLive = { rate:c.rate, ts:c.ts || 0, src:c.src || '', date:c.date || '', status:'cache', tryTs:0 };
+}catch(e){}
 let fxTimer = null;
 (function fxLoadCache(){
   try{
@@ -3423,6 +3502,7 @@ function walEnsure(){
   }
   const w = state.wallet;
   ['gateways','banks','bills','adCharges'].forEach(k=>{ if(!Array.isArray(w[k])) w[k] = []; });
+  if(typeof w.meta !== 'number') w.meta = 500000;   // meta do ano (editável no banner do topo)
   if(!Array.isArray(w.pfCosts)){
     // custos fixos pessoais: começa com a sua planilha (pode editar, apagar e adicionar)
     w.pfCosts = WAL_PF_SEED.map(([grupo, nome, valor])=>({ id: uid(), grupo, nome, valor }));
@@ -3430,6 +3510,8 @@ function walEnsure(){
   w.banks.forEach(b=>{
     if(b.saldo !== undefined){ if(b.cc === undefined) b.cc = Number(b.saldo) || 0; delete b.saldo; } // versão antiga: saldo único = conta corrente
     ['invest','cc','limite','fatura'].forEach(k=>{ b[k] = Number(b[k]) || 0; });
+    if(b.cdiPct === undefined) b.cdiPct = /conta\s*simples/i.test(b.nome || '') ? 74 : 0;
+    b.cdiPct = Number(b.cdiPct) || 0;
     if(b.tipo !== 'pf') b.tipo = 'pj';
   });
   return w;
@@ -3455,9 +3537,52 @@ function walChain(ref){
 }
 function walAssetLabel(a){ return !a ? '' : (a.tipo === 'BM' ? bmDisplayName(a) : a.nome); }
 
+
+const CDI_FALLBACK = 13.65;   // último CDI conhecido (10/12/2026): só entra se o Banco Central não responder e não houver valor guardado
+function walCdiRate(){ return cdiLive.rate > 0 ? cdiLive.rate : (cdiLive.status === 'error' ? CDI_FALLBACK : 0); }
+function walCdiLabel(){
+  if(!(cdiLive.rate > 0)) return cdiLive.status === 'error' ? 'CDI ~' + CDI_FALLBACK.toLocaleString('pt-BR', {minimumFractionDigits:2}) + '% a.a. (último conhecido)' : 'buscando o CDI…';
+  return 'CDI ' + cdiLive.rate.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '% a.a.' + (cdiLive.date ? ' · ' + cdiLive.date.slice(0,5) : '');
+}
+async function cdiRefresh(force){
+  if(cdiLive.status === 'loading') return;
+  const now = Date.now();
+  if(!force){
+    if(cdiLive.rate > 0 && cdiLive.status === 'ok' && cdiLive.ts && now - cdiLive.ts < 6 * 3600 * 1000) return;
+    if(cdiLive.tryTs && now - cdiLive.tryTs < 5 * 60 * 1000) return;
+  }
+  const before = cdiLive.status;
+  cdiLive.status = 'loading'; cdiLive.tryTs = now;
+  let rate = 0, src = '', date = '';
+  const pick = j => { const x = Array.isArray(j) && j[0] ? j[0] : null; return x ? { v: parseFloat(String(x.valor).replace(',', '.')), d: String(x.data || '') } : { v:0, d:'' }; };
+  try{
+    const p = pick(await fxFetchJson('https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json'));
+    if(p.v > 0){ rate = p.v; src = 'Banco Central (CDI)'; date = p.d; }
+  }catch(e){}
+  if(!(rate > 0)){
+    try{
+      const p = pick(await fxFetchJson('https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json'));
+      if(p.v > 0){ rate = Math.round((p.v - 0.10) * 100) / 100; src = 'Banco Central (Selic − 0,10)'; date = p.d; }
+    }catch(e){}
+  }
+  if(rate > 0){
+    cdiLive = { rate, ts: Date.now(), src, date, status:'ok', tryTs: now };
+    try{ localStorage.setItem(CDI_CACHE_KEY, JSON.stringify({ rate, ts: cdiLive.ts, src, date })); }catch(e){}
+  } else {
+    cdiLive.status = cdiLive.rate > 0 ? 'cache' : 'error';
+  }
+  if(document.getElementById('walTotals')) walRefreshTotals();
+}
+/* rendimento estimado do saldo da conta corrente: saldo × CDI × (% do CDI que cai de fato na conta) */
+function walYieldBank(b){
+  const r = walCdiRate(), p = Number(b.cdiPct) || 0, base = Math.max(0, Number(b.cc) || 0);
+  if(!(r > 0) || !(p > 0) || !(base > 0)) return { m:0, d:0 };
+  const f = p / 100, i = r / 100;
+  return { m: base * (Math.pow(1 + i, 1/12) - 1) * f, d: base * (Math.pow(1 + i, 1/252) - 1) * f };
+}
 function walTotals(){
   const w = walEnsure();
-  const t = { disp:0, rec:0, res:0, invest:0, cc:0, limite:0, fatura:0, ads:0, pjBank:0, pfBank:0, pfCost:0, coCost:0, needRate:false };
+  const t = { yieldM:0, yieldD:0, disp:0, rec:0, res:0, invest:0, cc:0, limite:0, fatura:0, ads:0, pjBank:0, pfBank:0, pfCost:0, coCost:0, needRate:false };
   w.gateways.forEach(g=>{
     let f = 1;
     if(g.moeda === 'USD'){
@@ -3471,6 +3596,7 @@ function walTotals(){
   w.banks.forEach(b=>{
     t.invest += b.invest; t.cc += b.cc; t.limite += b.limite; t.fatura += b.fatura;
     if(b.tipo === 'pf') t.pfBank += b.invest + b.cc; else t.pjBank += b.invest + b.cc;
+    const y = walYieldBank(b); t.yieldM += y.m; t.yieldD += y.d;
   });
   w.adCharges.forEach(x=>{ if(!x.pago) t.ads += Number(x.valor)||0; });
   w.pfCosts.forEach(x=>{ t.pfCost += Number(x.valor)||0; });
@@ -3498,6 +3624,8 @@ function walSumValue(key){
   if(key === 'pfTotal') return t.pfCost;
   if(key === 'coTotal') return t.coCost;
   if(key === 'adTotal') return t.ads;
+  if(key === 'yieldTotal') return t.yieldM;
+  if(p[0] === 'yieldM' || p[0] === 'yieldD'){ const bk = w.banks.find(x=>x.id === p[1]); return bk ? walYieldBank(bk)[p[0] === 'yieldM' ? 'm' : 'd'] : 0; }
   if(p[0] === 'grp') return w.pfCosts.filter(x=>(x.grupo||'Outros') === key.slice(4)).reduce((s,x)=>s + (Number(x.valor)||0), 0);
   if(p[0] === 'ad'){
     let s = 0;
@@ -3551,41 +3679,125 @@ function walToggleAdd(id){
   const inp = el.querySelector('input,select');
   if(el.classList.contains('open') && inp) inp.focus();
 }
+const WK_ICONS = {
+  bars:'<rect x="3" y="12" width="4" height="9" rx="1" fill="currentColor"/><rect x="10" y="7" width="4" height="14" rx="1" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1" fill="currentColor"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>',
+  check:'<circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3L16.5 9"/>',
+  bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.8" r="1.1" fill="currentColor"/>',
+  down:'<path d="M12 4v14M6 13l6 6 6-6"/>',
+  up:'<path d="M12 20V6M6 11l6-6 6 6"/>',
+  shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
+  trophy:'<path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+  alert:'<path d="M12 6v7M12 17v.5" stroke-width="3"/>'
+};
+function wkIco(n, cls){ return `<svg ${cls?`class="${cls}" `:''}viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${WK_ICONS[n]||''}</svg>`; }
+const WK_SPARK_UP = '<svg class="wk-spark" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 60 C25 58 45 46 75 48 S120 34 150 24 S185 10 200 6 L200 70 L0 70Z" fill="currentColor" opacity=".10"/><path d="M0 60 C25 58 45 46 75 48 S120 34 150 24 S185 10 200 6" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>';
+const WK_SPARK_WAVE = '<svg class="wk-spark" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 58 C30 62 50 40 85 46 S130 52 160 32 S190 20 200 22 L200 70 L0 70Z" fill="currentColor" opacity=".10"/><path d="M0 58 C30 62 50 40 85 46 S130 52 160 32 S190 20 200 22" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>';
+
+/* meta do ano: usa o "Saldo total" (gateways + bancos) */
+function walMetaInfo(t){
+  const meta = Number((walEnsure()).meta) || 0;
+  const pct = meta > 0 ? Math.max(0, t.all / meta * 100) : 0;
+  return { meta, pct, bar: Math.min(100, pct), rest: Math.max(0, meta - t.all) };
+}
+function walMeta0(v){ return 'R$ ' + (Number(v)||0).toLocaleString('pt-BR', {maximumFractionDigits:0}); }
+function walPct1(p){ return p.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%'; }
+function walMetaUpdate(){
+  const t = walTotals(), m = walMetaInfo(t);
+  const set = (id, fn)=>{ const e = document.getElementById(id); if(e) fn(e); };
+  set('wkMetaSub',    e=>{ e.textContent = 'Bora alcançar os ' + walMeta0(m.meta) + ' em ' + new Date().getFullYear() + '!'; });
+  set('wkMetaBar',    e=>{ e.style.width = m.bar + '%'; });
+  set('wkMetaBubble', e=>{ e.style.left = Math.min(94, Math.max(6, m.bar)) + '%'; e.textContent = walPct1(m.pct); });
+  set('wkMetaRest',   e=>{ e.textContent = m.meta > 0 && m.rest <= 0 ? 'Meta batida! 🎉' : brl(m.rest); });
+  set('wkMetaRestL',  e=>{ e.textContent = m.meta > 0 && m.rest <= 0 ? 'Parabéns!' : 'Faltam apenas'; });
+}
+function walSetMeta(v){
+  const w = walEnsure();
+  w.meta = Math.max(0, Number(v) || 0);
+  saveState();
+  walMetaUpdate();
+}
 function walTotalsHtml(){
-  const t = walTotals();
-  const box = (l, v, cls, hl)=>`<div class="wal-kpi${hl?' hl':''}"><div class="l">${l}</div><div class="v wal-money ${cls||''}">${brl(v)}</div></div>`;
-  const neg = v => v<0 ? 'neg' : '';
+  const t = walTotals(), m = walMetaInfo(t);
+  const neg = v => v < 0 ? 'neg' : '';
+  const tile = (l, v, o)=>{ o = o || {}; return `<div class="wk-tile${o.hl?' hl':''}">${o.hl?wkIco('wallet','wk-hl-ico'):''}<div><div class="l">${l}</div>${o.s?`<div class="s">${o.s}</div>`:''}<div class="v wal-money ${neg(v)}">${brl(v)}</div></div></div>`; };
+  const rowTile = (ic, tone, l, v)=>`<div class="wk-tile row"><span class="wk-ic ${tone}">${wkIco(ic)}</span><div><div class="l">${l}</div><div class="v wal-money ${neg(v)}">${brl(v)}</div></div></div>`;
+  const reached = m.meta > 0 && m.rest <= 0;
   return `
-    <div class="wal-kpis k3">
-      ${box('Saldo total · gateways + bancos', t.all, neg(t.all), true)}
-      ${box('A pagar · faturas + anúncios', t.owed, t.owed>0?'neg':'')}
-      ${box('Saldo total − a pagar', t.net, neg(t.net), true)}
+    <div class="wk-hero">
+      <div class="wk-card">
+        ${WK_SPARK_UP}
+        <div class="wk-card-h"><span class="wk-card-ico">${wkIco('bars')}</span><div><div class="wk-card-t">Saldo total</div><div class="wk-card-s">Gateways + bancos</div></div></div>
+        <div class="wk-card-v wal-money ${neg(t.all)}">${brl(t.all)}</div>
+      </div>
+      <div class="wk-card red">
+        ${WK_SPARK_WAVE}
+        ${t.owed > 0 ? `<span class="wk-alert">${wkIco('alert')}</span>` : ''}
+        <div class="wk-card-h"><span class="wk-card-ico">${wkIco('card')}</span><div><div class="wk-card-t">A pagar</div><div class="wk-card-s">Faturas + anúncios</div></div></div>
+        <div class="wk-card-v wal-money">${brl(t.owed)}</div>
+      </div>
+      <div class="wk-card gold">
+        ${WK_SPARK_UP}
+        <div class="wk-card-h"><span class="wk-card-ico">${wkIco('check')}</span><div><div class="wk-card-t">Saldo total − a pagar</div><div class="wk-card-s">Saldo disponível</div></div></div>
+        <div class="wk-card-v wal-money ${neg(t.net)}">${brl(t.net)}</div>
+      </div>
     </div>
-    <div class="wal-kpis k4">
-      ${box('Empresa · gateways + bancos PJ', t.pj, neg(t.pj))}
-      ${box('Pessoa física · bancos PF', t.pf, neg(t.pf))}
-      ${box('Disponível pra uso · sacável + conta corrente', t.usable, neg(t.usable))}
-      ${box('Disponível + limite do cartão', t.power, neg(t.power))}
+
+    <div class="wk-meta">
+      <div class="wk-meta-l">${wkIco('trophy','tro')}<div><div class="wk-meta-title">Meta do Ano</div><div class="wk-meta-sub" id="wkMetaSub">Bora alcançar os ${walMeta0(m.meta)} em ${new Date().getFullYear()}!</div></div></div>
+      <div>
+        <div class="wk-barwrap">
+          <div class="wk-bubble" id="wkMetaBubble" style="left:${Math.min(94, Math.max(6, m.bar))}%">${walPct1(m.pct)}</div>
+          <div class="wk-bar"><i id="wkMetaBar" style="width:${m.bar}%"></i></div>
+        </div>
+        <div class="wk-barnote"><b class="wal-money">${brl(t.all)}</b> de R$ <input type="number" step="any" inputmode="decimal" class="wk-meta-input wal-bank-input" value="${walNum(m.meta)}" placeholder="meta em R$" title="clique pra mudar a meta do ano" oninput="walSetMeta(this.value)" onchange="walSetMeta(this.value)"></div>
+      </div>
+      <div class="wk-meta-r">${wkIco('target','tg')}<div><small id="wkMetaRestL">${reached ? 'Parabéns!' : 'Faltam apenas'}</small><b class="wal-money" id="wkMetaRest">${reached ? 'Meta batida! 🎉' : brl(m.rest)}</b></div></div>
     </div>
-    <div class="wal-kpis k3">
-      ${box('Custos fixos da empresa · mês', t.coCost)}
-      ${box('Custos fixos pessoais · mês', t.pfCost)}
-      ${box('Custos fixos totais · mês', t.fixed, '', true)}
-    </div>
-    <div class="wal-kpi-title">Total nos gateways</div>
-    <div class="wal-kpis k4">
-      ${box('Disponível pra sacar', t.disp, neg(t.disp))}
-      ${box('A receber', t.rec, neg(t.rec))}
-      ${box('Reserva de emergência', t.res, neg(t.res))}
-      ${box('Total nos gateways', t.gw, neg(t.gw))}
-    </div>
-    <div class="wal-kpi-title">Total nos bancos <span>empresa + pessoa física</span></div>
-    <div class="wal-kpis k4">
-      ${box('Investido', t.invest, neg(t.invest))}
-      ${box('Conta corrente', t.cc, neg(t.cc))}
-      ${box('Limite do cartão', t.limite, neg(t.limite))}
-      ${box('Faturas do cartão', t.fatura, t.fatura>0?'neg':'')}
-    </div>
+
+    <section class="wk-sec">
+      <div class="wk-sec-h">${wkIco('bank')}<span>Distribuição e Disponibilidade</span></div>
+      <div class="wk-grid k4">
+        ${tile('Empresa · gateways + bancos PJ', t.pj)}
+        ${tile('Pessoa física · bancos PF', t.pf)}
+        ${tile('Disponível pra uso', t.usable, {s:'Sacável + conta corrente'})}
+        ${tile('Disponível + limite do cartão', t.power, {s:'Sacável + conta corrente + limite (CDB + crédito)'})}
+      </div>
+    </section>
+
+    <section class="wk-sec">
+      <div class="wk-sec-h">${wkIco('calc')}<span>Custos Mensais</span></div>
+      <div class="wk-grid k3">
+        ${tile('Custos fixos da empresa · mês', t.coCost)}
+        ${tile('Custos fixos pessoais · mês', t.pfCost)}
+        ${tile('Custos fixos totais · mês', t.fixed, {hl:true})}
+      </div>
+    </section>
+
+    <section class="wk-sec">
+      <div class="wk-sec-h">${wkIco('bolt')}<span>Total nos Gateways</span></div>
+      <div class="wk-grid k4">
+        ${rowTile('down', t.disp < 0 ? 'red' : 'green', 'Disponível pra sacar', t.disp)}
+        ${rowTile('up', 'green', 'A receber', t.rec)}
+        ${rowTile('shield', 'blue', 'Reserva de emergência', t.res)}
+        <div class="wk-tile plain"><div class="l">Total nos Gateways</div><div class="v wal-money ${neg(t.gw)}">${brl(t.gw)}</div></div>
+      </div>
+    </section>
+
+    <section class="wk-sec">
+      <div class="wk-sec-h">${wkIco('bank')}<span>Total nos Bancos <small>empresa + pessoa física</small></span></div>
+      <div class="wk-grid k5">
+        ${tile('Investido', t.invest)}
+        ${tile('Conta corrente', t.cc)}
+        ${tile('Limite do cartão', t.limite, {s:'CDB + crédito'})}
+        ${tile('Faturas do cartão', t.fatura)}
+        ${tile('Rendimento estimado · mês', t.yieldM, {s: walCdiLabel() + ' · não entra no saldo'})}
+      </div>
+    </section>
     ${t.needRate ? '<div class="wal-note">⚠️ a cotação do dólar ainda não carregou — os gateways em US$ entram nos totais só quando ela chegar.</div>' : ''}`;
 }
 function walCardTotal(g){
@@ -3620,8 +3832,11 @@ function walBankCard(b){
       ${walField('banks',b.id,'cc','Conta corrente','R$ 0','wal-bank-input')}
       ${walField('banks',b.id,'limite','Limite do cartão','R$ 0','wal-bank-input')}
       ${walField('banks',b.id,'fatura','Fatura a pagar','R$ 0','wal-bank-input')}
+      ${walField('banks',b.id,'cdiPct','Rende · % do CDI','0','wal-bank-input')}
       <div class="wal-card-total"><span>Dinheiro no banco</span><b class="wal-money" id="walcard-${b.id}">${walBankTotal(b)}</b></div>
       <div class="wal-card-total sub"><span>Anúncios a cobrar neste cartão</span><b class="wal-money" data-sum="ad:bank:${b.id}">${brl(walSumValue('ad:bank:' + b.id))}</b></div>
+      <div class="wal-card-total sub" title="saldo da conta corrente × CDI × a % que você informou"><span>Rendimento estimado · mês</span><b class="wal-money" data-sum="yieldM:${b.id}">${brl(walSumValue('yieldM:' + b.id))}</b></div>
+      <div class="wal-card-total sub"><span>≈ por dia útil</span><b class="wal-money" data-sum="yieldD:${b.id}">${brl(walSumValue('yieldD:' + b.id))}</b></div>
     </div>`;
 }
 function walBankBlock(tipo){
@@ -3863,8 +4078,9 @@ function renderWallet(){
 
     ${walCostsHtml()}
 
-    <div class="wal-hint">Saldo total = gateways (disponível + a receber + reserva) + bancos (investido + conta corrente), empresa e pessoa física juntos. O limite do cartão não entra no saldo, só em "Disponível + limite". Faturas do cartão e anúncios a cobrar são descontados em "Saldo total − a pagar". Os custos fixos da empresa também aparecem na aba Financeiro e os dois lados ficam sincronizados. Esses valores não mexem nos dias nem no lucro.</div>`;
+    <div class="wal-hint">Saldo total = gateways (disponível + a receber + reserva) + bancos (investido + conta corrente), empresa e pessoa física juntos. O limite do cartão não entra no saldo, só em "Disponível + limite". Faturas do cartão e anúncios a cobrar são descontados em "Saldo total − a pagar". Os custos fixos da empresa também aparecem na aba Financeiro e os dois lados ficam sincronizados. O rendimento estimado é o saldo da conta corrente × CDI (ao vivo, do Banco Central) × a % do CDI que você informa no card do banco; não entra no saldo. Esses valores não mexem nos dias nem no lucro.</div>`;
   if(w.gateways.some(g=>g.moeda==='USD') && !(fxLive.rate > 0) && fxLive.status !== 'loading') fxRefresh(false);
+  if(w.banks.some(b=>Number(b.cdiPct) > 0)) cdiRefresh(false);
 }
 function walRefreshTotals(){
   const w = walEnsure();
@@ -3916,6 +4132,7 @@ function walSet(kind, id, k, value){
   walTouch();
   saveState();
   walRefreshTotals();
+  if(kind === 'banks' && k === 'cdiPct' && it[k] > 0) cdiRefresh(false);
 }
 function walRename(kind, id, value, field){
   const it = walFind(kind, id); if(!it) return;
@@ -3945,7 +4162,7 @@ function walAdd(kind, tipo){
     const cur = document.getElementById('walNewGwCur');
     w.gateways.push({ id: uid(), nome, moeda: (cur && cur.value === 'USD') ? 'USD' : 'BRL', disp:0, rec:0, res:0 });
   } else if(kind === 'banks'){
-    w.banks.push({ id: uid(), nome, tipo: tipo === 'pf' ? 'pf' : 'pj', invest:0, cc:0, limite:0, fatura:0 });
+    w.banks.push({ id: uid(), nome, tipo: tipo === 'pf' ? 'pf' : 'pj', invest:0, cc:0, limite:0, fatura:0, cdiPct:0 });
   }
   walTouch();
   saveState();
