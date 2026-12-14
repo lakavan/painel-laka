@@ -1876,86 +1876,96 @@
   }
 
   /* ---------- central financeira (início) ---------- */
-  .wallet-panel{background:linear-gradient(180deg,#0a1226 0%,#070d1d 100%);border-color:rgba(59,130,246,.28);box-shadow:0 0 0 1px rgba(59,130,246,.06),0 18px 50px -24px rgba(59,130,246,.35);}
+  .wallet-panel{background:var(--surface);}
   .wallet-panel .wal-sub{font-family:var(--mono);font-size:11px;color:var(--muted);}
   .wal-kpis{display:grid;gap:10px;margin-bottom:10px;}
   .wal-kpis.k3{grid-template-columns:repeat(3,1fr);}
   .wal-kpis.k4{grid-template-columns:repeat(4,1fr);}
-  .wal-kpi{background:linear-gradient(180deg,rgba(17,24,43,.9),rgba(11,17,32,.9));border:1px solid rgba(59,130,246,.18);border-radius:12px;padding:12px 14px;min-width:0;}
+  .wal-kpi{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-width:0;transition:border-color .2s;}
+  .wal-kpi:hover{border-color:var(--border-strong);}
   .wal-kpi .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;line-height:1.35;}
   .wal-kpi .v{font-family:var(--mono);font-size:18px;font-weight:700;overflow-wrap:anywhere;}
-  .wal-kpi .v.neg{color:#ef4444;}
-  .wal-kpi.hl{border-color:var(--blue);background:linear-gradient(180deg,rgba(30,58,138,.38),rgba(15,27,60,.7));box-shadow:0 0 18px -6px rgba(59,130,246,.65), inset 0 0 0 1px rgba(91,157,255,.12);}
+  .wal-kpi .v.neg{color:var(--neg);}
+  .wal-kpi.hl{border-color:rgba(59,130,246,.45);background:linear-gradient(180deg,rgba(59,130,246,.10),var(--surface2));box-shadow:var(--shadow-glow-blue);}
   .wal-kpi.hl .v{color:var(--blue-bright);}
-  .wal-kpi.hl .v.neg{color:#ef4444;}
+  .wal-kpi.hl .v.neg{color:var(--neg);}
   .wal-kpi-title{font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;margin:16px 0 8px;color:var(--text);}
   .wal-kpi-title span{color:var(--muted2);font-weight:400;letter-spacing:.6px;text-transform:none;margin-left:6px;}
-  .wal-note{font-size:12px;color:#f5a623;margin:6px 0;}
+  .wal-note{font-size:12px;color:var(--warn);margin:6px 0;}
   .wal-hint{font-size:12px;color:var(--muted);margin-top:14px;}
   .wal-empty{font-size:12.5px;color:var(--muted);padding:10px 2px;}
 
-  .wal-block{background:linear-gradient(180deg,rgba(14,22,42,.85),rgba(9,14,28,.85));border:1px solid rgba(59,130,246,.2);border-radius:14px;margin-top:14px;overflow:hidden;}
-  .wal-block-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(30,58,138,.18);border-bottom:1px solid rgba(59,130,246,.16);flex-wrap:wrap;}
+  .wal-block{background:var(--surface2);border:1px solid var(--border);border-radius:14px;margin-top:14px;overflow:hidden;}
+  .wal-block-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface3);border-bottom:1px solid var(--border);flex-wrap:wrap;}
   .wal-block-toggle{display:flex;align-items:center;gap:10px;background:transparent;border:none;color:var(--text);cursor:pointer;padding:0;font-family:inherit;text-align:left;min-width:0;}
-  .wal-ico{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 0 14px -3px rgba(59,130,246,.8);flex-shrink:0;}
-  .wal-block-title{font-size:15px;font-weight:700;}
+  .wal-ico{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:var(--blue-soft);border:1px solid rgba(59,130,246,.35);flex-shrink:0;}
+  .wal-block-title{font-family:var(--display);font-size:15px;font-weight:700;}
   .wal-block-hint{font-family:var(--mono);font-size:10.5px;color:var(--muted2);}
   .wal-block-spacer{flex:1;}
   .wal-caret{display:inline-block;transition:transform .15s;color:var(--muted);}
   .wal-caret.closed{transform:rotate(-90deg);}
   .wal-block-sum{margin-left:auto;font-family:var(--mono);font-weight:700;font-size:13px;}
-  .wal-btn{background:linear-gradient(135deg,#2563eb,#3b82f6);border:none;color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(59,130,246,.8);}
-  .wal-btn:hover{filter:brightness(1.1);}
+  .wal-btn{background:linear-gradient(135deg,var(--blue),#2563eb);border:none;color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap;transition:transform .1s, box-shadow .15s;}
+  .wal-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-glow-blue);}
   .wal-block-body{padding:12px 14px 14px;min-width:0;}
   .wal-block,.wal-two > *{min-width:0;}
   .wal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;}
-  .wal-card{min-width:0;background:rgba(17,24,43,.8);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;}
+  .wal-card{--wc:var(--blue);--wc-bg:rgba(59,130,246,.12);--wc-bd:var(--border-strong);min-width:0;background:linear-gradient(180deg,var(--wc-bg),transparent 62%),var(--surface3);border:1px solid var(--wc-bd);border-top:3px solid var(--wc);border-radius:12px;padding:10px 12px 11px;display:flex;flex-direction:column;gap:5px;transition:border-color .2s, box-shadow .2s;}
+  .wal-card:hover{box-shadow:0 8px 22px -14px var(--wc);}
   .wal-card-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
-  .wal-badge{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0;}
+  .wal-card-head input.wal-color{width:22px;min-width:22px;height:22px;padding:0;margin:0;flex:0 0 22px;border:2px solid var(--wc);border-radius:50%;background:none;cursor:pointer;overflow:hidden;-webkit-appearance:none;appearance:none;}
+  .wal-card-head input.wal-color::-webkit-color-swatch-wrapper{padding:0;}
+  .wal-card-head input.wal-color::-webkit-color-swatch{border:none;border-radius:50%;}
+  .wal-card-head input.wal-color::-moz-color-swatch{border:none;border-radius:50%;}
   .wal-card-head input.wal-name{flex:1;min-width:0;background:transparent;border:1px solid transparent;font-weight:700;font-size:13.5px;padding:3px 5px;border-radius:6px;}
   .wal-card-head input.wal-name:hover,.wal-card-head input.wal-name:focus{border-color:var(--border);background:var(--bg);}
   .wal-chip{font-family:var(--mono);font-size:9.5px;font-weight:700;border-radius:6px;padding:2px 7px;border:1px solid var(--border);background:var(--surface3);color:var(--muted);}
-  .wal-chip.pj{background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.4);}
-  .wal-chip.pf{background:rgba(168,85,247,.14);color:#c084fc;border-color:rgba(168,85,247,.4);}
-  .wal-chip.cur{cursor:pointer;background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.4);}
+  .wal-chip.pj{background:var(--green-soft);color:#4ade80;border-color:rgba(34,197,94,.4);}
+  .wal-chip.pf{background:rgba(139,92,246,.14);color:#a78bfa;border-color:rgba(139,92,246,.4);}
+  .wal-chip.cur{cursor:pointer;background:var(--green-soft);color:#4ade80;border-color:rgba(34,197,94,.4);}
   .wal-chip.cur.usd{background:var(--blue-soft);color:var(--blue-bright);border-color:var(--blue);}
   .wal-del{background:transparent;border:none;color:var(--muted2);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px;}
-  .wal-del:hover{color:#ef4444;background:rgba(239,68,68,.12);}
+  .wal-del:hover{color:var(--neg);background:var(--urgent-soft);}
   .wal-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);}
   .wal-line input{width:105px;max-width:52%;box-sizing:border-box;text-align:right;font-family:var(--mono);font-size:12.5px;font-weight:600;padding:4px 7px;background:transparent;border:1px solid transparent;}
   .wal-line input:hover,.wal-line input:focus{border-color:var(--border);background:var(--bg);}
-  .wal-card-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(59,130,246,.18);padding-top:7px;margin-top:3px;font-size:12px;font-weight:700;}
+  .wal-card-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--wc-bd);padding-top:7px;margin-top:3px;font-size:12px;font-weight:700;}
   .wal-card-total b{font-family:var(--mono);font-size:13.5px;text-align:right;}
   .wal-card-total small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);}
   .wal-card-total.sub{border-top:none;padding-top:0;margin-top:0;font-weight:400;color:var(--muted);font-size:11px;}
   .wal-card-total.sub b{font-size:11.5px;color:var(--text);}
-  .wal-card-add{border:1.5px dashed rgba(59,130,246,.5);background:rgba(30,58,138,.1);align-items:stretch;justify-content:center;text-align:center;gap:7px;}
+  .wal-card-add{border:1.5px dashed rgba(59,130,246,.45);border-top:1.5px dashed rgba(59,130,246,.45);background:var(--blue-soft);align-items:stretch;justify-content:center;text-align:center;gap:7px;}
   .wal-add-ico{width:38px;height:38px;border-radius:50%;border:2px solid var(--blue);color:var(--blue-bright);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto;}
   .wal-add-title{font-weight:700;font-size:13px;}
-  .wal-addbox{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:10px;border:1px dashed rgba(59,130,246,.45);border-radius:10px;background:rgba(30,58,138,.12);}
+  .wal-addbox{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:10px;border:1px dashed rgba(59,130,246,.4);border-radius:10px;background:var(--blue-soft);}
   .wal-addbox.open{display:flex;}
   .wal-addbox input[type=text]{flex:1 1 160px;min-width:0;}
   .wal-addbox select{flex:1 1 140px;min-width:0;}
   .wal-addbox input[type=number]{flex:0 1 130px;width:130px;}
 
-  .wal-table{display:flex;flex-direction:column;border:1px solid rgba(59,130,246,.18);border-radius:10px;overflow:hidden;}
+  .wal-table{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
   .wal-thead,.wal-trow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 120px 1.4fr 120px;gap:8px;align-items:center;padding:7px 10px;font-size:12.5px;}
   .wal-thead.c3,.wal-trow.c3{grid-template-columns:1.4fr 1fr .8fr;}
   .wal-thead.c4,.wal-trow.c4{grid-template-columns:1.3fr 1fr .8fr 34px;}
+  .wal-thead.c5,.wal-trow.c5{grid-template-columns:1.3fr .95fr 1.15fr .85fr 34px;}
   .wal-thead.c3b,.wal-trow.c3b{grid-template-columns:2fr 1fr 34px;}
-  .wal-thead{background:rgba(30,58,138,.28);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
-  .wal-trow{border-top:1px solid rgba(59,130,246,.1);}
+  .wal-thead{background:var(--surface3);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  .wal-trow{border-top:1px solid var(--border);}
+  .wal-trow:hover{background:rgba(255,255,255,.015);}
   .wal-trow.paid{opacity:.5;}
-  .wal-trow.total{background:rgba(30,58,138,.18);font-weight:700;}
+  .wal-trow.total{background:var(--surface3);font-weight:700;}
   .wal-trow .r,.wal-thead .r{text-align:right;font-family:var(--mono);}
-  .wal-trow input[type=text],.wal-trow input[type=number]{width:100%;box-sizing:border-box;background:transparent;border:1px solid transparent;padding:4px 6px;font-size:12.5px;}
+  .wal-trow input[type=text],.wal-trow input[type=number],.wal-trow select{width:100%;min-width:0;box-sizing:border-box;background:transparent;border:1px solid transparent;padding:4px 6px;font-size:12.5px;}
+  .wal-trow select{font-size:12px;padding:4px 2px;cursor:pointer;}
   .wal-trow input[type=number]{text-align:right;font-family:var(--mono);font-weight:600;}
-  .wal-trow input:hover,.wal-trow input:focus{border-color:var(--border);background:var(--bg);}
+  .wal-trow input:hover,.wal-trow input:focus,.wal-trow select:hover,.wal-trow select:focus{border-color:var(--border-strong);background:var(--bg);}
+  .wal-trow small.wal-cnote{display:block;text-align:right;font-family:var(--mono);font-size:10px;color:var(--muted);padding:1px 6px 0;min-height:0;}
+  .wal-trow small.wal-cnote:empty{display:none;}
   .wal-trow-act{display:flex;align-items:center;justify-content:flex-end;gap:6px;}
   .wal-paid{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap;}
   .wal-sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;}
-  .wal-sumlist{background:rgba(17,24,43,.8);border:1px solid rgba(59,130,246,.18);border-radius:10px;padding:9px 11px;min-width:0;}
-  .wal-sumlist.total{border-color:var(--blue);background:linear-gradient(180deg,rgba(30,58,138,.38),rgba(15,27,60,.7));}
+  .wal-sumlist{background:var(--surface3);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-width:0;}
+  .wal-sumlist.total{border-color:rgba(59,130,246,.45);background:linear-gradient(180deg,rgba(59,130,246,.10),var(--surface3));}
   .wal-sumlist-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px;}
   .wal-sumrow{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:3px 0;}
   .wal-sumrow span{min-width:0;overflow:hidden;text-overflow:ellipsis;}
@@ -1968,6 +1978,7 @@
   .wal-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
   .wal-donut-ring{position:relative;width:150px;height:150px;flex-shrink:0;}
   .wal-donut-ring svg{width:100%;height:100%;display:block;}
+  .wal-donut-ring circle.seg{transition:stroke-dasharray .35s ease, stroke-dashoffset .35s ease;}
   .wal-donut-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-weight:700;font-size:11px;padding:0 30px;line-height:1.2;}
   .wal-legend{flex:1;min-width:140px;display:flex;flex-direction:column;gap:6px;}
   .wal-leg{display:flex;align-items:center;gap:8px;font-size:12.5px;}
@@ -1991,10 +2002,11 @@
     .wal-block-hint{display:none;}
     .wal-card input,.wal-card select,.wal-addbox > *{min-width:0;max-width:100%;box-sizing:border-box;}
     .wal-thead{display:none;}
-    .wal-trow,.wal-trow.c3,.wal-trow.c4,.wal-trow.c3b{grid-template-columns:1fr 1fr;padding:10px;}
+    .wal-trow,.wal-trow.c3,.wal-trow.c4,.wal-trow.c5,.wal-trow.c3b{grid-template-columns:1fr 1fr;padding:10px;}
     .wal-trow > span[data-label]::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:2px;}
     .wal-trow-act{grid-column:1 / -1;justify-content:space-between;}
     .wal-trow .r{text-align:left;}
+    .wal-trow small.wal-cnote{text-align:left;}
     .wal-donut{justify-content:center;}
   }
 
@@ -3445,7 +3457,7 @@ function walAssetLabel(a){ return !a ? '' : (a.tipo === 'BM' ? bmDisplayName(a) 
 
 function walTotals(){
   const w = walEnsure();
-  const t = { disp:0, rec:0, res:0, invest:0, cc:0, limite:0, fatura:0, bills:0, ads:0, pjBank:0, pfBank:0, pfCost:0, coCost:0, needRate:false };
+  const t = { disp:0, rec:0, res:0, invest:0, cc:0, limite:0, fatura:0, ads:0, pjBank:0, pfBank:0, pfCost:0, coCost:0, needRate:false };
   w.gateways.forEach(g=>{
     let f = 1;
     if(g.moeda === 'USD'){
@@ -3460,7 +3472,6 @@ function walTotals(){
     t.invest += b.invest; t.cc += b.cc; t.limite += b.limite; t.fatura += b.fatura;
     if(b.tipo === 'pf') t.pfBank += b.invest + b.cc; else t.pjBank += b.invest + b.cc;
   });
-  w.bills.forEach(x=>{ t.bills += Number(x.valor)||0; });
   w.adCharges.forEach(x=>{ if(!x.pago) t.ads += Number(x.valor)||0; });
   w.pfCosts.forEach(x=>{ t.pfCost += Number(x.valor)||0; });
   (state.costs || []).forEach(c=>{ t.coCost += walCostMonthly(c); });
@@ -3471,7 +3482,7 @@ function walTotals(){
   t.all = t.gw + t.bank;                  // saldo total: gateways + bancos (investido + conta corrente)
   t.pj = t.gw + t.pjBank;                 // empresa
   t.pf = t.pfBank;                        // pessoa física
-  t.owed = t.fatura + t.bills + t.ads;    // faturas + contas a pagar + anúncios a cobrar no cartão
+  t.owed = t.fatura + t.ads;              // faturas do cartão + anúncios a cobrar no cartão
   t.net = t.all - t.owed;                 // saldo total menos o que precisa pagar
   t.fixed = t.coCost + t.pfCost;          // custos fixos mensais (empresa + PF)
   return t;
@@ -3483,7 +3494,6 @@ function walSumValue(key){
   if(key === 'gwTotal') return t.gw;
   if(key === 'bankpjTotal') return t.pjBank;
   if(key === 'bankpfTotal') return t.pfBank;
-  if(key === 'billsTotal') return t.bills;
   if(key === 'fixedTotal') return t.fixed;
   if(key === 'pfTotal') return t.pfCost;
   if(key === 'coTotal') return t.coCost;
@@ -3506,11 +3516,22 @@ function walSumValue(key){
   return 0;
 }
 /* ===== visual da Central financeira ===== */
-const WAL_COLORS = ['#3b82f6','#ec4899','#f59e0b','#a855f7','#22c55e','#06b6d4','#ef4444','#84cc16'];
+const WAL_COLORS = ['#3b82f6','#22c55e','#f2a93c','#8b5cf6','#06b6d4','#f0455c','#ec4899','#84cc16'];
 function walHash(s){ let h = 0; s = String(s||''); for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0; return h; }
-function walBadge(nome){
-  const c = WAL_COLORS[walHash(nome) % WAL_COLORS.length];
-  return `<span class="wal-badge" style="background:linear-gradient(135deg,${c},${c}99)">${escapeHtml(String(nome||'?').trim().charAt(0).toUpperCase() || '?')}</span>`;
+/* cor de cada card de gateway / banco: a que você escolheu (it.cor) ou uma padrão estável pelo nome */
+function walCardColor(it){
+  if(it && /^#[0-9a-f]{6}$/i.test(String(it.cor||''))) return it.cor;
+  return WAL_COLORS[walHash(it && it.nome) % WAL_COLORS.length];
+}
+function walRgba(hex, a){ const n = parseInt(hex.slice(1), 16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; }
+function walCardStyle(it){ const c = walCardColor(it); return `--wc:${c};--wc-bg:${walRgba(c,.13)};--wc-bd:${walRgba(c,.42)};`; }
+function walSetColor(kind, id, val){
+  const it = walFind(kind, id);
+  if(!it || !/^#[0-9a-f]{6}$/i.test(String(val||''))) return;
+  it.cor = val;
+  const el = document.getElementById('walc-' + id);
+  if(el) el.setAttribute('style', walCardStyle(it));
+  saveState();
 }
 function walBlock(key, icon, title, hint, sumKey, actions, bodyHtml){
   const closed = !!walCollapsed[key];
@@ -3537,7 +3558,7 @@ function walTotalsHtml(){
   return `
     <div class="wal-kpis k3">
       ${box('Saldo total · gateways + bancos', t.all, neg(t.all), true)}
-      ${box('A pagar · faturas + contas + anúncios', t.owed, t.owed>0?'neg':'')}
+      ${box('A pagar · faturas + anúncios', t.owed, t.owed>0?'neg':'')}
       ${box('Saldo total − a pagar', t.net, neg(t.net), true)}
     </div>
     <div class="wal-kpis k4">
@@ -3586,14 +3607,14 @@ function walToggleSec(key){
 }
 function walCardHead(kind, id, nome, chipHtml){
   return `<div class="wal-card-head">
-      ${walBadge(nome)}
+      <input type="color" class="wal-color" value="${walCardColor(walFind(kind, id))}" oninput="walSetColor('${kind}','${id}',this.value)" onchange="walSetColor('${kind}','${id}',this.value)" title="escolher a cor do card">
       <input type="text" class="wal-name" value="${escA(nome)}" onchange="walRename('${kind}','${id}',this.value)" title="clique pra renomear">
       ${chipHtml || ''}
       <button class="wal-del" onclick="walRemove('${kind}','${id}')" title="remover">×</button>
     </div>`;
 }
 function walBankCard(b){
-  return `<div class="wal-card">
+  return `<div class="wal-card" id="walc-${b.id}" style="${walCardStyle(b)}">
       ${walCardHead('banks', b.id, b.nome, `<span class="wal-chip ${b.tipo==='pf'?'pf':'pj'}">${b.tipo==='pf'?'PF':'PJ'}</span>`)}
       ${walField('banks',b.id,'invest','Investido','R$ 0','wal-bank-input')}
       ${walField('banks',b.id,'cc','Conta corrente','R$ 0','wal-bank-input')}
@@ -3667,42 +3688,84 @@ function walAdsHtml(){
     </div>${orfao ? `<div class="wal-sumlist" style="margin-top:8px;">${orfao}</div>` : ''}` : '<div class="wal-empty">Nada lançado. Use "+ Lançar gasto" pra escolher o perfil, a BM e a conta de anúncio e anotar quanto já gastou e vai cobrar no cartão. Os totais por conta, BM, perfil e geral aparecem aqui.</div>'}`;
 }
 /* ---------- custos fixos: rosca + tabela ---------- */
-function walDonutHtml(items, total, label){
+function walDonutHtml(items, total){
   const C = 2 * Math.PI * 40;
   let off = 0;
-  const live = items.filter(i=>i.value > 0);
-  const segs = live.map((it, idx)=>{
+  const live = items.filter(i=>i.value > 0).sort((a,b)=>b.value - a.value);
+  const segs = live.map(it=>{
     const len = total > 0 ? it.value / total * C : 0;
-    const s = `<circle cx="60" cy="60" r="40" fill="none" stroke="${WAL_COLORS[idx % WAL_COLORS.length]}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
+    const s = `<circle class="seg" cx="60" cy="60" r="40" fill="none" stroke="${it.color}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
     off += len; return s;
   }).join('');
-  const legend = live.map((it, idx)=>`<div class="wal-leg"><i style="background:${WAL_COLORS[idx % WAL_COLORS.length]}"></i><span>${escapeHtml(it.label)}</span><em>${(it.value / total * 100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</em></div>`).join('');
+  const legend = live.map(it=>`<div class="wal-leg"><i style="background:${it.color}"></i><span>${escapeHtml(it.label)}</span><em>${(it.value / total * 100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</em></div>`).join('');
   return `<div class="wal-donut">
       <div class="wal-donut-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(148,163,184,.15)" stroke-width="16"/>${segs}</svg><div class="wal-donut-c wal-money">${brl(total)}</div></div>
       <div class="wal-legend">${legend || '<div class="wal-empty">sem valores</div>'}</div>
     </div>`;
 }
+/* categorias na ordem em que aparecem nos dados: cada uma mantém a mesma cor enquanto você digita */
 function walCostItems(kind){
   const w = walEnsure();
   const m = new Map();
   if(kind === 'pj'){
-    (state.costs || []).forEach(c=>{ const v = walCostMonthly(c); if(v > 0){ const k = c.cat || 'outro'; m.set(k, (m.get(k)||0) + v); } });
+    (state.costs || []).forEach(c=>{ const k = c.cat || 'outro'; m.set(k, (m.get(k)||0) + Math.max(0, walCostMonthly(c))); });
   } else {
-    w.pfCosts.forEach(x=>{ const v = Number(x.valor)||0; if(v > 0){ const k = x.grupo || 'Outros'; m.set(k, (m.get(k)||0) + v); } });
+    w.pfCosts.forEach(x=>{ const k = x.grupo || 'Outros'; m.set(k, (m.get(k)||0) + Math.max(0, Number(x.valor)||0)); });
   }
-  return [...m.entries()].map(([label, value])=>({ label: label.charAt(0).toUpperCase() + label.slice(1), value })).sort((a,b)=>b.value - a.value);
+  return [...m.entries()].map(([label, value], i)=>({ label: label.charAt(0).toUpperCase() + label.slice(1), value, color: WAL_COLORS[i % WAL_COLORS.length] }));
 }
 function walDonutFor(kind){
   const t = walTotals();
   return walDonutHtml(walCostItems(kind), kind === 'pj' ? t.coCost : t.pfCost);
 }
+const WAL_PJ_CATS = ['ferramenta','assinatura','imposto','contabilidade','hospedagem','trafego','outro'];
+const WAL_PJ_MODES = [['mensal','R$ por mês'],['anual','R$ por ano'],['variavel','R$ variável (fora da soma)'],['pct-fat','% do faturamento'],['pct-gasto','% do gasto em anúncios']];
+function walCostMode(c){
+  if(c.valueType === 'percentual') return c.revenueBase === 'gasto' ? 'pct-gasto' : 'pct-fat';
+  return c.freq === 'anual' ? 'anual' : (c.freq === 'variavel' ? 'variavel' : 'mensal');
+}
+function walCostNote(c){
+  if(c.valueType === 'percentual') return '= ' + brl(costComputedValue(c)) + ' /mês';
+  if(c.freq === 'anual') return '≈ ' + brl(Number(c.amount||0) / 12) + ' /mês';
+  if(c.freq === 'variavel') return 'não entra na soma';
+  return '';
+}
+function walCostEdit(id, field, value){
+  const c = (state.costs || []).find(x=>x.id === id); if(!c) return;
+  if(field === 'amount' || field === 'percent') c[field] = Number(value) || 0;
+  else if(field === 'name'){ const v = String(value || '').trim(); if(!v){ renderWallet(); return; } c.name = v; }
+  else c[field] = value;
+  saveState(); renderCosts(); updateTopStats(); walRefreshTotals();
+}
+function walCostSetMode(id, mode){
+  const c = (state.costs || []).find(x=>x.id === id); if(!c) return;
+  if(mode === 'pct-fat' || mode === 'pct-gasto'){ c.valueType = 'percentual'; c.revenueBase = mode === 'pct-gasto' ? 'gasto' : 'faturamento'; if(!c.freq) c.freq = 'mensal'; }
+  else { c.valueType = 'fixo'; c.freq = mode; }
+  saveState(); renderCosts(); updateTopStats(); renderWallet();
+}
+function walAddPj(){
+  const g = id => (document.getElementById(id) || {}).value || '';
+  const name = g('walNewPjName').trim();
+  if(!name){ showToast('Digite o nome do custo.', 'error'); return; }
+  const mode = g('walNewPjMode') || 'mensal', val = Number(g('walNewPjVal')) || 0;
+  const pct = mode === 'pct-fat' || mode === 'pct-gasto';
+  state.costs.push({ id: uid(), name, valueType: pct ? 'percentual' : 'fixo', amount: pct ? 0 : val, percent: pct ? val : 0, revenueBase: mode === 'pct-gasto' ? 'gasto' : 'faturamento', freq: pct ? 'mensal' : mode, cat: g('walNewPjCat') || 'outro' });
+  saveState(); render();
+  showToast('Custo adicionado.');
+}
 function walCostsHtml(){
   const w = walEnsure();
   const t = walTotals();
   const coRows = (state.costs || []).map(c=>{
-    const v = walCostMonthly(c);
-    const note = c.valueType === 'percentual' ? ' (%)' : (c.freq === 'anual' ? ' (÷12)' : (c.freq === 'variavel' ? ' (variável)' : ''));
-    return `<div class="wal-trow c3"><span data-label="Descrição">${escapeHtml(c.name || '—')}</span><span data-label="Categoria">${escapeHtml(c.cat || '')}${note}</span><span data-label="Valor" class="wal-money r">${c.freq === 'variavel' && c.valueType !== 'percentual' ? '—' : brl(v)}</span></div>`;
+    const pct = c.valueType === 'percentual', cur = c.cat || 'outro';
+    const cats = WAL_PJ_CATS.includes(cur) ? WAL_PJ_CATS : WAL_PJ_CATS.concat([cur]);
+    return `<div class="wal-trow c5">
+      <span data-label="Descrição"><input type="text" value="${escA(c.name||'')}" onchange="walCostEdit('${c.id}','name',this.value)"></span>
+      <span data-label="Categoria"><select onchange="walCostEdit('${c.id}','cat',this.value)">${cats.map(o=>`<option value="${escA(o)}" ${cur===o?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select></span>
+      <span data-label="Cobrança"><select onchange="walCostSetMode('${c.id}',this.value)">${WAL_PJ_MODES.map(([k,l])=>`<option value="${k}" ${walCostMode(c)===k?'selected':''}>${l}</option>`).join('')}</select></span>
+      <span data-label="${pct?'Percentual':'Valor'}"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(pct ? c.percent : c.amount)}" placeholder="${pct?'0 %':'R$ 0'}" oninput="walCostEdit('${c.id}','${pct?'percent':'amount'}',this.value)"><small class="wal-cnote" id="walpjc-${c.id}">${escapeHtml(walCostNote(c))}</small></span>
+      <span class="wal-trow-act"><button class="wal-del" onclick="removeCost('${c.id}')" title="remover">×</button></span>
+    </div>`;
   }).join('');
   const groups = [];
   w.pfCosts.forEach(x=>{ const g = x.grupo || 'Outros'; if(!groups.includes(g)) groups.push(g); });
@@ -3710,18 +3773,25 @@ function walCostsHtml(){
   const pfRows = pfSorted.map(x=>`<div class="wal-trow c4">
       <span data-label="Descrição"><input type="text" value="${escA(x.nome)}" onchange="walRename('pfCosts','${x.id}',this.value)"></span>
       <span data-label="Categoria"><input type="text" list="walPfGroups" value="${escA(x.grupo||'Outros')}" onchange="walRename('pfCosts','${x.id}',this.value,'grupo');renderWallet()"></span>
-      <span data-label="Valor"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('pfCosts','${x.id}','valor',this.value)"></span>
+      <span data-label="Valor"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" oninput="walSet('pfCosts','${x.id}','valor',this.value)" onchange="walSet('pfCosts','${x.id}','valor',this.value)"></span>
       <span class="wal-trow-act"><button class="wal-del" onclick="walRemove('pfCosts','${x.id}')" title="remover">×</button></span>
     </div>`).join('');
   return `<div class="wal-two">
     <section class="wal-block">
-      <div class="wal-block-head"><span class="wal-ico">🏛️</span><span class="wal-block-title">Custos fixos da PJ</span><span class="wal-block-spacer"></span><button class="wal-btn" onclick="switchTab('finance')">Editar no Financeiro →</button></div>
+      <div class="wal-block-head"><span class="wal-ico">🏛️</span><span class="wal-block-title">Custos fixos da PJ</span><span class="wal-block-spacer"></span><button class="wal-btn" onclick="walToggleAdd('walPjForm')">+ Adicionar</button></div>
       <div class="wal-block-body wal-cost-body">
+        <div class="wal-addbox" id="walPjForm">
+          <input type="text" id="walNewPjName" placeholder="Custo (ex.: Hospedagem)" onkeydown="if(event.key==='Enter')walAddPj()">
+          <select id="walNewPjCat">${WAL_PJ_CATS.map(o=>`<option value="${o}" ${o==='outro'?'selected':''}>${o}</option>`).join('')}</select>
+          <select id="walNewPjMode">${WAL_PJ_MODES.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select>
+          <input type="number" step="any" inputmode="decimal" id="walNewPjVal" placeholder="valor ou %" onkeydown="if(event.key==='Enter')walAddPj()">
+          <button class="add" onclick="walAddPj()">adicionar</button>
+        </div>
         <div id="walDonutPj">${walDonutFor('pj')}</div>
         <div class="wal-table">
-          <div class="wal-thead c3"><span>Descrição</span><span>Categoria</span><span class="r">Valor</span></div>
-          ${coRows || '<div class="wal-empty">Nenhum custo fixo cadastrado na aba Financeiro.</div>'}
-          <div class="wal-trow c3 total"><span>Total /mês</span><span></span><span class="wal-money r" data-sum="coTotal">${brl(t.coCost)}</span></div>
+          <div class="wal-thead c5"><span>Descrição</span><span>Categoria</span><span>Cobrança</span><span>Valor</span><span></span></div>
+          ${coRows || '<div class="wal-empty">Nenhum custo fixo da empresa ainda. Use "+ Adicionar".</div>'}
+          <div class="wal-trow c5 total"><span>Total /mês</span><span></span><span></span><span class="wal-money" data-sum="coTotal">${brl(t.coCost)}</span><span></span></div>
         </div>
       </div>
     </section>
@@ -3763,7 +3833,7 @@ function renderWallet(){
   if(atEl) atEl.textContent = w.at ? 'atualizado em ' + new Date(w.at).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : 'preencha os saldos abaixo';
   const gwCards = w.gateways.map(g=>{
     const usd = g.moeda === 'USD', ph = usd ? 'US$ 0' : 'R$ 0';
-    return `<div class="wal-card">
+    return `<div class="wal-card" id="walc-${g.id}" style="${walCardStyle(g)}">
       ${walCardHead('gateways', g.id, g.nome, `<button class="wal-chip cur ${usd?'usd':''}" onclick="walToggleCur('${g.id}')" title="trocar moeda deste gateway (R$ / US$)">${usd?'US$':'R$'}</button>`)}
       ${walField('gateways',g.id,'disp','Disponível pra sacar',ph)}
       ${walField('gateways',g.id,'rec','A receber',ph)}
@@ -3771,11 +3841,6 @@ function renderWallet(){
       <div class="wal-card-total"><span>Total</span><b class="wal-money" id="walcard-${g.id}">${walCardTotal(g)}</b></div>
     </div>`;
   }).join('');
-  const billRows = w.bills.map(x=>`<div class="wal-trow c3b">
-      <span data-label="Descrição"><input type="text" value="${escA(x.nome)}" onchange="walRename('bills','${x.id}',this.value)"></span>
-      <span data-label="Valor"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('bills','${x.id}','valor',this.value)"></span>
-      <span class="wal-trow-act"><button class="wal-del" onclick="walRemove('bills','${x.id}')" title="remover">×</button></span>
-    </div>`).join('');
   body.innerHTML = `
     <div id="walTotals">${walTotalsHtml()}</div>
 
@@ -3796,17 +3861,9 @@ function renderWallet(){
 
     ${walBlock('ads', '📢', 'Anúncios a cobrar no cartão', 'por perfil, BM, conta de anúncio e geral', 'adTotal', `<button class="wal-btn" onclick="walToggleAdd('walAdForm')">+ Lançar gasto</button>`, walAdsHtml())}
 
-    ${walBlock('bills', '🧾', 'Outras contas a pagar', 'boletos, parcelas, o que você deve', 'billsTotal', `<button class="wal-btn" onclick="walToggleAdd('walBillForm')">+ Adicionar conta</button>`, `
-      <div class="wal-addbox" id="walBillForm">
-        <input type="text" id="walNewBillName" placeholder="O que pagar (ex.: boleto fornecedor)" onkeydown="if(event.key==='Enter')walAdd('bills')">
-        <input type="number" step="any" inputmode="decimal" id="walNewBillVal" placeholder="valor" onkeydown="if(event.key==='Enter')walAdd('bills')">
-        <button class="add" onclick="walAdd('bills')">adicionar</button>
-      </div>
-      ${w.bills.length ? `<div class="wal-table"><div class="wal-thead c3b"><span>Descrição</span><span>Valor</span><span></span></div>${billRows}</div>` : '<div class="wal-empty">Nada anotado. As faturas de cartão você lança dentro de cada banco; aqui entra o resto.</div>'}`)}
-
     ${walCostsHtml()}
 
-    <div class="wal-hint">Saldo total = gateways (disponível + a receber + reserva) + bancos (investido + conta corrente), empresa e pessoa física juntos. O limite do cartão não entra no saldo, só em "Disponível + limite". Faturas, contas a pagar e anúncios a cobrar são descontados em "Saldo total − a pagar". Os custos fixos da empresa são os da aba Financeiro. Esses valores não mexem nos dias nem no lucro.</div>`;
+    <div class="wal-hint">Saldo total = gateways (disponível + a receber + reserva) + bancos (investido + conta corrente), empresa e pessoa física juntos. O limite do cartão não entra no saldo, só em "Disponível + limite". Faturas do cartão e anúncios a cobrar são descontados em "Saldo total − a pagar". Os custos fixos da empresa também aparecem na aba Financeiro e os dois lados ficam sincronizados. Esses valores não mexem nos dias nem no lucro.</div>`;
   if(w.gateways.some(g=>g.moeda==='USD') && !(fxLive.rate > 0) && fxLive.status !== 'loading') fxRefresh(false);
 }
 function walRefreshTotals(){
@@ -3818,6 +3875,8 @@ function walRefreshTotals(){
   w.gateways.forEach(g=>{ const c = document.getElementById('walcard-' + g.id); if(c) c.innerHTML = walCardTotal(g); });
   w.banks.forEach(b=>{ const c = document.getElementById('walcard-' + b.id); if(c) c.textContent = walBankTotal(b); });
   const d = document.getElementById('walDonutPf'); if(d) d.innerHTML = walDonutFor('pf');
+  const dj = document.getElementById('walDonutPj'); if(dj) dj.innerHTML = walDonutFor('pj');
+  (state.costs || []).forEach(c=>{ const e = document.getElementById('walpjc-' + c.id); if(e) e.textContent = walCostNote(c); });
 }
 
 function walAdCascade(level){
@@ -3877,24 +3936,21 @@ function walToggleCur(id){
 }
 function walAdd(kind, tipo){
   const w = walEnsure();
-  const ids = { gateways:'walNewGwName', banks:'walNewBankName-' + (tipo || 'pj'), bills:'walNewBillName' };
+  const ids = { gateways:'walNewGwName', banks:'walNewBankName-' + (tipo || 'pj') };
   const inp = document.getElementById(ids[kind]);
   const nome = (inp && inp.value || '').trim();
   if(!nome){ showToast('Digite o nome.', 'error'); if(inp) inp.focus(); return; }
-  if(kind !== 'bills' && w[kind].some(x => x.nome.toLowerCase() === nome.toLowerCase())){ showToast('Já existe um item com esse nome.', 'error'); return; }
+  if(w[kind].some(x => x.nome.toLowerCase() === nome.toLowerCase())){ showToast('Já existe um item com esse nome.', 'error'); return; }
   if(kind === 'gateways'){
     const cur = document.getElementById('walNewGwCur');
     w.gateways.push({ id: uid(), nome, moeda: (cur && cur.value === 'USD') ? 'USD' : 'BRL', disp:0, rec:0, res:0 });
   } else if(kind === 'banks'){
     w.banks.push({ id: uid(), nome, tipo: tipo === 'pf' ? 'pf' : 'pj', invest:0, cc:0, limite:0, fatura:0 });
-  } else {
-    const v = document.getElementById('walNewBillVal');
-    w.bills.push({ id: uid(), nome, valor: Number(v && v.value) || 0 });
   }
   walTouch();
   saveState();
   renderWallet();
-  showToast(kind === 'gateways' ? 'Gateway adicionado.' : kind === 'banks' ? 'Banco adicionado.' : 'Conta anotada.');
+  showToast(kind === 'gateways' ? 'Gateway adicionado.' : 'Banco adicionado.');
 }
 function walRemove(kind, id){
   const it = walFind(kind, id); if(!it) return;
