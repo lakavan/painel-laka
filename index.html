@@ -1975,16 +1975,54 @@
   .wal-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:start;}
   .wal-two .wal-block{margin-top:0;}
   .wal-cost-body{display:flex;flex-direction:column;gap:12px;}
-  .wal-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-  .wal-donut-ring{position:relative;width:150px;height:150px;flex-shrink:0;}
-  .wal-donut-ring svg{width:100%;height:100%;display:block;}
-  .wal-donut-ring circle.seg{transition:stroke-dasharray .35s ease, stroke-dashoffset .35s ease;}
-  .wal-donut-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-weight:700;font-size:11px;padding:0 30px;line-height:1.2;}
-  .wal-legend{flex:1;min-width:140px;display:flex;flex-direction:column;gap:6px;}
-  .wal-leg{display:flex;align-items:center;gap:8px;font-size:12.5px;}
-  .wal-leg i{width:11px;height:11px;border-radius:3px;flex-shrink:0;}
-  .wal-leg span{flex:1;min-width:0;}
-  .wal-leg em{font-style:normal;font-family:var(--mono);color:var(--muted);font-size:11.5px;}
+  /* ---------- custos fixos: gráfico em rosca + legenda ---------- */
+  .wal-donut{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:4px 2px;}
+  .wal-donut-ring{position:relative;width:200px;height:200px;flex-shrink:0;}
+  .wal-donut-ring svg{width:100%;height:100%;display:block;overflow:visible;}
+  .wal-donut-ring .seg{transition:opacity .2s ease;cursor:pointer;}
+  .wal-glow{opacity:.55;transition:opacity .2s ease;pointer-events:none;}
+  .wal-donut.hi .seg:not(.on){opacity:.25;}
+  .wal-donut.hi .wal-glow{opacity:.16;}
+  .wal-donut-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 36px;gap:1px;pointer-events:none;}
+  .wal-donut-ico{font-size:17px;line-height:1;margin-bottom:3px;filter:drop-shadow(0 0 7px rgba(59,130,246,.7));}
+  .wal-donut-val{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.4px;line-height:1.1;white-space:nowrap;}
+  .wal-donut-val.sm{font-size:17px;}
+  .wal-donut-per{font-size:13px;color:var(--muted);}
+  .wal-legend{flex:1;min-width:250px;display:flex;flex-direction:column;gap:2px;}
+  .wal-leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;transition:background .15s ease, opacity .15s ease;}
+  .wal-leg:hover,.wal-leg.on{background:rgba(255,255,255,.045);}
+  .wal-donut.hi .wal-leg:not(.on){opacity:.5;}
+  .wal-leg i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),var(--c) 58%);box-shadow:0 0 10px -1px var(--c);flex-shrink:0;}
+  .wal-leg-name{min-width:0;display:flex;flex-direction:column;line-height:1.25;}
+  .wal-leg-name b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .wal-leg-name small{font-size:11.5px;color:var(--muted);}
+  .wal-leg em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right;white-space:nowrap;}
+  .wal-leg strong{font-family:var(--mono);font-size:14px;font-weight:700;text-align:right;white-space:nowrap;}
+
+  /* custos fixos: fontes maiores, cabeçalho e barra de total */
+  .wal-cost-block .wal-block-head{padding:14px 16px;background:linear-gradient(180deg,rgba(59,130,246,.10),transparent),var(--surface3);}
+  .wal-cost-block .wal-ico{width:38px;height:38px;font-size:19px;border-radius:11px;box-shadow:0 0 18px -4px rgba(59,130,246,.55);}
+  .wal-cost-block .wal-block-title{font-size:18px;letter-spacing:-.2px;}
+  .wal-cost-block .wal-btn{font-size:13.5px;padding:8px 15px;border-radius:9px;}
+  .wal-cost-block .wal-block-body{padding:16px;}
+  .wal-cost-block .wal-addbox input,.wal-cost-block .wal-addbox select{font-size:14px;}
+  .wal-cost-block .wal-thead{font-size:11px;padding:10px 12px;}
+  .wal-cost-block .wal-trow{font-size:14px;padding:9px 12px;}
+  .wal-cost-block .wal-trow input[type=text],.wal-cost-block .wal-trow input[type=number]{font-size:14px;padding:6px 7px;}
+  .wal-cost-block .wal-trow select{font-size:13px;padding:6px 2px;}
+  .wal-cost-block .wal-thead.c5,.wal-cost-block .wal-trow.c5{grid-template-columns:1.35fr 1fr 1.25fr 1.1fr 30px;gap:6px;}
+  .wal-cost-block .wal-thead.c4,.wal-cost-block .wal-trow.c4{grid-template-columns:1.4fr 1fr .9fr 32px;}
+  .wal-cost-block .wal-thead.c5 span:nth-child(4),.wal-cost-block .wal-thead.c4 span:nth-child(3){text-align:right;}
+  .wal-cost-block .wal-trow small.wal-cnote{font-size:11px;white-space:nowrap;}
+  .wal-pctval{display:block;text-align:right;font-family:var(--mono);font-weight:700;font-size:14px;color:var(--blue-bright);padding:5px 7px 0;}
+  .wal-pctin{display:flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--muted);font-size:12px;}
+  .wal-pctin em{font-style:normal;font-family:var(--mono);}
+  .wal-trow .wal-pctin input[type=number]{width:74px;font-size:12.5px;padding:3px 6px;}
+  .wal-totalbar{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid rgba(59,130,246,.42);background:linear-gradient(135deg,rgba(59,130,246,.20),rgba(59,130,246,.05));box-shadow:0 10px 26px -16px rgba(59,130,246,.7);}
+  .wal-tb-ico{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;background:var(--blue-soft);border:1px solid rgba(59,130,246,.4);flex-shrink:0;}
+  .wal-tb-label{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.25;}
+  .wal-tb-label small{display:block;font-weight:400;font-size:12px;color:var(--muted);}
+  .wal-totalbar b{font-family:var(--display);font-weight:800;font-size:22px;color:var(--blue-bright);white-space:nowrap;}
 
   /* ===== topo da Central financeira (cards, meta, seções de totais) ===== */
   .wk-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px;}
@@ -2080,6 +2118,16 @@
     .wal-trow .r{text-align:left;}
     .wal-trow small.wal-cnote{text-align:left;}
     .wal-donut{justify-content:center;}
+    .wal-donut-ring{width:180px;height:180px;}
+    .wal-legend{min-width:0;flex:1 1 100%;}
+    .wal-leg{gap:10px;padding:8px 6px;}
+    .wal-totalbar b{font-size:19px;}
+    .wal-cost-block .wal-trow.c4,.wal-cost-block .wal-trow.c5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+    .wal-cost-block .wal-block-body{padding:12px;}
+    .wal-cost-block .wal-block-head{padding:12px;}
+    .wal-cost-block .wal-trow > span[data-label]::before{font-size:10px;}
+    .wal-cost-block .wal-pctval,.wal-cost-block .wal-trow small.wal-cnote{text-align:left;padding-left:0;}
+    .wal-cost-block .wal-pctin{justify-content:flex-start;}
   }
 
   /* ---------- funil dentro do produto ---------- */
@@ -2408,6 +2456,8 @@
             </select>
             <select id="costFreq">
               <option value="mensal">mensal</option>
+              <option value="trimestral">trimestral</option>
+              <option value="semestral">semestral</option>
               <option value="anual">anual</option>
               <option value="variavel">variável</option>
             </select>
@@ -2441,6 +2491,8 @@
               <input type="number" id="subAmount" placeholder="R$ 0,00" style="flex:1;min-width:100px;">
               <select id="subFreq" style="flex:1;min-width:90px;">
                 <option value="mensal">/mês</option>
+                <option value="trimestral">/trimestre</option>
+                <option value="semestral">/semestre</option>
                 <option value="anual">/ano</option>
               </select>
               <button class="add" onclick="addSubscription()">+ adicionar</button>
@@ -3517,11 +3569,13 @@ function walEnsure(){
   return w;
 }
 /* custos da empresa: lidos da aba Financeiro */
+/* períodos de cobrança: quantos meses cada cobrança cobre (variável fica de fora da soma) */
+const COST_PERIODS = { mensal:1, trimestral:3, semestral:6, anual:12 };
+function costPeriodMonths(freq){ return COST_PERIODS[freq] || 0; }
+function costMonthlyFixed(c){ const n = costPeriodMonths(c.freq); return n ? Number(c.amount||0) / n : 0; }
 function walCostMonthly(c){
   if(c.valueType === 'percentual') return costComputedValue(c);
-  if(c.freq === 'mensal') return Number(c.amount||0);
-  if(c.freq === 'anual') return Number(c.amount||0) / 12;
-  return 0;
+  return costMonthlyFixed(c);
 }
 /* ligação anúncio -> conta / BM / perfil (usa os ativos da aba de infraestrutura) */
 function walAssetById(id){ return (state.assets || []).find(a=>a.id === id); }
@@ -3932,18 +3986,62 @@ function walAdsHtml(){
     </div>${orfao ? `<div class="wal-sumlist" style="margin-top:8px;">${orfao}</div>` : ''}` : '<div class="wal-empty">Nada lançado. Use "+ Lançar gasto" pra escolher o perfil, a BM e a conta de anúncio e anotar quanto já gastou e vai cobrar no cartão. Os totais por conta, BM, perfil e geral aparecem aqui.</div>'}`;
 }
 /* ---------- custos fixos: rosca + tabela ---------- */
-function walDonutHtml(items, total){
-  const C = 2 * Math.PI * 40;
-  let off = 0;
+let walDonutSeq = 0;
+function walTint(hex, p){   // p > 0 clareia, p < 0 escurece
+  if(!/^#[0-9a-f]{6}$/i.test(hex || '')) return hex;
+  const n = parseInt(hex.slice(1), 16), t = p < 0 ? 0 : 255, k = Math.abs(p);
+  const ch = v => Math.round(v + (t - v) * k).toString(16).padStart(2, '0');
+  return '#' + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
+}
+function walDonutHi(el, i){
+  const root = el.closest ? el.closest('.wal-donut') : null; if(!root) return;
+  root.classList.toggle('hi', i >= 0);
+  root.querySelectorAll('[data-i]').forEach(n=>n.classList.toggle('on', Number(n.dataset.i) === i));
+}
+function walDonutHtml(items, total, opts){
+  opts = opts || {};
+  const id = 'wd' + (++walDonutSeq), R = 80, CX = 100, CY = 100;
   const live = items.filter(i=>i.value > 0).sort((a,b)=>b.value - a.value);
-  const segs = live.map(it=>{
-    const len = total > 0 ? it.value / total * C : 0;
-    const s = `<circle class="seg" cx="60" cy="60" r="40" fill="none" stroke="${it.color}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
-    off += len; return s;
+  const pt = deg => { const r = (deg - 90) * Math.PI / 180; return [CX + R * Math.cos(r), CY + R * Math.sin(r)]; };
+  const f = n => n.toFixed(2);
+  let acc = 0, defs = '', segs = '', glow = '';
+  live.forEach((it, i)=>{
+    const frac = total > 0 ? it.value / total : 0, span = frac * 360, c0 = it.color, c1 = walTint(c0, .38), c2 = walTint(c0, -.12);
+    let shape;
+    if(span >= 359.9 || live.length === 1){
+      defs += `<linearGradient id="${id}g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+      shape = d => `<circle ${d} cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke-width="22"`;
+      segs += `${shape(`class="seg" data-i="${i}" onmouseenter="walDonutHi(this,${i})" onmouseleave="walDonutHi(this,-1)"`)} stroke="url(#${id}g${i})"><title>${escapeHtml(it.label)}: ${(frac*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</title></circle>`;
+      glow += `${shape('')} stroke="${c0}"/>`;
+    } else {
+      const gap = Math.min(2.4, span * .4), a0 = acc + gap / 2, a1 = acc + span - gap / 2;
+      const [x0, y0] = pt(a0), [x1, y1] = pt(a1), large = (a1 - a0) > 180 ? 1 : 0;
+      const d = `M${f(x0)} ${f(y0)} A${R} ${R} 0 ${large} 1 ${f(x1)} ${f(y1)}`;
+      defs += `<linearGradient id="${id}g${i}" gradientUnits="userSpaceOnUse" x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+      segs += `<path class="seg" data-i="${i}" d="${d}" fill="none" stroke="url(#${id}g${i})" stroke-width="22" onmouseenter="walDonutHi(this,${i})" onmouseleave="walDonutHi(this,-1)"><title>${escapeHtml(it.label)}: ${(frac*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</title></path>`;
+      glow += `<path d="${d}" fill="none" stroke="${c0}" stroke-width="22"/>`;
+    }
+    acc += span;
+  });
+  const legend = live.map((it, i)=>{
+    const n = it.count || 0;
+    return `<div class="wal-leg" data-i="${i}" onmouseenter="walDonutHi(this,${i})" onmouseleave="walDonutHi(this,-1)">
+        <i style="--c:${it.color}"></i>
+        <span class="wal-leg-name"><b>${escapeHtml(it.label)}</b><small>${n} ${n === 1 ? 'item' : 'itens'}</small></span>
+        <em>${(it.value / total * 100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}%</em>
+        <strong class="wal-money">${brl(it.value)}</strong>
+      </div>`;
   }).join('');
-  const legend = live.map(it=>`<div class="wal-leg"><i style="background:${it.color}"></i><span>${escapeHtml(it.label)}</span><em>${(it.value / total * 100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</em></div>`).join('');
+  const txt = brl(total);
   return `<div class="wal-donut">
-      <div class="wal-donut-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(148,163,184,.15)" stroke-width="16"/>${segs}</svg><div class="wal-donut-c wal-money">${brl(total)}</div></div>
+      <div class="wal-donut-ring"><svg viewBox="0 0 200 200" role="img" aria-label="Distribuição dos custos fixos por categoria">
+        <defs>${defs}<filter id="${id}b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+          <radialGradient id="${id}i" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="rgba(59,130,246,.16)"/><stop offset="1" stop-color="rgba(59,130,246,0)"/></radialGradient></defs>
+        <circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="rgba(148,163,184,.10)" stroke-width="22"/>
+        <g class="wal-glow" filter="url(#${id}b)">${glow}</g>
+        ${segs}
+        <circle cx="${CX}" cy="${CY}" r="66" fill="url(#${id}i)" stroke="rgba(120,160,255,.16)" stroke-width="1"/>
+      </svg><div class="wal-donut-c"><span class="wal-donut-ico">${opts.icon || '💰'}</span><b class="wal-donut-val wal-money${txt.length > 11 ? ' sm' : ''}">${txt}</b><span class="wal-donut-per">/ mês</span></div></div>
       <div class="wal-legend">${legend || '<div class="wal-empty">sem valores</div>'}</div>
     </div>`;
 }
@@ -3951,26 +4049,27 @@ function walDonutHtml(items, total){
 function walCostItems(kind){
   const w = walEnsure();
   const m = new Map();
+  const add = (k, v)=>{ const e = m.get(k) || { value:0, count:0 }; e.value += v; e.count += 1; m.set(k, e); };
   if(kind === 'pj'){
-    (state.costs || []).forEach(c=>{ const k = c.cat || 'outro'; m.set(k, (m.get(k)||0) + Math.max(0, walCostMonthly(c))); });
+    (state.costs || []).forEach(c=>add(c.cat || 'outro', Math.max(0, walCostMonthly(c))));
   } else {
-    w.pfCosts.forEach(x=>{ const k = x.grupo || 'Outros'; m.set(k, (m.get(k)||0) + Math.max(0, Number(x.valor)||0)); });
+    w.pfCosts.forEach(x=>add(x.grupo || 'Outros', Math.max(0, Number(x.valor)||0)));
   }
-  return [...m.entries()].map(([label, value], i)=>({ label: label.charAt(0).toUpperCase() + label.slice(1), value, color: WAL_COLORS[i % WAL_COLORS.length] }));
+  return [...m.entries()].map(([label, e], i)=>({ label: label.charAt(0).toUpperCase() + label.slice(1), value: e.value, count: e.count, color: WAL_COLORS[i % WAL_COLORS.length] }));
 }
 function walDonutFor(kind){
   const t = walTotals();
-  return walDonutHtml(walCostItems(kind), kind === 'pj' ? t.coCost : t.pfCost);
+  return walDonutHtml(walCostItems(kind), kind === 'pj' ? t.coCost : t.pfCost, { icon: kind === 'pj' ? '🧮' : '👤' });
 }
 const WAL_PJ_CATS = ['ferramenta','assinatura','imposto','contabilidade','hospedagem','trafego','outro'];
-const WAL_PJ_MODES = [['mensal','R$ por mês'],['anual','R$ por ano'],['variavel','R$ variável (fora da soma)'],['pct-fat','% do faturamento'],['pct-gasto','% do gasto em anúncios']];
+const WAL_PJ_MODES = [['mensal','R$ por mês'],['trimestral','R$ por trimestre'],['semestral','R$ por semestre'],['anual','R$ por ano'],['variavel','R$ variável (fora da soma)'],['pct-fat','% do faturamento'],['pct-gasto','% do gasto em anúncios']];
 function walCostMode(c){
   if(c.valueType === 'percentual') return c.revenueBase === 'gasto' ? 'pct-gasto' : 'pct-fat';
-  return c.freq === 'anual' ? 'anual' : (c.freq === 'variavel' ? 'variavel' : 'mensal');
+  return COST_PERIODS[c.freq] ? c.freq : (c.freq === 'variavel' ? 'variavel' : 'mensal');
 }
 function walCostNote(c){
-  if(c.valueType === 'percentual') return '= ' + brl(costComputedValue(c)) + ' /mês';
-  if(c.freq === 'anual') return '≈ ' + brl(Number(c.amount||0) / 12) + ' /mês';
+  if(c.valueType === 'percentual') return '';
+  if(costPeriodMonths(c.freq) > 1) return '≈ ' + brl(costMonthlyFixed(c)) + ' /mês';
   if(c.freq === 'variavel') return 'não entra na soma';
   return '';
 }
@@ -4007,7 +4106,9 @@ function walCostsHtml(){
       <span data-label="Descrição"><input type="text" value="${escA(c.name||'')}" onchange="walCostEdit('${c.id}','name',this.value)"></span>
       <span data-label="Categoria"><select onchange="walCostEdit('${c.id}','cat',this.value)">${cats.map(o=>`<option value="${escA(o)}" ${cur===o?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select></span>
       <span data-label="Cobrança"><select onchange="walCostSetMode('${c.id}',this.value)">${WAL_PJ_MODES.map(([k,l])=>`<option value="${k}" ${walCostMode(c)===k?'selected':''}>${l}</option>`).join('')}</select></span>
-      <span data-label="${pct?'Percentual':'Valor'}"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(pct ? c.percent : c.amount)}" placeholder="${pct?'0 %':'R$ 0'}" oninput="walCostEdit('${c.id}','${pct?'percent':'amount'}',this.value)"><small class="wal-cnote" id="walpjc-${c.id}">${escapeHtml(walCostNote(c))}</small></span>
+      ${pct
+        ? `<span data-label="Valor"><b class="wal-pctval wal-money" id="walpjv-${c.id}">${brl(costComputedValue(c))}</b><span class="wal-pctin"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(c.percent)}" placeholder="0" title="percentual" oninput="walCostEdit('${c.id}','percent',this.value)"><em>%</em></span></span>`
+        : `<span data-label="Valor"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(c.amount)}" placeholder="R$ 0" oninput="walCostEdit('${c.id}','amount',this.value)"><small class="wal-cnote" id="walpjc-${c.id}">${escapeHtml(walCostNote(c))}</small></span>`}
       <span class="wal-trow-act"><button class="wal-del" onclick="removeCost('${c.id}')" title="remover">×</button></span>
     </div>`;
   }).join('');
@@ -4021,7 +4122,7 @@ function walCostsHtml(){
       <span class="wal-trow-act"><button class="wal-del" onclick="walRemove('pfCosts','${x.id}')" title="remover">×</button></span>
     </div>`).join('');
   return `<div class="wal-two">
-    <section class="wal-block">
+    <section class="wal-block wal-cost-block">
       <div class="wal-block-head"><span class="wal-ico">🏛️</span><span class="wal-block-title">Custos fixos da PJ</span><span class="wal-block-spacer"></span><button class="wal-btn" onclick="walToggleAdd('walPjForm')">+ Adicionar</button></div>
       <div class="wal-block-body wal-cost-body">
         <div class="wal-addbox" id="walPjForm">
@@ -4035,11 +4136,11 @@ function walCostsHtml(){
         <div class="wal-table">
           <div class="wal-thead c5"><span>Descrição</span><span>Categoria</span><span>Cobrança</span><span>Valor</span><span></span></div>
           ${coRows || '<div class="wal-empty">Nenhum custo fixo da empresa ainda. Use "+ Adicionar".</div>'}
-          <div class="wal-trow c5 total"><span>Total /mês</span><span></span><span></span><span class="wal-money" data-sum="coTotal">${brl(t.coCost)}</span><span></span></div>
         </div>
+        <div class="wal-totalbar"><span class="wal-tb-ico">📊</span><span class="wal-tb-label">Total de custos fixos da PJ<small>${(state.costs || []).length} ${(state.costs || []).length === 1 ? 'item' : 'itens'} · por mês</small></span><b class="wal-money" data-sum="coTotal">${brl(t.coCost)}</b></div>
       </div>
     </section>
-    <section class="wal-block">
+    <section class="wal-block wal-cost-block">
       <div class="wal-block-head"><span class="wal-ico">🧍</span><span class="wal-block-title">Custos fixos da PF</span><span class="wal-block-spacer"></span><button class="wal-btn" onclick="walToggleAdd('walPfForm')">+ Adicionar</button></div>
       <div class="wal-block-body wal-cost-body">
         <div class="wal-addbox" id="walPfForm">
@@ -4053,8 +4154,8 @@ function walCostsHtml(){
         <div class="wal-table">
           <div class="wal-thead c4"><span>Descrição</span><span>Categoria</span><span>Valor</span><span></span></div>
           ${pfRows || '<div class="wal-empty">Nenhum custo pessoal anotado.</div>'}
-          <div class="wal-trow c4 total"><span>Total /mês</span><span></span><span class="wal-money" data-sum="pfTotal">${brl(t.pfCost)}</span><span></span></div>
         </div>
+        <div class="wal-totalbar"><span class="wal-tb-ico">📊</span><span class="wal-tb-label">Total de custos fixos da PF<small>${w.pfCosts.length} ${w.pfCosts.length === 1 ? 'item' : 'itens'} · por mês</small></span><b class="wal-money" data-sum="pfTotal">${brl(t.pfCost)}</b></div>
       </div>
     </section>
   </div>`;
@@ -4121,7 +4222,10 @@ function walRefreshTotals(){
   w.banks.forEach(b=>{ const c = document.getElementById('walcard-' + b.id); if(c) c.textContent = walBankTotal(b); });
   const d = document.getElementById('walDonutPf'); if(d) d.innerHTML = walDonutFor('pf');
   const dj = document.getElementById('walDonutPj'); if(dj) dj.innerHTML = walDonutFor('pj');
-  (state.costs || []).forEach(c=>{ const e = document.getElementById('walpjc-' + c.id); if(e) e.textContent = walCostNote(c); });
+  (state.costs || []).forEach(c=>{
+    const e = document.getElementById('walpjc-' + c.id); if(e) e.textContent = walCostNote(c);
+    const v = document.getElementById('walpjv-' + c.id); if(v) v.textContent = brl(costComputedValue(c));
+  });
 }
 
 function walAdCascade(level){
@@ -8651,7 +8755,7 @@ function renderCosts(){
       </select>
       <input type="text" class="cost-name" value="${escapeHtml(c.name)}" onchange="updateCostField('${c.id}','name',this.value)">
       <select onchange="updateCostField('${c.id}','freq',this.value)">
-        ${['mensal','anual','variavel'].map(opt=>`<option value="${opt}" ${c.freq===opt?'selected':''}>${opt}</option>`).join('')}
+        ${['mensal','trimestral','semestral','anual','variavel'].map(opt=>`<option value="${opt}" ${c.freq===opt?'selected':''}>${opt}</option>`).join('')}
       </select>
       <select onchange="updateCostField('${c.id}','valueType',this.value)" style="color:${isPct?'var(--green)':'var(--text)'};">
         <option value="fixo" ${!isPct?'selected':''}>R$ fixo</option>
@@ -8671,9 +8775,7 @@ function renderCosts(){
   `;}).join('');
   const monthly = state.costs.reduce((sum,c)=>{
     if(c.valueType==='percentual') return sum + costComputedValue(c);
-    if(c.freq==='mensal') return sum + Number(c.amount||0);
-    if(c.freq==='anual') return sum + Number(c.amount||0)/12;
-    return sum;
+    return sum + costMonthlyFixed(c);
   },0);
   const totalEl = document.getElementById('costTotal');
   totalEl.innerText = brl(monthly) + ' /mês';
@@ -8705,14 +8807,16 @@ function renderSubscriptions(){
       <div class="sub-value-row">
         <input type="number" class="sub-amount" value="${c.amount||''}" placeholder="R$ 0" onchange="updateCostField('${c.id}','amount',this.value)">
         <select class="sub-freq" onchange="updateCostField('${c.id}','freq',this.value)">
-          <option value="mensal" ${c.freq!=='anual'?'selected':''}>/mês</option>
+          <option value="mensal" ${!COST_PERIODS[c.freq]||c.freq==='mensal'?'selected':''}>/mês</option>
+          <option value="trimestral" ${c.freq==='trimestral'?'selected':''}>/trimestre</option>
+          <option value="semestral" ${c.freq==='semestral'?'selected':''}>/semestre</option>
           <option value="anual" ${c.freq==='anual'?'selected':''}>/ano</option>
         </select>
       </div>
       <button class="del-btn sub-del" onclick="removeCost('${c.id}')" title="excluir assinatura">✕</button>
     </div>`).join('');
   }
-  const monthlySubs = subs.reduce((s,c)=> s + (c.freq==='anual' ? Number(c.amount||0)/12 : Number(c.amount||0)), 0);
+  const monthlySubs = subs.reduce((s,c)=> s + Number(c.amount||0) / (costPeriodMonths(c.freq) || 1), 0);
   const totalEl = document.getElementById('subscriptionsTotal');
   if(totalEl) totalEl.innerText = brl(monthlySubs) + ' /mês';
 }
