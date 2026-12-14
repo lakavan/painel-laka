@@ -1875,6 +1875,42 @@
     .bal-move #balMoveType{flex-basis:100%;}
   }
 
+  /* ---------- carteira (início): gateways + bancos ---------- */
+  .wallet-panel .wal-sub{font-family:var(--mono);font-size:11px;color:var(--muted);}
+  .wal-sec{font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted2);margin:18px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .wal-sec b{color:var(--text);letter-spacing:.4px;}
+  .wal-sec .wal-sec-total{margin-left:auto;font-weight:700;color:var(--text);letter-spacing:0;}
+  .wal-totals{margin:0 0 4px;}
+  .wal-totals .msum.hl{border-color:var(--blue);background:var(--blue-soft);}
+  .wal-totals .msum.hl .v{color:var(--blue-bright);}
+  .wal-totals .msum .v.neg{color:var(--neg);}
+  .wal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;}
+  .wal-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .wal-card-head{display:flex;align-items:center;gap:6px;}
+  .wal-card-head input.wal-name{flex:1;min-width:0;background:transparent;border:1px solid transparent;font-weight:700;font-size:14px;padding:4px 6px;border-radius:6px;}
+  .wal-card-head input.wal-name:hover,.wal-card-head input.wal-name:focus{border-color:var(--border);background:var(--bg);}
+  .wal-cur{font-family:var(--mono);font-size:9.5px;font-weight:700;background:var(--surface3);border:1px solid var(--border);border-radius:5px;padding:2px 7px;color:var(--muted);cursor:pointer;}
+  .wal-cur.is-usd{background:var(--blue-soft);color:var(--blue-bright);border-color:var(--blue);}
+  .wal-del{background:transparent;border:none;color:var(--muted2);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px;}
+  .wal-del:hover{color:#ef4444;background:rgba(239,68,68,.12);}
+  .wal-field{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);}
+  .wal-field input{width:140px;max-width:55%;box-sizing:border-box;text-align:right;font-family:var(--mono);}
+  .wal-card-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--border);padding-top:8px;font-size:12px;color:var(--muted);}
+  .wal-card-total b{font-family:var(--mono);font-size:14px;color:var(--text);text-align:right;}
+  .wal-card-total small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);}
+  .wal-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;}
+  .wal-add input[type=text]{flex:1 1 180px;}
+  .wal-empty{font-size:12.5px;color:var(--muted);padding:10px 2px;}
+  .wal-note{font-size:12px;color:#f5a623;margin-top:8px;}
+  .wal-hint{font-size:12px;color:var(--muted);margin-top:12px;}
+  body.hide-financials .wal-money,
+  body.hide-financials .wal-field input,
+  body.hide-financials .wal-bank-input{filter:blur(7px);user-select:none;}
+  @media(max-width:700px){
+    .wal-grid{grid-template-columns:1fr;}
+    .wal-add > *{flex:1 1 130px;min-width:0;}
+  }
+
   /* ---------- funil dentro do produto ---------- */
   .prod-fn-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;}
   .prod-fn-card.paused{opacity:.65;}
@@ -2009,6 +2045,8 @@
       </div>
       <div class="today-stats" id="todayStats"></div>
     </div>
+
+    <div class="panel wallet-panel" id="walletPanel"></div>
 
     <div class="op-summary" id="opSummary"></div>
 
@@ -3275,6 +3313,192 @@ function balMove(){
   showToast('Saldo atualizado.');
 }
 function round2(n){ return Math.round((Number(n)||0) * 100) / 100; }
+
+/* ---------- CARTEIRA (tela inicial): gateways + bancos ---------- */
+// state.wallet = { gateways:[{id,nome,moeda:'BRL'|'USD',disp,rec,res}], banks:[{id,nome,saldo}], at }
+// Não depende do mês: é o saldo de agora. Gateways em US$ entram nos totais pela cotação ao vivo.
+function walEnsure(){
+  if(!state.wallet || typeof state.wallet !== 'object'){
+    const w = { gateways:[], banks:[], at:0 };
+    // primeira vez: aproveita os saldos já preenchidos na aba Financeiro (mês atual), se houver
+    try{
+      const m = state.finance && state.finance.months && state.finance.months[state.finance.currentMonth];
+      if(m && m.saldos){
+        monthGateways(m).forEach(g=>{
+          if(BAL_FIELDS.some(([k])=> balVal(m, g, k) !== 0)){
+            w.gateways.push({ id: uid(), nome: g, moeda: gatewayCur(m, g), disp: balVal(m,g,'disp'), rec: balVal(m,g,'rec'), res: balVal(m,g,'res') });
+          }
+        });
+      }
+    }catch(e){}
+    state.wallet = w;
+  }
+  if(!Array.isArray(state.wallet.gateways)) state.wallet.gateways = [];
+  if(!Array.isArray(state.wallet.banks)) state.wallet.banks = [];
+  return state.wallet;
+}
+function walTotals(){
+  const w = walEnsure();
+  const t = { disp:0, rec:0, res:0, bank:0, needRate:false };
+  w.gateways.forEach(g=>{
+    let f = 1;
+    if(g.moeda === 'USD'){
+      f = fxLive.rate > 0 ? fxLive.rate : 0;
+      if(!(f > 0) && (Number(g.disp)||0) + (Number(g.rec)||0) + (Number(g.res)||0) !== 0) t.needRate = true;
+    }
+    t.disp += (Number(g.disp)||0) * f;
+    t.rec  += (Number(g.rec)||0) * f;
+    t.res  += (Number(g.res)||0) * f;
+  });
+  w.banks.forEach(b=>{ t.bank += Number(b.saldo)||0; });
+  t.gw = t.disp + t.rec + t.res;       // tudo que está nos gateways
+  t.usable = t.disp + t.bank;          // o que dá pra usar agora: sacável + bancos
+  t.all = t.gw + t.bank;               // gateways + bancos
+  return t;
+}
+function walTotalsHtml(){
+  const t = walTotals();
+  const box = (l, v, cls, hl)=>`<div class="msum${hl?' hl':''}"><div class="l">${l}</div><div class="v wal-money ${cls||''}">${brl(v)}</div></div>`;
+  return `
+    <div class="wal-sec" style="margin-top:0;"><b>Total nos gateways</b></div>
+    <div class="month-summary wal-totals">
+      ${box('Disponível pra sacar', t.disp, t.disp<0?'neg':'')}
+      ${box('A receber', t.rec, t.rec<0?'neg':'')}
+      ${box('Reserva de emergência', t.res, t.res<0?'neg':'')}
+      ${box('Total nos gateways', t.gw, t.gw<0?'neg':'')}
+    </div>
+    <div class="wal-sec"><b>Visão geral</b></div>
+    <div class="month-summary wal-totals">
+      ${box('Total nos bancos', t.bank, t.bank<0?'neg':'')}
+      ${box('Disponível pra uso (sacável + bancos)', t.usable, t.usable<0?'neg':'', true)}
+      ${box('Saldo geral (gateways + bancos)', t.all, t.all<0?'neg':'', true)}
+    </div>
+    ${t.needRate ? '<div class="wal-note">⚠️ a cotação do dólar ainda não carregou — os gateways em US$ entram nos totais só quando ela chegar.</div>' : ''}`;
+}
+function walCardTotal(g){
+  const sum = (Number(g.disp)||0) + (Number(g.rec)||0) + (Number(g.res)||0);
+  return g.moeda === 'USD'
+    ? `${fxUsd(sum)}${fxLive.rate > 0 ? `<small>≈ ${brl(sum * fxLive.rate)}</small>` : ''}`
+    : brl(sum);
+}
+function walNum(v){ return (Number(v) || 0) ? Number(v) : ''; }
+function renderWallet(){
+  const el = document.getElementById('walletPanel');
+  if(!el) return;
+  const w = walEnsure();
+  const at = w.at ? new Date(w.at).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '';
+  const t = walTotals();
+  const gwCards = w.gateways.map(g=>{
+    const usd = g.moeda === 'USD';
+    const ph = usd ? 'US$ 0' : 'R$ 0';
+    const field = (k, label)=>`<label class="wal-field"><span>${label}</span><input type="number" step="any" inputmode="decimal" value="${walNum(g[k])}" placeholder="${ph}" onchange="walSet('gateways','${g.id}','${k}',this.value)"></label>`;
+    return `<div class="wal-card">
+      <div class="wal-card-head">
+        <input type="text" class="wal-name" value="${escA(g.nome)}" onchange="walRename('gateways','${g.id}',this.value)" title="clique pra renomear">
+        <button class="wal-cur ${usd?'is-usd':''}" onclick="walToggleCur('${g.id}')" title="trocar moeda deste gateway (R$ / US$)">${usd?'US$':'R$'}</button>
+        <button class="wal-del" onclick="walRemove('gateways','${g.id}')" title="remover gateway">×</button>
+      </div>
+      ${field('disp','Disponível pra sacar')}
+      ${field('rec','A receber')}
+      ${field('res','Reserva de emergência')}
+      <div class="wal-card-total"><span>total</span><b class="wal-money" id="walcard-${g.id}">${walCardTotal(g)}</b></div>
+    </div>`;
+  }).join('');
+  const bankCards = w.banks.map(b=>`<div class="wal-card">
+      <div class="wal-card-head">
+        <input type="text" class="wal-name" value="${escA(b.nome)}" onchange="walRename('banks','${b.id}',this.value)" title="clique pra renomear">
+        <button class="wal-del" onclick="walRemove('banks','${b.id}')" title="remover conta">×</button>
+      </div>
+      <label class="wal-field"><span>Saldo na conta</span><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(b.saldo)}" placeholder="R$ 0" onchange="walSet('banks','${b.id}','saldo',this.value)"></label>
+    </div>`).join('');
+  el.innerHTML = `
+    <div class="panel-head">
+      <h2>💰 Carteira · saldos</h2>
+      <div class="wal-sub">${at ? 'atualizado em ' + at : 'preencha os saldos abaixo'}</div>
+    </div>
+    <div id="walTotals">${walTotalsHtml()}</div>
+
+    <div class="wal-sec"><b>🏦 Gateways</b><span>disponível · a receber · reserva</span><span class="wal-sec-total wal-money" id="walSecGw">${brl(t.gw)}</span></div>
+    ${w.gateways.length ? `<div class="wal-grid">${gwCards}</div>` : '<div class="wal-empty">Nenhum gateway ainda. Adicione abaixo (Pepper, Perfect Pay, Cakto…).</div>'}
+    <div class="wal-add">
+      <input type="text" id="walNewGwName" placeholder="Novo gateway (ex.: Pepper)" onkeydown="if(event.key==='Enter')walAdd('gateways')">
+      <select id="walNewGwCur"><option value="BRL">R$ (real)</option><option value="USD">US$ (dólar)</option></select>
+      <button class="add" onclick="walAdd('gateways')">+ gateway</button>
+    </div>
+
+    <div class="wal-sec"><b>🏛️ Bancos</b><span>contas bancárias</span><span class="wal-sec-total wal-money" id="walSecBank">${brl(t.bank)}</span></div>
+    ${w.banks.length ? `<div class="wal-grid">${bankCards}</div>` : '<div class="wal-empty">Nenhuma conta ainda. Adicione abaixo (Nubank, Conta Simples…).</div>'}
+    <div class="wal-add">
+      <input type="text" id="walNewBankName" placeholder="Nova conta (ex.: Nubank)" onkeydown="if(event.key==='Enter')walAdd('banks')">
+      <button class="add" onclick="walAdd('banks')">+ banco</button>
+    </div>
+
+    <div class="wal-hint">Disponível pra uso = o que dá pra sacar nos gateways + o que está nos bancos (a receber e reserva ficam de fora). Esses valores não mexem nos dias nem no lucro.</div>`;
+  if(w.gateways.some(g=>g.moeda==='USD') && !(fxLive.rate > 0) && fxLive.status !== 'loading') fxRefresh(false);
+}
+function walRefreshTotals(){
+  const w = walEnsure();
+  const el = document.getElementById('walTotals');
+  if(!el) return;
+  el.innerHTML = walTotalsHtml();
+  const t = walTotals();
+  const a = document.getElementById('walSecGw'); if(a) a.textContent = brl(t.gw);
+  const b = document.getElementById('walSecBank'); if(b) b.textContent = brl(t.bank);
+  w.gateways.forEach(g=>{ const c = document.getElementById('walcard-' + g.id); if(c) c.innerHTML = walCardTotal(g); });
+}
+function walTouch(){ walEnsure().at = Date.now(); }
+function walFind(kind, id){ return walEnsure()[kind].find(x=>x.id === id); }
+function walSet(kind, id, k, value){
+  const it = walFind(kind, id); if(!it) return;
+  it[k] = Number(value) || 0;
+  walTouch();
+  saveState();
+  walRefreshTotals();
+}
+function walRename(kind, id, value){
+  const it = walFind(kind, id); if(!it) return;
+  const nome = String(value || '').trim();
+  if(!nome){ renderWallet(); return; }
+  it.nome = nome;
+  walTouch();
+  saveState();
+}
+function walToggleCur(id){
+  const g = walFind('gateways', id); if(!g) return;
+  g.moeda = g.moeda === 'USD' ? 'BRL' : 'USD';
+  walTouch();
+  saveState();
+  renderWallet();
+  if(g.moeda === 'USD') fxRefresh(false);
+}
+function walAdd(kind){
+  const w = walEnsure();
+  const isGw = kind === 'gateways';
+  const inp = document.getElementById(isGw ? 'walNewGwName' : 'walNewBankName');
+  const nome = (inp && inp.value || '').trim();
+  if(!nome){ showToast('Digite o nome.', 'error'); if(inp) inp.focus(); return; }
+  if(w[kind].some(x => x.nome.toLowerCase() === nome.toLowerCase())){ showToast('Já existe um item com esse nome.', 'error'); return; }
+  if(isGw){
+    const cur = document.getElementById('walNewGwCur');
+    w.gateways.push({ id: uid(), nome, moeda: (cur && cur.value === 'USD') ? 'USD' : 'BRL', disp:0, rec:0, res:0 });
+  } else {
+    w.banks.push({ id: uid(), nome, saldo:0 });
+  }
+  walTouch();
+  saveState();
+  renderWallet();
+  showToast(isGw ? 'Gateway adicionado.' : 'Conta adicionada.');
+}
+function walRemove(kind, id){
+  const it = walFind(kind, id); if(!it) return;
+  openConfirmModal(`Remover "${it.nome}" da carteira? Os saldos digitados nele serão apagados.`, ()=>{
+    const w = walEnsure();
+    w[kind] = w[kind].filter(x => x.id !== id);
+    walTouch();
+    saveState();
+    renderWallet();
+  }, { title: 'Remover da carteira' });
+}
 function fxFmtRate(r){ return 'R$ ' + (Number(r)||0).toLocaleString('pt-BR', {minimumFractionDigits:4, maximumFractionDigits:4}); }
 async function fxFetchJson(url){
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -3442,6 +3666,7 @@ function fxUpdateWidget(){
   }
   const bt = document.getElementById('balTotals');
   if(bt){ const mm = state.finance.months[state.finance.currentMonth]; if(mm) bt.innerHTML = balTotalsHtml(mm); }
+  if(document.getElementById('walTotals')) walRefreshTotals();
   fxConvUpdate();
 }
 function fxConvUpdate(){
@@ -8559,6 +8784,7 @@ function render(){
   renderPlanner();
   renderResumoMes();
   renderTodayPanel();
+  renderWallet();
   renderOpSummary();
   updateTopStats();
 }
