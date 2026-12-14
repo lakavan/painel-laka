@@ -1875,72 +1875,127 @@
     .bal-move #balMoveType{flex-basis:100%;}
   }
 
-  /* ---------- carteira (início): gateways + bancos ---------- */
+  /* ---------- central financeira (início) ---------- */
+  .wallet-panel{background:linear-gradient(180deg,#0a1226 0%,#070d1d 100%);border-color:rgba(59,130,246,.28);box-shadow:0 0 0 1px rgba(59,130,246,.06),0 18px 50px -24px rgba(59,130,246,.35);}
   .wallet-panel .wal-sub{font-family:var(--mono);font-size:11px;color:var(--muted);}
-  .wal-sec{font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted2);margin:18px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-  .wal-sec b{color:var(--text);letter-spacing:.4px;}
-  .wal-sec .wal-sec-total{margin-left:auto;font-weight:700;color:var(--text);letter-spacing:0;}
-  .wal-totals{margin:0 0 4px;}
-  .wal-totals .msum.hl{border-color:var(--blue);background:var(--blue-soft);}
-  .wal-totals .msum.hl .v{color:var(--blue-bright);}
-  .wal-totals .msum .v.neg{color:var(--neg);}
-  .wal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;}
-  .wal-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;}
-  .wal-card-head{display:flex;align-items:center;gap:6px;}
-  .wal-card-head input.wal-name{flex:1;min-width:0;background:transparent;border:1px solid transparent;font-weight:700;font-size:14px;padding:4px 6px;border-radius:6px;}
-  .wal-card-head input.wal-name:hover,.wal-card-head input.wal-name:focus{border-color:var(--border);background:var(--bg);}
-  .wal-cur{font-family:var(--mono);font-size:9.5px;font-weight:700;background:var(--surface3);border:1px solid var(--border);border-radius:5px;padding:2px 7px;color:var(--muted);cursor:pointer;}
-  .wal-cur.is-usd{background:var(--blue-soft);color:var(--blue-bright);border-color:var(--blue);}
-  .wal-del{background:transparent;border:none;color:var(--muted2);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px;}
-  .wal-del:hover{color:#ef4444;background:rgba(239,68,68,.12);}
-  .wal-field{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);}
-  .wal-field input{width:140px;max-width:55%;box-sizing:border-box;text-align:right;font-family:var(--mono);}
-  .wal-card-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--border);padding-top:8px;font-size:12px;color:var(--muted);}
-  .wal-card-total b{font-family:var(--mono);font-size:14px;color:var(--text);text-align:right;}
-  .wal-card-total small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);}
-  .wal-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;}
-  .wal-add input[type=text]{flex:1 1 180px;}
+  .wal-kpis{display:grid;gap:10px;margin-bottom:10px;}
+  .wal-kpis.k3{grid-template-columns:repeat(3,1fr);}
+  .wal-kpis.k4{grid-template-columns:repeat(4,1fr);}
+  .wal-kpi{background:linear-gradient(180deg,rgba(17,24,43,.9),rgba(11,17,32,.9));border:1px solid rgba(59,130,246,.18);border-radius:12px;padding:12px 14px;min-width:0;}
+  .wal-kpi .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;line-height:1.35;}
+  .wal-kpi .v{font-family:var(--mono);font-size:18px;font-weight:700;overflow-wrap:anywhere;}
+  .wal-kpi .v.neg{color:#ef4444;}
+  .wal-kpi.hl{border-color:var(--blue);background:linear-gradient(180deg,rgba(30,58,138,.38),rgba(15,27,60,.7));box-shadow:0 0 18px -6px rgba(59,130,246,.65), inset 0 0 0 1px rgba(91,157,255,.12);}
+  .wal-kpi.hl .v{color:var(--blue-bright);}
+  .wal-kpi.hl .v.neg{color:#ef4444;}
+  .wal-kpi-title{font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;margin:16px 0 8px;color:var(--text);}
+  .wal-kpi-title span{color:var(--muted2);font-weight:400;letter-spacing:.6px;text-transform:none;margin-left:6px;}
+  .wal-note{font-size:12px;color:#f5a623;margin:6px 0;}
+  .wal-hint{font-size:12px;color:var(--muted);margin-top:14px;}
   .wal-empty{font-size:12.5px;color:var(--muted);padding:10px 2px;}
-  .wal-note{font-size:12px;color:#f5a623;margin-top:8px;}
-  .wal-hint{font-size:12px;color:var(--muted);margin-top:12px;}
-  .wal-bills{display:flex;flex-direction:column;gap:8px;}
-  .wal-bill{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;}
-  .wal-bill input.wal-name{flex:1;min-width:0;}
-  .wal-bill input[type=number]{width:140px;text-align:right;font-family:var(--mono);}
-  .wal-add input[type=number]{width:130px;}
-  .wal-sec > span:not(.wal-sec-total){text-transform:none;letter-spacing:0;font-size:11px;}
-  .wal-sec-toggle{cursor:pointer;user-select:none;}
+
+  .wal-block{background:linear-gradient(180deg,rgba(14,22,42,.85),rgba(9,14,28,.85));border:1px solid rgba(59,130,246,.2);border-radius:14px;margin-top:14px;overflow:hidden;}
+  .wal-block-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(30,58,138,.18);border-bottom:1px solid rgba(59,130,246,.16);flex-wrap:wrap;}
+  .wal-block-toggle{display:flex;align-items:center;gap:10px;background:transparent;border:none;color:var(--text);cursor:pointer;padding:0;font-family:inherit;text-align:left;min-width:0;}
+  .wal-ico{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 0 14px -3px rgba(59,130,246,.8);flex-shrink:0;}
+  .wal-block-title{font-size:15px;font-weight:700;}
+  .wal-block-hint{font-family:var(--mono);font-size:10.5px;color:var(--muted2);}
+  .wal-block-spacer{flex:1;}
   .wal-caret{display:inline-block;transition:transform .15s;color:var(--muted);}
   .wal-caret.closed{transform:rotate(-90deg);}
-  .wal-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
-  .wal-sub-title{font-weight:700;font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-  .wal-link{background:transparent;border:none;color:var(--blue-bright);font-size:11.5px;cursor:pointer;padding:0;}
-  .wal-costs{display:flex;flex-direction:column;gap:4px;}
-  .wal-cost-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;}
-  .wal-cost-row em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-left:4px;}
-  .wal-cost-row b{font-family:var(--mono);}
-  .wal-cost-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding:8px 10px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);}
-  .wal-cost-total b{font-family:var(--mono);font-size:14px;color:var(--text);}
-  .wal-ad-node{border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:var(--surface2);}
-  .wal-ad-node .wal-ad-node{background:var(--bg);margin:6px 0 0 10px;}
-  .wal-ad-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:4px;}
-  .wal-ad-head b{font-family:var(--mono);}
-  .wal-ad-entry{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;}
-  .wal-ad-entry.paid{opacity:.5;}
-  .wal-ad-entry input.wal-name{flex:1 1 140px;min-width:0;font-weight:400;font-size:12.5px;border-color:var(--border);}
-  .wal-ad-entry input[type=number]{width:130px;text-align:right;font-family:var(--mono);}
-  .wal-paid{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap;}
-  .wal-tag{font-size:11px;color:var(--muted);background:var(--surface3);border:1px solid var(--border);border-radius:6px;padding:2px 7px;}
-  .wal-ad-line{border-top:none;padding-top:0;}
-  .wal-ad-add select,.wal-ad-add input{flex:1 1 150px;min-width:0;}
-  .wal-ad-add input[type=number]{flex:0 1 130px;}
-  @media(max-width:700px){ .wal-two{grid-template-columns:1fr;} }
+  .wal-block-sum{margin-left:auto;font-family:var(--mono);font-weight:700;font-size:13px;}
+  .wal-btn{background:linear-gradient(135deg,#2563eb,#3b82f6);border:none;color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(59,130,246,.8);}
+  .wal-btn:hover{filter:brightness(1.1);}
+  .wal-block-body{padding:12px 14px 14px;min-width:0;}
+  .wal-block,.wal-two > *{min-width:0;}
+  .wal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;}
+  .wal-card{min-width:0;background:rgba(17,24,43,.8);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;}
+  .wal-card-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+  .wal-badge{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0;}
+  .wal-card-head input.wal-name{flex:1;min-width:0;background:transparent;border:1px solid transparent;font-weight:700;font-size:13.5px;padding:3px 5px;border-radius:6px;}
+  .wal-card-head input.wal-name:hover,.wal-card-head input.wal-name:focus{border-color:var(--border);background:var(--bg);}
+  .wal-chip{font-family:var(--mono);font-size:9.5px;font-weight:700;border-radius:6px;padding:2px 7px;border:1px solid var(--border);background:var(--surface3);color:var(--muted);}
+  .wal-chip.pj{background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.4);}
+  .wal-chip.pf{background:rgba(168,85,247,.14);color:#c084fc;border-color:rgba(168,85,247,.4);}
+  .wal-chip.cur{cursor:pointer;background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.4);}
+  .wal-chip.cur.usd{background:var(--blue-soft);color:var(--blue-bright);border-color:var(--blue);}
+  .wal-del{background:transparent;border:none;color:var(--muted2);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:6px;}
+  .wal-del:hover{color:#ef4444;background:rgba(239,68,68,.12);}
+  .wal-line{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);}
+  .wal-line input{width:105px;max-width:52%;box-sizing:border-box;text-align:right;font-family:var(--mono);font-size:12.5px;font-weight:600;padding:4px 7px;background:transparent;border:1px solid transparent;}
+  .wal-line input:hover,.wal-line input:focus{border-color:var(--border);background:var(--bg);}
+  .wal-card-total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(59,130,246,.18);padding-top:7px;margin-top:3px;font-size:12px;font-weight:700;}
+  .wal-card-total b{font-family:var(--mono);font-size:13.5px;text-align:right;}
+  .wal-card-total small{display:block;font-weight:400;font-size:10.5px;color:var(--muted);}
+  .wal-card-total.sub{border-top:none;padding-top:0;margin-top:0;font-weight:400;color:var(--muted);font-size:11px;}
+  .wal-card-total.sub b{font-size:11.5px;color:var(--text);}
+  .wal-card-add{border:1.5px dashed rgba(59,130,246,.5);background:rgba(30,58,138,.1);align-items:stretch;justify-content:center;text-align:center;gap:7px;}
+  .wal-add-ico{width:38px;height:38px;border-radius:50%;border:2px solid var(--blue);color:var(--blue-bright);display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto;}
+  .wal-add-title{font-weight:700;font-size:13px;}
+  .wal-addbox{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;padding:10px;border:1px dashed rgba(59,130,246,.45);border-radius:10px;background:rgba(30,58,138,.12);}
+  .wal-addbox.open{display:flex;}
+  .wal-addbox input[type=text]{flex:1 1 160px;min-width:0;}
+  .wal-addbox select{flex:1 1 140px;min-width:0;}
+  .wal-addbox input[type=number]{flex:0 1 130px;width:130px;}
+
+  .wal-table{display:flex;flex-direction:column;border:1px solid rgba(59,130,246,.18);border-radius:10px;overflow:hidden;}
+  .wal-thead,.wal-trow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 120px 1.4fr 120px;gap:8px;align-items:center;padding:7px 10px;font-size:12.5px;}
+  .wal-thead.c3,.wal-trow.c3{grid-template-columns:1.4fr 1fr .8fr;}
+  .wal-thead.c4,.wal-trow.c4{grid-template-columns:1.3fr 1fr .8fr 34px;}
+  .wal-thead.c3b,.wal-trow.c3b{grid-template-columns:2fr 1fr 34px;}
+  .wal-thead{background:rgba(30,58,138,.28);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  .wal-trow{border-top:1px solid rgba(59,130,246,.1);}
+  .wal-trow.paid{opacity:.5;}
+  .wal-trow.total{background:rgba(30,58,138,.18);font-weight:700;}
+  .wal-trow .r,.wal-thead .r{text-align:right;font-family:var(--mono);}
+  .wal-trow input[type=text],.wal-trow input[type=number]{width:100%;box-sizing:border-box;background:transparent;border:1px solid transparent;padding:4px 6px;font-size:12.5px;}
+  .wal-trow input[type=number]{text-align:right;font-family:var(--mono);font-weight:600;}
+  .wal-trow input:hover,.wal-trow input:focus{border-color:var(--border);background:var(--bg);}
+  .wal-trow-act{display:flex;align-items:center;justify-content:flex-end;gap:6px;}
+  .wal-paid{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap;}
+  .wal-sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;}
+  .wal-sumlist{background:rgba(17,24,43,.8);border:1px solid rgba(59,130,246,.18);border-radius:10px;padding:9px 11px;min-width:0;}
+  .wal-sumlist.total{border-color:var(--blue);background:linear-gradient(180deg,rgba(30,58,138,.38),rgba(15,27,60,.7));}
+  .wal-sumlist-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px;}
+  .wal-sumrow{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:3px 0;}
+  .wal-sumrow span{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+  .wal-sumrow b{font-family:var(--mono);}
+  .wal-sumrow.muted{color:var(--muted2);}
+
+  .wal-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:start;}
+  .wal-two .wal-block{margin-top:0;}
+  .wal-cost-body{display:flex;flex-direction:column;gap:12px;}
+  .wal-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .wal-donut-ring{position:relative;width:150px;height:150px;flex-shrink:0;}
+  .wal-donut-ring svg{width:100%;height:100%;display:block;}
+  .wal-donut-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-weight:700;font-size:11px;padding:0 30px;line-height:1.2;}
+  .wal-legend{flex:1;min-width:140px;display:flex;flex-direction:column;gap:6px;}
+  .wal-leg{display:flex;align-items:center;gap:8px;font-size:12.5px;}
+  .wal-leg i{width:11px;height:11px;border-radius:3px;flex-shrink:0;}
+  .wal-leg span{flex:1;min-width:0;}
+  .wal-leg em{font-style:normal;font-family:var(--mono);color:var(--muted);font-size:11.5px;}
+
   body.hide-financials .wal-money,
-  body.hide-financials .wal-field input,
+  body.hide-financials .wal-line input,
   body.hide-financials .wal-bank-input{filter:blur(7px);user-select:none;}
+  @media(max-width:900px){
+    .wal-kpis.k4{grid-template-columns:repeat(2,1fr);}
+    .wal-sumgrid{grid-template-columns:1fr 1fr;}
+    .wal-two{grid-template-columns:1fr;}
+  }
   @media(max-width:700px){
-    .wal-grid{grid-template-columns:1fr;}
-    .wal-add > *{flex:1 1 130px;min-width:0;}
+    .wal-kpis.k3{grid-template-columns:1fr;}
+    .wal-kpi .v{font-size:16px;}
+    .wal-grid{grid-template-columns:minmax(0,1fr);}
+    .wal-sumgrid{grid-template-columns:minmax(0,1fr);}
+    .wal-block-hint{display:none;}
+    .wal-card input,.wal-card select,.wal-addbox > *{min-width:0;max-width:100%;box-sizing:border-box;}
+    .wal-thead{display:none;}
+    .wal-trow,.wal-trow.c3,.wal-trow.c4,.wal-trow.c3b{grid-template-columns:1fr 1fr;padding:10px;}
+    .wal-trow > span[data-label]::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:2px;}
+    .wal-trow-act{grid-column:1 / -1;justify-content:space-between;}
+    .wal-trow .r{text-align:left;}
+    .wal-donut{justify-content:center;}
   }
 
   /* ---------- funil dentro do produto ---------- */
@@ -3450,37 +3505,61 @@ function walSumValue(key){
   }
   return 0;
 }
+/* ===== visual da Central financeira ===== */
+const WAL_COLORS = ['#3b82f6','#ec4899','#f59e0b','#a855f7','#22c55e','#06b6d4','#ef4444','#84cc16'];
+function walHash(s){ let h = 0; s = String(s||''); for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0; return h; }
+function walBadge(nome){
+  const c = WAL_COLORS[walHash(nome) % WAL_COLORS.length];
+  return `<span class="wal-badge" style="background:linear-gradient(135deg,${c},${c}99)">${escapeHtml(String(nome||'?').trim().charAt(0).toUpperCase() || '?')}</span>`;
+}
+function walBlock(key, icon, title, hint, sumKey, actions, bodyHtml){
+  const closed = !!walCollapsed[key];
+  return `<section class="wal-block">
+    <div class="wal-block-head">
+      <button class="wal-block-toggle" onclick="walToggleSec('${key}')" title="abrir / fechar"><span class="wal-ico">${icon}</span><span class="wal-block-title">${title}</span>${hint ? `<span class="wal-block-hint">${hint}</span>` : ''}<span class="wal-caret ${closed?'closed':''}" id="walcaret-${key}">▾</span></button>
+      ${sumKey ? `<span class="wal-block-sum wal-money" data-sum="${escA(sumKey)}">${brl(walSumValue(sumKey))}</span>` : ''}
+      ${actions || ''}
+    </div>
+    <div class="wal-block-body" id="walsec-${key}" style="${closed?'display:none;':''}">${bodyHtml}</div>
+  </section>`;
+}
+function walToggleAdd(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('open');
+  const inp = el.querySelector('input,select');
+  if(el.classList.contains('open') && inp) inp.focus();
+}
 function walTotalsHtml(){
   const t = walTotals();
-  const box = (l, v, cls, hl)=>`<div class="msum${hl?' hl':''}"><div class="l">${l}</div><div class="v wal-money ${cls||''}">${brl(v)}</div></div>`;
+  const box = (l, v, cls, hl)=>`<div class="wal-kpi${hl?' hl':''}"><div class="l">${l}</div><div class="v wal-money ${cls||''}">${brl(v)}</div></div>`;
   const neg = v => v<0 ? 'neg' : '';
   return `
-    <div class="wal-sec" style="margin-top:0;"><b>Saldo total</b><span>tudo somado, de todos os lugares</span></div>
-    <div class="month-summary wal-totals">
-      ${box('Saldo total (gateways + bancos)', t.all, neg(t.all), true)}
-      ${box('A pagar (faturas + contas + anúncios)', t.owed, t.owed>0?'neg':'')}
+    <div class="wal-kpis k3">
+      ${box('Saldo total · gateways + bancos', t.all, neg(t.all), true)}
+      ${box('A pagar · faturas + contas + anúncios', t.owed, t.owed>0?'neg':'')}
       ${box('Saldo total − a pagar', t.net, neg(t.net), true)}
     </div>
-    <div class="month-summary wal-totals">
-      ${box('Empresa (gateways + bancos PJ)', t.pj, neg(t.pj))}
-      ${box('Pessoa física (bancos PF)', t.pf, neg(t.pf))}
-      ${box('Disponível pra uso (sacável + conta corrente)', t.usable, neg(t.usable))}
+    <div class="wal-kpis k4">
+      ${box('Empresa · gateways + bancos PJ', t.pj, neg(t.pj))}
+      ${box('Pessoa física · bancos PF', t.pf, neg(t.pf))}
+      ${box('Disponível pra uso · sacável + conta corrente', t.usable, neg(t.usable))}
       ${box('Disponível + limite do cartão', t.power, neg(t.power))}
     </div>
-    <div class="month-summary wal-totals">
-      ${box('Custos fixos da empresa /mês', t.coCost)}
-      ${box('Custos fixos pessoais /mês', t.pfCost)}
-      ${box('Custos fixos totais /mês', t.fixed, '', true)}
+    <div class="wal-kpis k3">
+      ${box('Custos fixos da empresa · mês', t.coCost)}
+      ${box('Custos fixos pessoais · mês', t.pfCost)}
+      ${box('Custos fixos totais · mês', t.fixed, '', true)}
     </div>
-    <div class="wal-sec"><b>Total nos gateways</b></div>
-    <div class="month-summary wal-totals">
+    <div class="wal-kpi-title">Total nos gateways</div>
+    <div class="wal-kpis k4">
       ${box('Disponível pra sacar', t.disp, neg(t.disp))}
       ${box('A receber', t.rec, neg(t.rec))}
       ${box('Reserva de emergência', t.res, neg(t.res))}
       ${box('Total nos gateways', t.gw, neg(t.gw))}
     </div>
-    <div class="wal-sec"><b>Total nos bancos</b><span>empresa + pessoa física</span></div>
-    <div class="month-summary wal-totals">
+    <div class="wal-kpi-title">Total nos bancos <span>empresa + pessoa física</span></div>
+    <div class="wal-kpis k4">
       ${box('Investido', t.invest, neg(t.invest))}
       ${box('Conta corrente', t.cc, neg(t.cc))}
       ${box('Limite do cartão', t.limite, neg(t.limite))}
@@ -3497,12 +3576,7 @@ function walCardTotal(g){
 function walNum(v){ return (Number(v) || 0) ? Number(v) : ''; }
 function walField(kind, id, k, label, ph, cls){
   const it = walFind(kind, id);
-  return `<label class="wal-field"><span>${label}</span><input ${cls?`class="${cls}"`:''} type="number" step="any" inputmode="decimal" value="${walNum(it && it[k])}" placeholder="${ph}" onchange="walSet('${kind}','${id}','${k}',this.value)"></label>`;
-}
-function walSec(key, title, hint, sumKey, bodyHtml){
-  const closed = !!walCollapsed[key];
-  return `<div class="wal-sec wal-sec-toggle" onclick="walToggleSec('${key}')"><span class="wal-caret ${closed?'closed':''}" id="walcaret-${key}">▾</span><b>${title}</b><span>${hint||''}</span>${sumKey ? `<span class="wal-sec-total wal-money" data-sum="${escA(sumKey)}">${brl(walSumValue(sumKey))}</span>` : ''}</div>
-    <div id="walsec-${key}" style="${closed?'display:none;':''}">${bodyHtml}</div>`;
+  return `<label class="wal-line"><span>${label}</span><input ${cls?`class="${cls}"`:''} type="number" step="any" inputmode="decimal" value="${walNum(it && it[k])}" placeholder="${ph}" onchange="walSet('${kind}','${id}','${k}',this.value)"></label>`;
 }
 function walToggleSec(key){
   walCollapsed[key] = !walCollapsed[key];
@@ -3510,80 +3584,242 @@ function walToggleSec(key){
   if(b) b.style.display = walCollapsed[key] ? 'none' : '';
   if(c) c.classList.toggle('closed', !!walCollapsed[key]);
 }
+function walCardHead(kind, id, nome, chipHtml){
+  return `<div class="wal-card-head">
+      ${walBadge(nome)}
+      <input type="text" class="wal-name" value="${escA(nome)}" onchange="walRename('${kind}','${id}',this.value)" title="clique pra renomear">
+      ${chipHtml || ''}
+      <button class="wal-del" onclick="walRemove('${kind}','${id}')" title="remover">×</button>
+    </div>`;
+}
 function walBankCard(b){
   return `<div class="wal-card">
-      ${walHead('banks', b.id, b.nome)}
+      ${walCardHead('banks', b.id, b.nome, `<span class="wal-chip ${b.tipo==='pf'?'pf':'pj'}">${b.tipo==='pf'?'PF':'PJ'}</span>`)}
       ${walField('banks',b.id,'invest','Investido','R$ 0','wal-bank-input')}
       ${walField('banks',b.id,'cc','Conta corrente','R$ 0','wal-bank-input')}
       ${walField('banks',b.id,'limite','Limite do cartão','R$ 0','wal-bank-input')}
       ${walField('banks',b.id,'fatura','Fatura a pagar','R$ 0','wal-bank-input')}
-      <div class="wal-card-total"><span>dinheiro no banco</span><b class="wal-money" id="walcard-${b.id}">${walBankTotal(b)}</b></div>
-      <div class="wal-card-total wal-ad-line"><span>anúncios a cobrar neste cartão</span><b class="wal-money" data-sum="ad:bank:${b.id}">${brl(walSumValue('ad:bank:' + b.id))}</b></div>
+      <div class="wal-card-total"><span>Dinheiro no banco</span><b class="wal-money" id="walcard-${b.id}">${walBankTotal(b)}</b></div>
+      <div class="wal-card-total sub"><span>Anúncios a cobrar neste cartão</span><b class="wal-money" data-sum="ad:bank:${b.id}">${brl(walSumValue('ad:bank:' + b.id))}</b></div>
     </div>`;
 }
-function walHead(kind, id, nome, extra){
-  return `<div class="wal-card-head">
-        <input type="text" class="wal-name" value="${escA(nome)}" onchange="walRename('${kind}','${id}',this.value)" title="clique pra renomear">
-        ${extra||''}
-        <button class="wal-del" onclick="walRemove('${kind}','${id}')" title="remover">×</button>
-      </div>`;
+function walBankBlock(tipo){
+  const w = walEnsure();
+  const list = w.banks.filter(b=>b.tipo === tipo);
+  const pf = tipo === 'pf';
+  const formId = 'walBankForm-' + tipo;
+  return walBlock('bank' + tipo, pf ? '🧍' : '🏛️', pf ? 'Bancos · Pessoa física (PF)' : 'Bancos · Empresa (PJ)', 'investido · conta corrente · limite · fatura', 'bank' + tipo + 'Total',
+    `<button class="wal-btn" onclick="walToggleAdd('${formId}')">+ Adicionar novo banco</button>`,
+    `<div class="wal-addbox" id="${formId}">
+        <input type="text" id="walNewBankName-${tipo}" placeholder="Nome do banco (ex.: Nubank)" onkeydown="if(event.key==='Enter')walAdd('banks','${tipo}')">
+        <button class="add" onclick="walAdd('banks','${tipo}')">adicionar</button>
+      </div>
+      ${list.length ? `<div class="wal-grid">${list.map(walBankCard).join('')}</div>` : `<div class="wal-empty">Nenhuma conta ${pf ? 'pessoa física' : 'da empresa'} ainda.</div>`}`);
 }
-/* anúncios a cobrar no cartão: perfil > BM > conta de anúncio */
+/* ---------- anúncios a cobrar no cartão: tabela + totais ---------- */
 function walAdsHtml(){
   const w = walEnsure();
-  const entry = x=>{
-    const bank = w.banks.find(b=>b.id === x.bankId);
-    return `<div class="wal-ad-entry ${x.pago?'paid':''}">
-      <input type="text" class="wal-name" value="${escA(x.nota||'')}" placeholder="observação (ex.: gasto até dia 10)" onchange="walRename('adCharges','${x.id}',this.value,'nota')">
-      ${bank ? `<span class="wal-tag" title="cartão em que vai cobrar">💳 ${escapeHtml(bank.nome)}</span>` : ''}
-      <input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('adCharges','${x.id}','valor',this.value)">
-      <label class="wal-paid" title="já foi cobrado no cartão: sai da soma"><input type="checkbox" ${x.pago?'checked':''} onchange="walTogglePaid('${x.id}',this.checked)"> cobrado</label>
-      <button class="wal-del" onclick="walRemove('adCharges','${x.id}')" title="remover">×</button>
-    </div>`;
-  };
-  // agrupa: perfil -> bm -> conta (ou direto no nível escolhido)
-  const tree = new Map();
-  const node = (map, key, label, extra)=>{ if(!map.has(key)) map.set(key, Object.assign({label, kids:new Map(), entries:[]}, extra||{})); return map.get(key); };
-  w.adCharges.forEach(x=>{
+  const rows = w.adCharges.map(x=>{
     const c = walChain(x.ref);
-    if(c.missing){ node(tree, '__orfao', 'Ativo removido da infraestrutura', {kind:'orfao'}).entries.push(x); return; }
-    let n = c.perfil ? node(tree, c.perfil.id, c.perfil.nome, {kind:'perfil', id:c.perfil.id}) : node(tree, '__semperfil', 'Sem perfil vinculado', {kind:'semperfil'});
-    if(c.bm){
-      n = node(n.kids, c.bm.id, walAssetLabel(c.bm), {kind:'bm', id:c.bm.id});
-      if(c.acc){ n = node(n.kids, c.acc.id, c.acc.nome, {kind:'acc', id:c.acc.id}); }
-    }
-    n.entries.push(x);
-  });
-  const sumTag = (kind, id)=>`<b class="wal-money" data-sum="${kind === 'orfao' || kind === 'semperfil' ? 'ad:' + kind : 'ad:' + kind + ':' + id}">${brl(walSumValue(kind === 'orfao' || kind === 'semperfil' ? 'ad:' + kind : 'ad:' + kind + ':' + id))}</b>`;
-  const renderNode = (n, depth)=>{
-    const icon = n.kind === 'perfil' ? '👤' : n.kind === 'bm' ? '🏢' : n.kind === 'acc' ? '📢' : '⚠️';
-    const kids = [...n.kids.values()].map(k=>renderNode(k, depth+1)).join('');
-    return `<div class="wal-ad-node d${Math.min(depth,2)}">
-      <div class="wal-ad-head"><span>${icon} ${escapeHtml(n.label)}</span>${sumTag(n.kind, n.id)}</div>
-      ${n.entries.map(entry).join('')}${kids}
+    const bank = w.banks.find(b=>b.id === x.bankId);
+    const perfil = c.missing ? 'ativo removido' : (c.perfil ? c.perfil.nome : '—');
+    return `<div class="wal-trow ${x.pago?'paid':''}">
+      <span data-label="Perfil">${escapeHtml(perfil)}</span>
+      <span data-label="BM">${c.bm ? escapeHtml(walAssetLabel(c.bm)) : '—'}</span>
+      <span data-label="CA">${c.acc ? escapeHtml(c.acc.nome) : '—'}</span>
+      <span data-label="Cartão">${bank ? '💳 ' + escapeHtml(bank.nome) : '—'}</span>
+      <span data-label="Valor gasto"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('adCharges','${x.id}','valor',this.value)"></span>
+      <span data-label="Observação"><input type="text" value="${escA(x.nota||'')}" placeholder="observação" onchange="walRename('adCharges','${x.id}',this.value,'nota')"></span>
+      <span class="wal-trow-act"><label class="wal-paid" title="já foi cobrado no cartão: sai da soma"><input type="checkbox" ${x.pago?'checked':''} onchange="walTogglePaid('${x.id}',this.checked)"> cobrado</label><button class="wal-del" onclick="walRemove('adCharges','${x.id}')" title="remover">×</button></span>
     </div>`;
-  };
-  const nodes = [...tree.values()].map(n=>renderNode(n, 0)).join('');
-  // seletores em cascata
-  const perfis = (state.assets||[]).filter(a=>a.tipo === 'Perfil Facebook');
-  const opts = (list, lab)=>list.map(a=>`<option value="${a.id}">${escapeHtml(lab(a))}</option>`).join('');
-  const empty = !(state.assets||[]).length
-    ? '<div class="wal-empty">Cadastre perfis, BMs e contas de anúncio na aba de infraestrutura (Ativos) pra poder selecioná-los aqui.</div>' : '';
-  return `${empty}
-    <div class="wal-ad-sum month-summary wal-totals">
-      <div class="msum hl"><div class="l">Gasto total a cobrar nos cartões (geral)</div><div class="v wal-money" data-sum="adTotal">${brl(walTotals().ads)}</div></div>
-    </div>
-    ${w.adCharges.length ? nodes : '<div class="wal-empty">Nada lançado. Escolha abaixo o perfil, a BM e a conta de anúncio e anote quanto já gastou e vai cobrar no cartão. Os totais por conta, por BM, por perfil e geral aparecem aqui.</div>'}
-    <div class="wal-add wal-ad-add">
-      <select id="walAdPerfil" onchange="walAdCascade('perfil')"><option value="">Perfil…</option>${opts(perfis, a=>a.nome)}</select>
+  }).join('');
+  // totais por perfil / BM / conta
+  const uniq = (arr)=>[...new Map(arr.map(a=>[a.id, a])).values()];
+  const chains = w.adCharges.map(x=>walChain(x.ref));
+  const perfis = uniq(chains.map(c=>c.perfil).filter(Boolean));
+  const bms = uniq(chains.map(c=>c.bm).filter(Boolean));
+  const accs = uniq(w.adCharges.map(x=>{ const a = walAssetById(x.ref); return a && a.tipo === 'Conta de anúncio' ? a : null; }).filter(Boolean));
+  const list = (title, items, kind, lab)=>`<div class="wal-sumlist"><div class="wal-sumlist-title">${title}</div>${items.length ? items.map(a=>`<div class="wal-sumrow"><span>${escapeHtml(lab(a))}</span><b class="wal-money" data-sum="ad:${kind}:${a.id}">${brl(walSumValue('ad:' + kind + ':' + a.id))}</b></div>`).join('') : '<div class="wal-sumrow muted"><span>—</span></div>'}</div>`;
+  const orfao = chains.some(c=>c.missing) ? `<div class="wal-sumrow"><span>⚠️ ativo removido</span><b class="wal-money" data-sum="ad:orfao">${brl(walSumValue('ad:orfao'))}</b></div>` : '';
+  const perfilsOpt = (state.assets||[]).filter(a=>a.tipo === 'Perfil Facebook').map(a=>`<option value="${a.id}">${escapeHtml(a.nome)}</option>`).join('');
+  const bankOpt = w.banks.map(a=>`<option value="${a.id}">${escapeHtml(a.nome)} (${a.tipo === 'pf' ? 'PF' : 'PJ'})</option>`).join('');
+  const noAssets = !(state.assets||[]).length ? '<div class="wal-empty">Cadastre perfis, BMs e contas de anúncio na aba de infraestrutura (Ativos) pra poder selecioná-los aqui.</div>' : '';
+  return `
+    ${noAssets}
+    <div class="wal-addbox" id="walAdForm">
+      <select id="walAdPerfil" onchange="walAdCascade('perfil')"><option value="">Perfil…</option>${perfilsOpt}</select>
       <select id="walAdBm" onchange="walAdCascade('bm')"><option value="">BM…</option></select>
       <select id="walAdAcc"><option value="">Conta de anúncio…</option></select>
-      <select id="walAdBank"><option value="">Cartão (opcional)…</option>${opts(w.banks, a=>a.nome + (a.tipo === 'pf' ? ' (PF)' : ' (PJ)'))}</select>
-      <input type="text" id="walAdNota" placeholder="observação (opcional)">
+      <select id="walAdBank"><option value="">Cartão (opcional)…</option>${bankOpt}</select>
       <input type="number" step="any" inputmode="decimal" id="walAdVal" placeholder="valor gasto" onkeydown="if(event.key==='Enter')walAddAd()">
-      <button class="add" onclick="walAddAd()">+ lançar</button>
+      <input type="text" id="walAdNota" placeholder="observação (opcional)">
+      <button class="add" onclick="walAddAd()">lançar</button>
+    </div>
+    ${w.adCharges.length ? `<div class="wal-table">
+      <div class="wal-thead"><span>Perfil</span><span>BM</span><span>CA</span><span>Cartão</span><span>Valor gasto</span><span>Observação</span><span></span></div>
+      ${rows}
+    </div>
+    <div class="wal-sumgrid">
+      <div class="wal-sumlist total"><div class="wal-sumlist-title">Geral</div><div class="wal-sumrow"><span>Total a cobrar nos cartões</span><b class="wal-money" data-sum="adTotal">${brl(walTotals().ads)}</b></div></div>
+      ${list('Por perfil', perfis, 'perfil', a=>a.nome)}
+      ${list('Por BM', bms, 'bm', a=>walAssetLabel(a))}
+      ${list('Por conta de anúncio (CA)', accs, 'acc', a=>a.nome)}
+    </div>${orfao ? `<div class="wal-sumlist" style="margin-top:8px;">${orfao}</div>` : ''}` : '<div class="wal-empty">Nada lançado. Use "+ Lançar gasto" pra escolher o perfil, a BM e a conta de anúncio e anotar quanto já gastou e vai cobrar no cartão. Os totais por conta, BM, perfil e geral aparecem aqui.</div>'}`;
+}
+/* ---------- custos fixos: rosca + tabela ---------- */
+function walDonutHtml(items, total, label){
+  const C = 2 * Math.PI * 40;
+  let off = 0;
+  const live = items.filter(i=>i.value > 0);
+  const segs = live.map((it, idx)=>{
+    const len = total > 0 ? it.value / total * C : 0;
+    const s = `<circle cx="60" cy="60" r="40" fill="none" stroke="${WAL_COLORS[idx % WAL_COLORS.length]}" stroke-width="16" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
+    off += len; return s;
+  }).join('');
+  const legend = live.map((it, idx)=>`<div class="wal-leg"><i style="background:${WAL_COLORS[idx % WAL_COLORS.length]}"></i><span>${escapeHtml(it.label)}</span><em>${(it.value / total * 100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</em></div>`).join('');
+  return `<div class="wal-donut">
+      <div class="wal-donut-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="rgba(148,163,184,.15)" stroke-width="16"/>${segs}</svg><div class="wal-donut-c wal-money">${brl(total)}</div></div>
+      <div class="wal-legend">${legend || '<div class="wal-empty">sem valores</div>'}</div>
     </div>`;
 }
+function walCostItems(kind){
+  const w = walEnsure();
+  const m = new Map();
+  if(kind === 'pj'){
+    (state.costs || []).forEach(c=>{ const v = walCostMonthly(c); if(v > 0){ const k = c.cat || 'outro'; m.set(k, (m.get(k)||0) + v); } });
+  } else {
+    w.pfCosts.forEach(x=>{ const v = Number(x.valor)||0; if(v > 0){ const k = x.grupo || 'Outros'; m.set(k, (m.get(k)||0) + v); } });
+  }
+  return [...m.entries()].map(([label, value])=>({ label: label.charAt(0).toUpperCase() + label.slice(1), value })).sort((a,b)=>b.value - a.value);
+}
+function walDonutFor(kind){
+  const t = walTotals();
+  return walDonutHtml(walCostItems(kind), kind === 'pj' ? t.coCost : t.pfCost);
+}
+function walCostsHtml(){
+  const w = walEnsure();
+  const t = walTotals();
+  const coRows = (state.costs || []).map(c=>{
+    const v = walCostMonthly(c);
+    const note = c.valueType === 'percentual' ? ' (%)' : (c.freq === 'anual' ? ' (÷12)' : (c.freq === 'variavel' ? ' (variável)' : ''));
+    return `<div class="wal-trow c3"><span data-label="Descrição">${escapeHtml(c.name || '—')}</span><span data-label="Categoria">${escapeHtml(c.cat || '')}${note}</span><span data-label="Valor" class="wal-money r">${c.freq === 'variavel' && c.valueType !== 'percentual' ? '—' : brl(v)}</span></div>`;
+  }).join('');
+  const groups = [];
+  w.pfCosts.forEach(x=>{ const g = x.grupo || 'Outros'; if(!groups.includes(g)) groups.push(g); });
+  const pfSorted = groups.flatMap(g=>w.pfCosts.filter(x=>(x.grupo||'Outros') === g));
+  const pfRows = pfSorted.map(x=>`<div class="wal-trow c4">
+      <span data-label="Descrição"><input type="text" value="${escA(x.nome)}" onchange="walRename('pfCosts','${x.id}',this.value)"></span>
+      <span data-label="Categoria"><input type="text" list="walPfGroups" value="${escA(x.grupo||'Outros')}" onchange="walRename('pfCosts','${x.id}',this.value,'grupo');renderWallet()"></span>
+      <span data-label="Valor"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('pfCosts','${x.id}','valor',this.value)"></span>
+      <span class="wal-trow-act"><button class="wal-del" onclick="walRemove('pfCosts','${x.id}')" title="remover">×</button></span>
+    </div>`).join('');
+  return `<div class="wal-two">
+    <section class="wal-block">
+      <div class="wal-block-head"><span class="wal-ico">🏛️</span><span class="wal-block-title">Custos fixos da PJ</span><span class="wal-block-spacer"></span><button class="wal-btn" onclick="switchTab('finance')">Editar no Financeiro →</button></div>
+      <div class="wal-block-body wal-cost-body">
+        <div id="walDonutPj">${walDonutFor('pj')}</div>
+        <div class="wal-table">
+          <div class="wal-thead c3"><span>Descrição</span><span>Categoria</span><span class="r">Valor</span></div>
+          ${coRows || '<div class="wal-empty">Nenhum custo fixo cadastrado na aba Financeiro.</div>'}
+          <div class="wal-trow c3 total"><span>Total /mês</span><span></span><span class="wal-money r" data-sum="coTotal">${brl(t.coCost)}</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="wal-block">
+      <div class="wal-block-head"><span class="wal-ico">🧍</span><span class="wal-block-title">Custos fixos da PF</span><span class="wal-block-spacer"></span><button class="wal-btn" onclick="walToggleAdd('walPfForm')">+ Adicionar</button></div>
+      <div class="wal-block-body wal-cost-body">
+        <div class="wal-addbox" id="walPfForm">
+          <input type="text" id="walNewPfName" placeholder="Custo (ex.: Netflix)" onkeydown="if(event.key==='Enter')walAddPf()">
+          <input type="text" id="walNewPfGrp" list="walPfGroups" placeholder="Categoria (ex.: Desp. casa)">
+          <datalist id="walPfGroups">${groups.map(g=>`<option value="${escA(g)}">`).join('')}</datalist>
+          <input type="number" step="any" inputmode="decimal" id="walNewPfVal" placeholder="R$ /mês" onkeydown="if(event.key==='Enter')walAddPf()">
+          <button class="add" onclick="walAddPf()">adicionar</button>
+        </div>
+        <div id="walDonutPf">${walDonutFor('pf')}</div>
+        <div class="wal-table">
+          <div class="wal-thead c4"><span>Descrição</span><span>Categoria</span><span>Valor</span><span></span></div>
+          ${pfRows || '<div class="wal-empty">Nenhum custo pessoal anotado.</div>'}
+          <div class="wal-trow c4 total"><span>Total /mês</span><span></span><span class="wal-money" data-sum="pfTotal">${brl(t.pfCost)}</span><span></span></div>
+        </div>
+      </div>
+    </section>
+  </div>`;
+}
+function walAddPf(){
+  const w = walEnsure();
+  const g = id => (document.getElementById(id) || {}).value || '';
+  const nome = g('walNewPfName').trim();
+  if(!nome){ showToast('Digite o nome do custo.', 'error'); return; }
+  w.pfCosts.push({ id: uid(), nome, grupo: g('walNewPfGrp').trim() || 'Outros', valor: Number(g('walNewPfVal')) || 0 });
+  walTouch(); saveState(); renderWallet();
+  showToast('Custo adicionado.');
+}
+function walBankTotal(b){ return brl((Number(b.invest)||0) + (Number(b.cc)||0)); }
+function renderWallet(){
+  const body = document.getElementById('walBody');
+  if(!body) return;
+  const w = walEnsure();
+  const atEl = document.getElementById('walAt');
+  if(atEl) atEl.textContent = w.at ? 'atualizado em ' + new Date(w.at).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : 'preencha os saldos abaixo';
+  const gwCards = w.gateways.map(g=>{
+    const usd = g.moeda === 'USD', ph = usd ? 'US$ 0' : 'R$ 0';
+    return `<div class="wal-card">
+      ${walCardHead('gateways', g.id, g.nome, `<button class="wal-chip cur ${usd?'usd':''}" onclick="walToggleCur('${g.id}')" title="trocar moeda deste gateway (R$ / US$)">${usd?'US$':'R$'}</button>`)}
+      ${walField('gateways',g.id,'disp','Disponível pra sacar',ph)}
+      ${walField('gateways',g.id,'rec','A receber',ph)}
+      ${walField('gateways',g.id,'res','Reserva de emergência',ph)}
+      <div class="wal-card-total"><span>Total</span><b class="wal-money" id="walcard-${g.id}">${walCardTotal(g)}</b></div>
+    </div>`;
+  }).join('');
+  const billRows = w.bills.map(x=>`<div class="wal-trow c3b">
+      <span data-label="Descrição"><input type="text" value="${escA(x.nome)}" onchange="walRename('bills','${x.id}',this.value)"></span>
+      <span data-label="Valor"><input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('bills','${x.id}','valor',this.value)"></span>
+      <span class="wal-trow-act"><button class="wal-del" onclick="walRemove('bills','${x.id}')" title="remover">×</button></span>
+    </div>`).join('');
+  body.innerHTML = `
+    <div id="walTotals">${walTotalsHtml()}</div>
+
+    ${walBlock('gw', '⚡', 'Gateways', 'disponível · a receber · reserva', 'gwTotal', '', `
+      <div class="wal-grid">
+        ${gwCards}
+        <div class="wal-card wal-card-add">
+          <div class="wal-add-ico">＋</div>
+          <div class="wal-add-title">Adicionar novo gateway</div>
+          <input type="text" id="walNewGwName" placeholder="Nome (ex.: Pepper)" onkeydown="if(event.key==='Enter')walAdd('gateways')">
+          <select id="walNewGwCur"><option value="BRL">R$ (real)</option><option value="USD">US$ (dólar)</option></select>
+          <button class="add" onclick="walAdd('gateways')">+ gateway</button>
+        </div>
+      </div>`)}
+
+    ${walBankBlock('pj')}
+    ${walBankBlock('pf')}
+
+    ${walBlock('ads', '📢', 'Anúncios a cobrar no cartão', 'por perfil, BM, conta de anúncio e geral', 'adTotal', `<button class="wal-btn" onclick="walToggleAdd('walAdForm')">+ Lançar gasto</button>`, walAdsHtml())}
+
+    ${walBlock('bills', '🧾', 'Outras contas a pagar', 'boletos, parcelas, o que você deve', 'billsTotal', `<button class="wal-btn" onclick="walToggleAdd('walBillForm')">+ Adicionar conta</button>`, `
+      <div class="wal-addbox" id="walBillForm">
+        <input type="text" id="walNewBillName" placeholder="O que pagar (ex.: boleto fornecedor)" onkeydown="if(event.key==='Enter')walAdd('bills')">
+        <input type="number" step="any" inputmode="decimal" id="walNewBillVal" placeholder="valor" onkeydown="if(event.key==='Enter')walAdd('bills')">
+        <button class="add" onclick="walAdd('bills')">adicionar</button>
+      </div>
+      ${w.bills.length ? `<div class="wal-table"><div class="wal-thead c3b"><span>Descrição</span><span>Valor</span><span></span></div>${billRows}</div>` : '<div class="wal-empty">Nada anotado. As faturas de cartão você lança dentro de cada banco; aqui entra o resto.</div>'}`)}
+
+    ${walCostsHtml()}
+
+    <div class="wal-hint">Saldo total = gateways (disponível + a receber + reserva) + bancos (investido + conta corrente), empresa e pessoa física juntos. O limite do cartão não entra no saldo, só em "Disponível + limite". Faturas, contas a pagar e anúncios a cobrar são descontados em "Saldo total − a pagar". Os custos fixos da empresa são os da aba Financeiro. Esses valores não mexem nos dias nem no lucro.</div>`;
+  if(w.gateways.some(g=>g.moeda==='USD') && !(fxLive.rate > 0) && fxLive.status !== 'loading') fxRefresh(false);
+}
+function walRefreshTotals(){
+  const w = walEnsure();
+  const el = document.getElementById('walTotals');
+  if(!el) return;
+  el.innerHTML = walTotalsHtml();
+  document.querySelectorAll('#walBody [data-sum]').forEach(e=>{ e.textContent = brl(walSumValue(e.dataset.sum)); });
+  w.gateways.forEach(g=>{ const c = document.getElementById('walcard-' + g.id); if(c) c.innerHTML = walCardTotal(g); });
+  w.banks.forEach(b=>{ const c = document.getElementById('walcard-' + b.id); if(c) c.textContent = walBankTotal(b); });
+  const d = document.getElementById('walDonutPf'); if(d) d.innerHTML = walDonutFor('pf');
+}
+
 function walAdCascade(level){
   const perfilId = (document.getElementById('walAdPerfil') || {}).value || '';
   const bmSel = document.getElementById('walAdBm'), accSel = document.getElementById('walAdAcc');
@@ -3612,129 +3848,7 @@ function walTogglePaid(id, checked){
   x.pago = !!checked;
   walTouch(); saveState(); renderWallet();
 }
-/* custos fixos */
-function walCostsHtml(){
-  const w = walEnsure();
-  const co = (state.costs || []);
-  const coRows = co.map(c=>{
-    const v = walCostMonthly(c);
-    const tag = c.valueType === 'percentual' ? '%' : (c.freq === 'anual' ? 'anual ÷ 12' : (c.freq === 'variavel' ? 'variável' : ''));
-    return `<div class="wal-cost-row"><span>${escapeHtml(c.name || '—')}${tag ? ` <em>${tag}</em>` : ''}</span><b class="wal-money">${c.freq === 'variavel' && c.valueType !== 'percentual' ? '—' : brl(v)}</b></div>`;
-  }).join('');
-  const groups = [];
-  w.pfCosts.forEach(x=>{ const g = x.grupo || 'Outros'; if(!groups.includes(g)) groups.push(g); });
-  const pfBlocks = groups.map(g=>`<div class="wal-ad-node d0">
-      <div class="wal-ad-head"><span>${escapeHtml(g)}</span><b class="wal-money" data-sum="${escA('grp:' + g)}">${brl(walSumValue('grp:' + g))}</b></div>
-      ${w.pfCosts.filter(x=>(x.grupo||'Outros') === g).map(x=>`<div class="wal-ad-entry">
-        <input type="text" class="wal-name" value="${escA(x.nome)}" onchange="walRename('pfCosts','${x.id}',this.value)">
-        <input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('pfCosts','${x.id}','valor',this.value)">
-        <button class="wal-del" onclick="walRemove('pfCosts','${x.id}')" title="remover">×</button>
-      </div>`).join('')}
-    </div>`).join('');
-  return `
-    <div class="wal-two">
-      <div>
-        <div class="wal-sub-title">🏢 Empresa <button class="wal-link" onclick="switchTab('finance')">editar no Financeiro →</button></div>
-        <div class="wal-costs">${coRows || '<div class="wal-empty">Nenhum custo fixo cadastrado na aba Financeiro.</div>'}</div>
-        <div class="wal-cost-total"><span>total /mês</span><b class="wal-money" data-sum="coTotal">${brl(walTotals().coCost)}</b></div>
-      </div>
-      <div>
-        <div class="wal-sub-title">🧍 Pessoa física</div>
-        ${pfBlocks || '<div class="wal-empty">Nenhum custo pessoal anotado.</div>'}
-        <div class="wal-add">
-          <input type="text" id="walNewPfName" placeholder="Custo (ex.: Netflix)" onkeydown="if(event.key==='Enter')walAddPf()">
-          <input type="text" id="walNewPfGrp" list="walPfGroups" placeholder="Grupo (ex.: Desp. casa)">
-          <datalist id="walPfGroups">${groups.map(g=>`<option value="${escA(g)}">`).join('')}</datalist>
-          <input type="number" step="any" inputmode="decimal" id="walNewPfVal" placeholder="R$ /mês" onkeydown="if(event.key==='Enter')walAddPf()">
-          <button class="add" onclick="walAddPf()">+ custo</button>
-        </div>
-        <div class="wal-cost-total"><span>total /mês</span><b class="wal-money" data-sum="pfTotal">${brl(walTotals().pfCost)}</b></div>
-      </div>
-    </div>`;
-}
-function walAddPf(){
-  const w = walEnsure();
-  const g = id => (document.getElementById(id) || {}).value || '';
-  const nome = g('walNewPfName').trim();
-  if(!nome){ showToast('Digite o nome do custo.', 'error'); return; }
-  w.pfCosts.push({ id: uid(), nome, grupo: g('walNewPfGrp').trim() || 'Outros', valor: Number(g('walNewPfVal')) || 0 });
-  walTouch(); saveState(); renderWallet();
-  showToast('Custo adicionado.');
-}
-function walBankTotal(b){ return brl((Number(b.invest)||0) + (Number(b.cc)||0)); }
-function renderWallet(){
-  const body = document.getElementById('walBody');
-  if(!body) return;
-  const w = walEnsure();
-  const atEl = document.getElementById('walAt');
-  if(atEl) atEl.textContent = w.at ? 'atualizado em ' + new Date(w.at).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : 'preencha os saldos abaixo';
-  const gwCards = w.gateways.map(g=>{
-    const usd = g.moeda === 'USD', ph = usd ? 'US$ 0' : 'R$ 0';
-    return `<div class="wal-card">
-      ${walHead('gateways', g.id, g.nome, `<button class="wal-cur ${usd?'is-usd':''}" onclick="walToggleCur('${g.id}')" title="trocar moeda deste gateway (R$ / US$)">${usd?'US$':'R$'}</button>`)}
-      ${walField('gateways',g.id,'disp','Disponível pra sacar',ph)}
-      ${walField('gateways',g.id,'rec','A receber',ph)}
-      ${walField('gateways',g.id,'res','Reserva de emergência',ph)}
-      <div class="wal-card-total"><span>total</span><b class="wal-money" id="walcard-${g.id}">${walCardTotal(g)}</b></div>
-    </div>`;
-  }).join('');
-  const bankGrid = tipo => {
-    const list = w.banks.filter(b=>b.tipo === tipo);
-    return list.length ? `<div class="wal-grid">${list.map(walBankCard).join('')}</div>` : `<div class="wal-empty">Nenhuma conta ${tipo === 'pf' ? 'pessoa física' : 'da empresa'} ainda.</div>`;
-  };
-  const billRows = w.bills.map(x=>`<div class="wal-bill">
-      <input type="text" class="wal-name" value="${escA(x.nome)}" onchange="walRename('bills','${x.id}',this.value)" title="clique pra renomear">
-      <input class="wal-bank-input" type="number" step="any" inputmode="decimal" value="${walNum(x.valor)}" placeholder="R$ 0" onchange="walSet('bills','${x.id}','valor',this.value)">
-      <button class="wal-del" onclick="walRemove('bills','${x.id}')" title="remover">×</button>
-    </div>`).join('');
-  const t = walTotals();
-  body.innerHTML = `
-    <div id="walTotals">${walTotalsHtml()}</div>
 
-    ${walSec('gw', '🏦 Gateways', 'disponível · a receber · reserva', 'gwTotal', `
-      ${w.gateways.length ? `<div class="wal-grid">${gwCards}</div>` : '<div class="wal-empty">Nenhum gateway ainda. Adicione abaixo (Pepper, Perfect Pay, Cakto…).</div>'}
-      <div class="wal-add">
-        <input type="text" id="walNewGwName" placeholder="Novo gateway (ex.: Pepper)" onkeydown="if(event.key==='Enter')walAdd('gateways')">
-        <select id="walNewGwCur"><option value="BRL">R$ (real)</option><option value="USD">US$ (dólar)</option></select>
-        <button class="add" onclick="walAdd('gateways')">+ gateway</button>
-      </div>`)}
-
-    ${walSec('bankpj', '🏛️ Bancos · Empresa (PJ)', 'investido · conta corrente · limite · fatura', 'bankpjTotal', bankGrid('pj'))}
-    ${walSec('bankpf', '🧍 Bancos · Pessoa física (PF)', 'investido · conta corrente · limite · fatura', 'bankpfTotal', bankGrid('pf'))}
-    <div class="wal-add">
-      <input type="text" id="walNewBankName" placeholder="Novo banco (ex.: Nubank)" onkeydown="if(event.key==='Enter')walAdd('banks')">
-      <select id="walNewBankTipo"><option value="pj">Empresa (PJ)</option><option value="pf">Pessoa física (PF)</option></select>
-      <button class="add" onclick="walAdd('banks')">+ banco</button>
-    </div>
-
-    ${walSec('ads', '📢 Anúncios a cobrar no cartão', 'por conta de anúncio, BM, perfil e geral', 'adTotal', walAdsHtml())}
-
-    ${walSec('bills', '🧾 Outras contas a pagar', 'boletos, parcelas, o que você deve', 'billsTotal', `
-      ${w.bills.length ? `<div class="wal-bills">${billRows}</div>` : '<div class="wal-empty">Nada anotado. As faturas de cartão você lança dentro de cada banco; aqui entra o resto.</div>'}
-      <div class="wal-add">
-        <input type="text" id="walNewBillName" placeholder="O que pagar (ex.: boleto fornecedor)" onkeydown="if(event.key==='Enter')walAdd('bills')">
-        <input type="number" step="any" inputmode="decimal" id="walNewBillVal" placeholder="valor" onkeydown="if(event.key==='Enter')walAdd('bills')">
-        <button class="add" onclick="walAdd('bills')">+ conta</button>
-      </div>`)}
-
-    ${walSec('costs', '📌 Custos fixos mensais', 'empresa (da aba Financeiro) e pessoa física', 'fixedTotal', walCostsHtml())}
-
-    <div class="wal-hint">Saldo total = gateways (disponível + a receber + reserva) + bancos (investido + conta corrente), empresa e pessoa física juntos. O limite do cartão não entra no saldo, só em "Disponível + limite". Faturas, contas a pagar e anúncios a cobrar são descontados em "Saldo total − a pagar". Os custos fixos da empresa são os da aba Financeiro. Esses valores não mexem nos dias nem no lucro.</div>`;
-  if(w.gateways.some(g=>g.moeda==='USD') && !(fxLive.rate > 0) && fxLive.status !== 'loading') fxRefresh(false);
-}
-function walRefreshTotals(){
-  const w = walEnsure();
-  const el = document.getElementById('walTotals');
-  if(!el) return;
-  el.innerHTML = walTotalsHtml();
-  const t = walTotals();
-  document.querySelectorAll('#walBody [data-sum]').forEach(e=>{
-    const k = e.dataset.sum;
-    e.textContent = brl(walSumValue(k));
-  });
-  w.gateways.forEach(g=>{ const c = document.getElementById('walcard-' + g.id); if(c) c.innerHTML = walCardTotal(g); });
-  w.banks.forEach(b=>{ const c = document.getElementById('walcard-' + b.id); if(c) c.textContent = walBankTotal(b); });
-}
 function walTouch(){ walEnsure().at = Date.now(); const a = document.getElementById('walAt'); if(a) a.textContent = 'atualizado em ' + new Date().toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}); }
 function walFind(kind, id){ return walEnsure()[kind].find(x=>x.id === id); }
 function walSet(kind, id, k, value){
@@ -3761,9 +3875,9 @@ function walToggleCur(id){
   renderWallet();
   if(g.moeda === 'USD') fxRefresh(false);
 }
-function walAdd(kind){
+function walAdd(kind, tipo){
   const w = walEnsure();
-  const ids = { gateways:'walNewGwName', banks:'walNewBankName', bills:'walNewBillName' };
+  const ids = { gateways:'walNewGwName', banks:'walNewBankName-' + (tipo || 'pj'), bills:'walNewBillName' };
   const inp = document.getElementById(ids[kind]);
   const nome = (inp && inp.value || '').trim();
   if(!nome){ showToast('Digite o nome.', 'error'); if(inp) inp.focus(); return; }
@@ -3772,8 +3886,7 @@ function walAdd(kind){
     const cur = document.getElementById('walNewGwCur');
     w.gateways.push({ id: uid(), nome, moeda: (cur && cur.value === 'USD') ? 'USD' : 'BRL', disp:0, rec:0, res:0 });
   } else if(kind === 'banks'){
-    const tp = document.getElementById('walNewBankTipo');
-    w.banks.push({ id: uid(), nome, tipo: (tp && tp.value === 'pf') ? 'pf' : 'pj', invest:0, cc:0, limite:0, fatura:0 });
+    w.banks.push({ id: uid(), nome, tipo: tipo === 'pf' ? 'pf' : 'pj', invest:0, cc:0, limite:0, fatura:0 });
   } else {
     const v = document.getElementById('walNewBillVal');
     w.bills.push({ id: uid(), nome, valor: Number(v && v.value) || 0 });
