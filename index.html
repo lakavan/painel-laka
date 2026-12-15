@@ -2245,22 +2245,24 @@
   ::-webkit-scrollbar-thumb:hover{background:#3b5ea8;}
 
   /* ---- início: resumo do mês ao lado do portal ---- */
-  .home-top-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(450px,510px);gap:14px;margin-bottom:16px;align-items:stretch;}
+  .home-top-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(540px,610px);gap:14px;margin-bottom:16px;align-items:stretch;}
   .home-top-row .onvio-link{margin-bottom:0;}
-  .home-resumo{border:1px solid rgba(59,130,246,.55);border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,rgba(37,99,235,.20),rgba(8,20,50,.55));box-shadow:0 12px 30px -18px rgba(59,130,246,.8);display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;}
+  .home-resumo{border:1px solid rgba(59,130,246,.55);border-radius:16px;padding:18px 22px;background:linear-gradient(135deg,rgba(37,99,235,.20),rgba(8,20,50,.55));box-shadow:0 14px 34px -18px rgba(59,130,246,.85);display:flex;flex-direction:column;justify-content:center;gap:15px;min-width:0;}
   .hr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-  .hr-title{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:14.5px;}
-  .hr-cal svg{width:20px;height:20px;color:var(--blue-bright);display:block;}
-  .hr-sel{width:auto;min-width:0;padding:5px 26px 5px 10px;font-size:12.5px;border-radius:999px;background-color:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45);color:var(--blue-bright);cursor:pointer;}
-  .hr-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
-  .hr-item{display:flex;align-items:center;gap:9px;min-width:0;}
-  .hr-ic{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:var(--hr-bg);border:1.5px solid var(--hr-c);color:var(--hr-c);}
-  .hr-ic svg{width:18px;height:18px;display:block;}
+  .hr-title{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:16.5px;}
+  .hr-cal svg{width:23px;height:23px;color:var(--blue-bright);display:block;}
+  .hr-sel{width:auto;min-width:0;padding:7px 30px 7px 13px;font-size:13.5px;border-radius:999px;background-color:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45);color:var(--blue-bright);cursor:pointer;}
+  .hr-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .hr-item{display:flex;align-items:center;gap:11px;min-width:0;}
+  .hr-txt{min-width:0;}
+  .hr-ic{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:var(--hr-bg);border:1.5px solid var(--hr-c);color:var(--hr-c);}
+  .hr-ic svg{width:22px;height:22px;display:block;}
   .hr-ic.red{--hr-c:#f0455c;--hr-bg:rgba(240,69,92,.14);}
   .hr-ic.green{--hr-c:#22c55e;--hr-bg:rgba(34,197,94,.14);}
   .hr-ic.purple{--hr-c:#8b5cf6;--hr-bg:rgba(139,92,246,.16);}
-  .hr-l{font-size:12px;color:#c3cddf;line-height:1.2;}
-  .hr-v{font-family:var(--display);font-weight:800;font-size:14.5px;white-space:nowrap;}
+  .hr-l{font-size:13.5px;color:#c3cddf;line-height:1.2;}
+  .hr-c{font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:2px;}
+  .hr-v{font-family:var(--display);font-weight:800;font-size:17.5px;white-space:nowrap;}
   .hr-v.neg{color:#ff6b84;}
   @media(max-width:1100px){ .home-top-row{grid-template-columns:1fr;} }
   @media(max-width:520px){ .hr-row{grid-template-columns:1fr;} }
@@ -8914,18 +8916,20 @@ function renderHomeResumo(){
   if(!el || !state.finance) return;
   const keys = homeResumoKeys();
   const key = (homeResumoKey && keys.includes(homeResumoKey)) ? homeResumoKey : ymKey(new Date());
-  const tot = computeMonthTotalsSimple(key);
-  const lucro = monthRealProfit(key);
-  const item = (ico, tone, label, val, cls)=>`<div class="hr-item"><span class="hr-ic ${tone}">${wkIco(ico)}</span><div><div class="hr-l">${label}</div><div class="hr-v wal-money ${cls||''}">${brl(val)}</div></div></div>`;
+  const f = monthFullSummary(key);
+  const item = (ico, tone, label, cap, val, cls, tip)=>`<div class="hr-item" title="${escA(tip)}"><span class="hr-ic ${tone}">${wkIco(ico)}</span><div class="hr-txt"><div class="hr-l">${label}</div><div class="hr-v wal-money ${cls||''}">${brl(val)}</div><div class="hr-c">${cap}</div></div></div>`;
+  const tipG = 'Anúncios ' + brl(f.gasto) + ' + imposto do Meta ' + brl(f.metaTax) + ' + imposto do mês ' + brl(f.imposto) + ' + DAS/DARF ' + brl(f.dasDarf);
+  const tipF = 'Faturamento ' + brl(f.fatBruto) + ' − reembolsos/chargebacks ' + brl(f.refunds);
+  const tipL = 'Faturamento líquido − gastos com impostos. É o "Lucro real após reembolsos" do Financeiro.';
   el.innerHTML = `
     <div class="hr-head">
       <span class="hr-title"><span class="hr-cal">${wkIco('calendar')}</span>Resumo do Mês</span>
       <select class="hr-sel" onchange="setHomeResumoMonth(this.value)" title="escolher o mês">${keys.map(k=>`<option value="${k}" ${k===key?'selected':''}>${homeResumoMonthName(k)}</option>`).join('')}</select>
     </div>
     <div class="hr-row">
-      ${item('minus', 'red', 'Gastos', tot.gasto)}
-      ${item('up', 'green', 'Faturamento', tot.fat)}
-      ${item('trophy', 'purple', 'Lucro', lucro, lucro < 0 ? 'neg' : '')}
+      ${item('minus', 'red', 'Gastos', 'com impostos', f.gastosTotal, '', tipG)}
+      ${item('up', 'green', 'Faturamento', 'líquido de reembolsos', f.fatLiquido, '', tipF)}
+      ${item('trophy', 'purple', 'Lucro', 'real, após impostos e reembolsos', f.lucroFinal, f.lucroFinal < 0 ? 'neg' : '', tipL)}
     </div>`;
 }
 function setHomePeriod(period){
@@ -9048,6 +9052,20 @@ function monthRealProfit(key){
   const tot = computeMonthTotalsSimple(key), cfg = metaTaxCfg(m);
   let metaTax = 0; Object.values(m.days || {}).forEach(d=>{ metaTax += dayMetaTax(d, cfg); });
   return tot.lucro - metaTax - Number(m.imposto || 0) - costTaxDeduction();
+}
+/* resumo completo do mês, com as mesmas regras do "Resumo do mês" do Financeiro:
+   gastos = anúncios + imposto do Meta + imposto do mês + DAS/DARF; faturamento líquido = faturamento − reembolsos/chargebacks;
+   lucro = faturamento líquido − gastos (= "Lucro real após reembolsos") */
+function monthFullSummary(key){
+  const z = { gasto:0, metaTax:0, imposto:0, dasDarf:0, gastosTotal:0, fatBruto:0, refunds:0, fatLiquido:0, lucroPre:0, lucroReal:0, lucroFinal:0 };
+  const m = state.finance.months[key]; if(!m) return z;
+  const tot = computeMonthTotalsSimple(key), cfg = metaTaxCfg(m);
+  let metaTax = 0; Object.values(m.days || {}).forEach(d=>{ metaTax += dayMetaTax(d, cfg); });
+  const imposto = Number(m.imposto || 0), dasDarf = costTaxDeduction(), refunds = monthRefundsBrl(m);
+  const gastosTotal = tot.gasto + metaTax + imposto + dasDarf;
+  const fatLiquido = tot.fat - refunds;
+  return { gasto: tot.gasto, metaTax, imposto, dasDarf, gastosTotal, fatBruto: tot.fat, refunds, fatLiquido,
+           lucroPre: tot.lucro, lucroReal: tot.lucro - metaTax - imposto - dasDarf, lucroFinal: fatLiquido - gastosTotal };
 }
 function refreshProfitViews(){
   try{ if(document.getElementById('monthSummary')) updateMonthSummary(); renderResumoMes(); }catch(e){}
