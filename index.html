@@ -1999,28 +1999,6 @@
   .wal-leg em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right;white-space:nowrap;}
   .wal-leg strong{font-family:var(--mono);font-size:14px;font-weight:700;text-align:right;white-space:nowrap;}
 
-  /* ritmo das metas */
-  .wk-mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;}
-  .wk-mt-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0;}
-  .wk-mt-head{display:flex;align-items:center;gap:8px;}
-  .wk-mt-head input{flex:1;min-width:0;font-weight:700;font-size:15px;background:transparent;border:1px solid transparent;padding:4px 6px;border-radius:6px;}
-  .wk-mt-head input:hover,.wk-mt-head input:focus{border-color:var(--border-strong);background:var(--bg);}
-  .wk-mt-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .wk-mt-fields label{display:flex;flex-direction:column;gap:3px;min-width:0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
-  .wk-mt-fields input{width:100%;box-sizing:border-box;min-width:0;font-size:13.5px;padding:6px 8px;}
-  .wk-mt-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden;}
-  .wk-mt-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--blue-bright));}
-  .wk-mt-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-  .wk-mt-stat{background:var(--surface3);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-width:0;}
-  .wk-mt-stat small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px;}
-  .wk-mt-stat b{font-family:var(--mono);font-size:14.5px;}
-  .wk-mt-status{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;border:1px solid var(--border);background:var(--surface3);color:var(--muted);}
-  .wk-mt-status b{color:var(--text);font-family:var(--mono);}
-  .wk-mt-status.ok{border-color:rgba(34,197,94,.45);background:var(--green-soft);color:#86efac;}
-  .wk-mt-status.bad{border-color:rgba(240,69,92,.45);background:var(--urgent-soft);color:#fda4af;}
-  .wk-mt-add{border:1.5px dashed rgba(59,130,246,.45);background:var(--blue-soft);color:var(--blue-bright);border-radius:14px;min-height:90px;font-size:14px;font-weight:600;cursor:pointer;}
-  .wk-mt-add:hover{background:rgba(59,130,246,.2);}
-
   /* custos fixos: fontes maiores, cabeçalho e barra de total */
   .wal-cost-block .wal-block-head{padding:14px 16px;background:linear-gradient(180deg,rgba(59,130,246,.10),transparent),var(--surface3);}
   .wal-cost-block .wal-ico{width:38px;height:38px;font-size:19px;border-radius:11px;box-shadow:0 0 18px -4px rgba(59,130,246,.55);}
@@ -2167,6 +2145,104 @@
   #fnmTicketWrap .ticket-input-group{gap:10px;}
   #fnmTicketWrap .ticket-input-group input{height:58px;font-size:22px !important;font-weight:700;padding:0 18px !important;border-radius:12px;}
   #fnmTicketWrap .ticket-input-group select{width:96px;height:58px;font-size:17px !important;font-weight:700;border-radius:12px;}
+
+  /* =====================================================================
+     TEMA CENTRAL — identidade visual única do painel (somente aparência)
+     Mesma linguagem da Central financeira: azul como cor de marca, cards com
+     brilho suave, botões em degradê azul, títulos em fonte display e
+     números em mono. Não muda dados, funções nem a estrutura das telas.
+     ===================================================================== */
+  :root{
+    --ct-grad:linear-gradient(135deg,#3b82f6,#2563eb);
+    --ct-tile:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+    --ct-top:linear-gradient(180deg,rgba(59,130,246,.07),rgba(59,130,246,0) 130px);
+    --ct-btn-glow:0 8px 20px -10px rgba(59,130,246,.75);
+    --ct-ring:0 0 0 3px rgba(59,130,246,.16);
+  }
+
+  /* ---- topo: marca e abas ---- */
+  .hero-mark{background:linear-gradient(145deg,#4c8dff,#1d4ed8);box-shadow:0 0 0 1px rgba(59,130,246,.35),0 10px 26px -8px rgba(59,130,246,.65);}
+  .hero::before{background:linear-gradient(90deg,#3b82f6,#38c8f0);height:3px;width:84px;box-shadow:0 0 14px rgba(59,130,246,.7);}
+  .hero h1{font-weight:800;letter-spacing:-.5px;}
+  .eyebrow{color:var(--blue-bright);opacity:.75;}
+  .tab-nav{background:var(--ct-tile),var(--surface);border-radius:14px;padding:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);}
+  .tab-btn{border-radius:10px;padding:10px 14px;}
+  .tab-btn:hover{background:rgba(255,255,255,.045);}
+  .tab-btn.active{background:var(--ct-grad);box-shadow:var(--ct-btn-glow);}
+  .logout-btn,.hide-values-btn,.back-btn{border-radius:10px;border-color:var(--border-strong);background:rgba(255,255,255,.025);}
+  .logout-btn:hover,.hide-values-btn:hover,.back-btn:hover{border-color:var(--blue);color:var(--blue-bright);background:var(--blue-soft);}
+  .onvio-link{background:var(--ct-tile),var(--surface);border-radius:14px;transition:border-color .2s,box-shadow .2s;}
+  .onvio-link:hover{border-color:rgba(59,130,246,.55);box-shadow:0 10px 26px -14px rgba(59,130,246,.6);}
+
+  /* ---- painéis: cabeçalho com divisória e marca azul, igual aos blocos da Central ---- */
+  .panel{background:var(--ct-top),var(--surface);border-radius:16px;}
+  .panel:hover{border-color:rgba(59,130,246,.28);}
+  .panel-head{padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border);}
+  .panel h2{font-size:16.5px;font-weight:800;letter-spacing:-.15px;}
+  .panel-head h2:not(:has(.sub))::before{content:'';display:inline-block;width:4px;height:17px;margin-right:10px;border-radius:3px;vertical-align:-3px;background:linear-gradient(180deg,#5b9dff,#2563eb);box-shadow:0 0 10px rgba(59,130,246,.6);}
+  .panel h2 .sub{color:var(--blue-bright);opacity:.7;}
+  .urgent-panel{background:linear-gradient(180deg,rgba(240,69,92,.08),var(--surface) 70%);}
+  .urgent-panel .panel-head h2::before{background:linear-gradient(180deg,#ff8fa1,#f0455c);box-shadow:0 0 10px rgba(240,69,92,.6);}
+  .panel.panel-editing{border-color:var(--blue);box-shadow:var(--ct-ring),0 10px 30px -14px rgba(59,130,246,.5);}
+  .panel-total{font-family:var(--display);font-weight:800;}
+
+  /* ---- botões: principal = degradê azul com texto branco; secundário = contorno ---- */
+  button.add,.funnel-add-btn,.add-tool-btn,.login-submit{background:var(--ct-grad);color:#fff;border:none;border-radius:10px;font-family:var(--display);font-weight:700;box-shadow:var(--ct-btn-glow);}
+  .add-tool-btn{font-size:13px;padding:9px 16px;}
+  button.add:hover,.funnel-add-btn:hover,.add-tool-btn:hover{background:var(--ct-grad);transform:translateY(-1px);box-shadow:0 12px 26px -10px rgba(59,130,246,.9);filter:brightness(1.07);}
+  .login-submit{font-size:14px;}
+  .login-submit:hover{opacity:1;filter:brightness(1.07);}
+  .mining-save-btn{border-radius:10px;}
+  .add-cost-cancel-btn,.mining-edit-btn{border-radius:10px;border-color:var(--border-strong);background:rgba(255,255,255,.02);}
+  .add-cost-toggle-btn{border-radius:12px;background:var(--blue-soft);border-color:rgba(59,130,246,.45);color:var(--blue-bright);}
+  .add-cost-toggle-btn:hover{background:rgba(59,130,246,.2);border-color:var(--blue);}
+  .tool-open-btn{border:1px solid rgba(59,130,246,.35);}
+  .proj-dl-btn{border-radius:10px;}
+
+  /* ---- campos: mesmo foco azul em todo o app ---- */
+  input[type=text],input[type=number],input[type=date],input[type=email],input[type=password],select,textarea{border-radius:10px;border-color:var(--border-strong);}
+  input[type=text]:hover,input[type=number]:hover,input[type=date]:hover,select:hover,textarea:hover{border-color:#3a4456;}
+  input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,input[type=email]:focus,input[type=password]:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:var(--ct-ring);}
+  .field-label{color:var(--blue-bright);opacity:.8;}
+
+  /* ---- números e cartões de resumo: mesmo padrão dos tiles da Central ---- */
+  .stat,.today-stat,.pstat,.msum{background-image:var(--ct-tile);border-radius:12px;transition:border-color .2s,box-shadow .2s;}
+  .stat:hover,.today-stat:hover,.pstat:hover,.msum:hover{border-color:rgba(59,130,246,.4);box-shadow:0 10px 24px -16px rgba(59,130,246,.7);}
+  .stat .n{font-family:var(--display);font-weight:800;font-size:22px;}
+  .stat .l,.today-stat .l,.pstat .l,.msum .l{color:#aab6c8;}
+  .today-stat .v{font-weight:800;font-size:22px;}
+  .pstat .v{font-weight:800;}
+  .msum .v{font-family:var(--display);font-weight:800;font-size:18px;}
+  .today-stat{border-top-width:2px;}
+
+  /* ---- cartões e itens de lista ---- */
+  .item,.mining-card,.tool-card,.op-card,.offer-card{background-image:var(--ct-tile);border-radius:12px;}
+  .tool-card,.op-card,.mining-card{border-radius:14px;}
+  .item:hover,.mining-card:hover,.tool-card:hover,.op-card:hover{border-color:rgba(59,130,246,.38);}
+  .tool-card:hover,.op-card:hover{box-shadow:0 12px 28px -16px rgba(59,130,246,.65);}
+  .tag{border-radius:6px;}
+
+  /* ---- tabelas ---- */
+  .fin-table th{color:#aab6c8;background:rgba(255,255,255,.02);}
+  .fin-table tr:hover td{background:rgba(59,130,246,.05);}
+
+  /* ---- estados vazios ---- */
+  .empty-block-icon{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;opacity:1;background:var(--blue-soft);border:1px solid rgba(59,130,246,.32);box-shadow:0 0 26px -6px rgba(59,130,246,.5);margin-bottom:12px;}
+  .empty-block-title{font-size:15px;font-weight:800;}
+
+  /* ---- janelas, avisos e login ---- */
+  .modal-overlay{backdrop-filter:blur(5px);background:rgba(2,4,10,.76);}
+  .modal-box{background:var(--ct-top),var(--surface2);border-radius:18px;box-shadow:0 28px 70px -14px rgba(0,0,0,.75),0 0 0 1px rgba(59,130,246,.12);}
+  .toast{background:var(--ct-tile),var(--surface2);border-radius:12px;}
+  .login-screen::before{background:radial-gradient(ellipse 760px 520px at 15% 8%,rgba(59,130,246,.16),transparent),radial-gradient(ellipse 620px 520px at 88% 92%,rgba(56,200,240,.08),transparent);}
+  .login-box{background:var(--ct-top),var(--surface);border-radius:22px;border-color:var(--border-strong);box-shadow:0 30px 80px -16px rgba(0,0,0,.75),0 0 0 1px rgba(59,130,246,.14);}
+  .login-mark{background:linear-gradient(145deg,#4c8dff,#1d4ed8);box-shadow:0 12px 34px -8px rgba(59,130,246,.7);}
+  .login-title{font-weight:800;}
+  .login-tab.active{background:var(--blue-soft);color:var(--blue-bright);box-shadow:inset 0 0 0 1px rgba(59,130,246,.4);}
+  #loginForm input,#signupForm input{border-color:var(--border-strong);}
+  #loginForm input:focus,#signupForm input:focus{box-shadow:var(--ct-ring);}
+  ::-webkit-scrollbar-thumb:hover{background:#3b5ea8;}
+  @media(max-width:700px){ .panel h2{font-size:15.5px;} .stat .n{font-size:16px;} }
 </style>
 </head>
 <body>
@@ -3858,86 +3934,6 @@ function walSetMeta(v){
   if(w.metas && w.metas[0]) w.metas[0].valor = w.meta;
   saveState();
   walMetaUpdate();
-  walMetasRefresh();
-}
-/* ---- ritmo das metas: quanto guardar por mês, quanto falta, meses restantes e se o ritmo atual está à frente ou atrás ---- */
-function walParseDate(s){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
-function walMeses(n){ return n.toLocaleString('pt-BR', {maximumFractionDigits:1}) + (Math.abs(n - 1) < .05 ? ' mês' : ' meses'); }
-function walMetaPace(mt, t){
-  const MS = 86400000 * 30.4375, now = new Date(); now.setHours(0,0,0,0);
-  const prazo = walParseDate(mt.prazo), ini = walParseDate(mt.inicioData);
-  const valor = Number(mt.valor) || 0, atual = t.all, rest = Math.max(0, valor - atual);
-  const o = { valor, atual, rest, reached: valor > 0 && rest <= 0, pct: valor > 0 ? Math.min(100, Math.max(0, atual / valor * 100)) : 0, prazo: !!prazo, mesesRest: null, venceu: false, precisa: null, ritmo: null, proj: null, diff: null };
-  if(prazo){
-    const mr = (prazo - now) / MS;
-    o.mesesRest = Math.max(0, mr);
-    o.venceu = mr <= 0 && rest > 0;
-    if(rest > 0) o.precisa = rest / Math.max(mr, 1);        // com menos de 1 mês sobrando, precisa de tudo agora
-    else o.precisa = 0;
-  }
-  if(ini && now > ini){
-    const me = (now - ini) / MS;
-    if(me >= .25) o.ritmo = (atual - (Number(mt.inicioValor) || 0)) / me;
-  }
-  if(o.ritmo !== null && o.mesesRest !== null) o.proj = atual + o.ritmo * o.mesesRest;
-  if(o.ritmo !== null && o.precisa !== null && !o.reached) o.diff = o.ritmo - o.precisa;
-  return o;
-}
-function walMetasHtml(t){
-  const w = walEnsure();
-  const cards = w.metas.map((mt, i)=>{
-    const p = walMetaPace(mt, t), v = x => `<b class="wal-money">${brl(x)}</b>`;
-    let status;
-    if(!(p.valor > 0)) status = `<div class="wk-mt-status">Defina o valor da meta pra calcular o ritmo.</div>`;
-    else if(p.reached) status = `<div class="wk-mt-status ok">🎉 Meta batida! Você já tem ${v(p.atual)}.</div>`;
-    else if(!p.prazo) status = `<div class="wk-mt-status">Defina o prazo pra calcular quanto precisa guardar por mês.</div>`;
-    else if(p.venceu) status = `<div class="wk-mt-status bad">⏰ O prazo já passou e ainda faltam ${v(p.rest)}. Ajuste o prazo ou o valor da meta.</div>`;
-    else if(p.diff === null) status = `<div class="wk-mt-status">Ainda não dá pra medir seu ritmo: informe a data de partida e o saldo de partida (ou espere passar uns dias desde a partida).</div>`;
-    else if(p.diff >= 0) status = `<div class="wk-mt-status ok">✅ Adiantado: seu ritmo está ${v(p.diff)} por mês acima do necessário.${p.proj != null ? ` No ritmo atual você chega a ${v(p.proj)} no prazo.` : ''}</div>`;
-    else status = `<div class="wk-mt-status bad">⚠️ Atrasado: seu ritmo está ${v(-p.diff)} por mês abaixo do necessário.${p.proj != null ? ` No ritmo atual você chega a ${v(p.proj)} no prazo.` : ''}</div>`;
-    return `<div class="wk-mt-card">
-      <div class="wk-mt-head"><input type="text" value="${escA(mt.nome)}" onchange="walMetaField('${mt.id}','nome',this.value)" title="nome da meta">${i > 0 ? `<button class="wal-del" onclick="walMetaDel('${mt.id}')" title="remover meta">×</button>` : ''}</div>
-      <div class="wk-mt-fields">
-        <label>Meta (R$)<input type="number" step="any" inputmode="decimal" class="wal-bank-input" value="${walNum(mt.valor)}" placeholder="R$ 0" onchange="walMetaField('${mt.id}','valor',this.value)"></label>
-        <label>Prazo<input type="date" value="${escA(mt.prazo || '')}" onchange="walMetaField('${mt.id}','prazo',this.value)"></label>
-        <label>Partida · data<input type="date" value="${escA(mt.inicioData || '')}" onchange="walMetaField('${mt.id}','inicioData',this.value)" title="a partir de quando você conta o ritmo"></label>
-        <label>Partida · saldo (R$)<input type="number" step="any" inputmode="decimal" class="wal-bank-input" value="${walNum(mt.inicioValor)}" placeholder="R$ 0" onchange="walMetaField('${mt.id}','inicioValor',this.value)" title="quanto você tinha na data de partida"></label>
-      </div>
-      <div class="wk-mt-bar"><i style="width:${p.pct}%"></i></div>
-      <div class="wk-mt-stats">
-        <div class="wk-mt-stat"><small>Falta</small><b class="wal-money">${p.reached ? '—' : brl(p.rest)}</b></div>
-        <div class="wk-mt-stat"><small>Meses que faltam</small><b>${p.prazo ? (p.venceu ? 'prazo vencido' : walMeses(p.mesesRest)) : '—'}</b></div>
-        <div class="wk-mt-stat"><small>Precisa guardar / mês</small><b class="wal-money">${p.precisa === null ? '—' : brl(p.precisa)}</b></div>
-        <div class="wk-mt-stat"><small>Ritmo atual / mês</small><b class="wal-money">${p.ritmo === null ? 'ainda cedo' : brl(p.ritmo)}</b></div>
-      </div>
-      ${status}
-    </div>`;
-  }).join('');
-  return `<section class="wk-sec">
-      <div class="wk-sec-h">${wkIco('target')}<span>Ritmo das metas</span></div>
-      <div class="wk-mt-grid">${cards}<button class="wk-mt-add" onclick="walMetaAdd()">＋ Adicionar meta</button></div>
-      <div class="wal-hint">Usa o "Saldo total" (gateways + bancos, com o dólar convertido). Ritmo atual = (saldo de hoje − saldo de partida) ÷ meses desde a data de partida; precisa guardar / mês = o que falta ÷ meses até o prazo.</div>
-    </section>`;
-}
-function walMetasRefresh(){ const e = document.getElementById('walMetasWrap'); if(e) e.innerHTML = walMetasHtml(walTotals()); }
-function walMetaField(id, field, value){
-  const w = walEnsure(), mt = w.metas.find(x=>x.id === id); if(!mt) return;
-  if(field === 'valor' || field === 'inicioValor') mt[field] = Math.max(0, Number(value) || 0);
-  else if(field === 'nome'){ const n = String(value || '').trim(); if(n) mt.nome = n; }
-  else mt[field] = String(value || '').trim();
-  if(w.metas[0] === mt && field === 'valor') w.meta = mt.valor;
-  saveState();
-  walRefreshTotals();
-}
-function walMetaAdd(){
-  const w = walEnsure(), y = new Date().getFullYear();
-  w.metas.push({ id: uid(), nome:'Nova meta', valor:0, prazo: y + '-12-31', inicioData: y + '-01-01', inicioValor:0 });
-  saveState();
-  walRefreshTotals();
-}
-function walMetaDel(id){
-  const w = walEnsure(), mt = w.metas.find(x=>x.id === id); if(!mt || w.metas[0] === mt) return;
-  openConfirmModal(`Remover a meta "${mt.nome}"?`, ()=>{ w.metas = w.metas.filter(x=>x.id !== id); saveState(); walRefreshTotals(); }, { title: 'Remover' });
 }
 function walTotalsHtml(){
   const t = walTotals(), m = walMetaInfo(t);
@@ -3977,7 +3973,6 @@ function walTotalsHtml(){
       <div class="wk-meta-r">${wkIco('target','tg')}<div><small id="wkMetaRestL">${reached ? 'Parabéns!' : 'Faltam apenas'}</small><b class="wal-money" id="wkMetaRest">${reached ? 'Meta batida! 🎉' : brl(m.rest)}</b></div></div>
     </div>
 
-    <div id="walMetasWrap">${walMetasHtml(t)}</div>
 
     <section class="wk-sec">
       <div class="wk-sec-h">${wkIco('bank')}<span>Distribuição e Disponibilidade</span></div>
