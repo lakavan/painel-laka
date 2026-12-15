@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel de Operação</title>
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=2">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-<link rel="manifest" href="manifest.json?v=2">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=3">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=3">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+<link rel="manifest" href="manifest.json?v=3">
 <meta name="theme-color" content="#06080c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2242,6 +2243,33 @@
   #loginForm input,#signupForm input{border-color:var(--border-strong);}
   #loginForm input:focus,#signupForm input:focus{box-shadow:var(--ct-ring);}
   ::-webkit-scrollbar-thumb:hover{background:#3b5ea8;}
+
+  /* ---- início: resumo do mês ao lado do portal ---- */
+  .home-top-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(450px,510px);gap:14px;margin-bottom:16px;align-items:stretch;}
+  .home-top-row .onvio-link{margin-bottom:0;}
+  .home-resumo{border:1px solid rgba(59,130,246,.55);border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,rgba(37,99,235,.20),rgba(8,20,50,.55));box-shadow:0 12px 30px -18px rgba(59,130,246,.8);display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0;}
+  .hr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .hr-title{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:14.5px;}
+  .hr-cal svg{width:20px;height:20px;color:var(--blue-bright);display:block;}
+  .hr-sel{width:auto;min-width:0;padding:5px 26px 5px 10px;font-size:12.5px;border-radius:999px;background-color:rgba(59,130,246,.12);border-color:rgba(59,130,246,.45);color:var(--blue-bright);cursor:pointer;}
+  .hr-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .hr-item{display:flex;align-items:center;gap:9px;min-width:0;}
+  .hr-ic{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:var(--hr-bg);border:1.5px solid var(--hr-c);color:var(--hr-c);}
+  .hr-ic svg{width:18px;height:18px;display:block;}
+  .hr-ic.red{--hr-c:#f0455c;--hr-bg:rgba(240,69,92,.14);}
+  .hr-ic.green{--hr-c:#22c55e;--hr-bg:rgba(34,197,94,.14);}
+  .hr-ic.purple{--hr-c:#8b5cf6;--hr-bg:rgba(139,92,246,.16);}
+  .hr-l{font-size:12px;color:#c3cddf;line-height:1.2;}
+  .hr-v{font-family:var(--display);font-weight:800;font-size:14.5px;white-space:nowrap;}
+  .hr-v.neg{color:#ff6b84;}
+  @media(max-width:1100px){ .home-top-row{grid-template-columns:1fr;} }
+  @media(max-width:520px){ .hr-row{grid-template-columns:1fr;} }
+  /* ---- notas: cartão inteiro arrastável ---- */
+  .note-card .drag-handle{cursor:grab;touch-action:none;}
+  .note-card .drag-handle:active{cursor:grabbing;}
+  /* ---- abas um pouco maiores ---- */
+  .tab-btn{font-size:14.5px;}
+  @media(max-width:700px){ .tab-btn{font-size:13.5px;} }
   @media(max-width:700px){ .panel h2{font-size:15.5px;} .stat .n{font-size:16px;} }
 </style>
 </head>
@@ -2332,6 +2360,7 @@
 
     <div class="tab-view active" id="homeView">
 
+    <div class="home-top-row">
     <div class="onvio-link" onclick="window.open('https://onvio.com.br/clientcenter/','_blank')">
       <span>📄</span>
       <div>
@@ -2339,6 +2368,8 @@
         <div class="onvio-sub">impostos, guias e documentos da empresa • ⏰ abrir todos os dias 05, 10, 15, 20 do mês!</div>
       </div>
       <span class="onvio-arrow">→</span>
+    </div>
+    <div class="home-resumo" id="homeResumo"></div>
     </div>
 
     <div class="panel wallet-panel" id="walletPanel">
@@ -2452,7 +2483,7 @@
       <div class="add-form" id="newAssetRow">
       <div class="add-row" style="flex-direction:column;">
         <div class="add-row" style="margin-top:0;">
-          <select id="assetTipo">
+          <select id="assetTipo" onchange="refreshAssetLinkUI()">
             <option value="Perfil Facebook">Perfil Facebook</option>
             <option value="BM">BM</option>
             <option value="Conta de anúncio">Conta de anúncio</option>
@@ -2464,6 +2495,7 @@
           </select>
           <input type="text" id="assetNome" placeholder="nome/identificador">
         </div>
+        <div class="add-row" id="assetLinkWrap" style="margin-top:0;display:none;"></div>
         <input type="text" id="assetNota" placeholder="nota (opcional)">
         <div class="add-row" style="margin-top:0;">
           <button class="add" style="flex:1;" onclick="addAsset()">+ adicionar ativo</button>
@@ -2576,32 +2608,6 @@
           </div>
         </div>
 
-        <div class="panel full subs-panel" id="subscriptionsPanel">
-          <div class="panel-head">
-            <h2><span class="sub">ferramentas que você paga todo mês pra operação rodar</span>Minhas assinaturas</h2>
-            <div class="panel-total" id="subscriptionsTotal">—</div>
-          </div>
-          <div class="subs-grid" id="subscriptionsList"></div>
-          <button class="add-tool-btn" id="subAddToggleBtn" onclick="toggleSubAddForm()" style="margin-top:10px;">+ Adicionar assinatura</button>
-          <div class="add-form" id="subAddForm">
-            <div class="add-row">
-              <input type="text" id="subName" list="subNameDatalist" placeholder="nome (ex: Vturb, Hospedagem, UTMify)" style="flex:2;min-width:160px;">
-              <input type="number" id="subAmount" placeholder="R$ 0,00" style="flex:1;min-width:100px;">
-              <select id="subFreq" style="flex:1;min-width:90px;">
-                <option value="mensal">/mês</option>
-                <option value="trimestral">/trimestre</option>
-                <option value="semestral">/semestre</option>
-                <option value="anual">/ano</option>
-              </select>
-              <button class="add" onclick="addSubscription()">+ adicionar</button>
-              <button class="add-cost-cancel-btn" onclick="toggleSubAddForm()">cancelar</button>
-            </div>
-            <datalist id="subNameDatalist">
-              <option value="Vturb"><option value="Hospedagem"><option value="UTMify">
-              <option value="Domínio"><option value="Kirvano"><option value="Hotmart">
-            </datalist>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -3905,7 +3911,9 @@ const WK_ICONS = {
   shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
   trophy:'<path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M10 18h4"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
-  alert:'<path d="M12 6v7M12 17v.5" stroke-width="3"/>'
+  alert:'<path d="M12 6v7M12 17v.5" stroke-width="3"/>',
+  minus:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'
 };
 function wkIco(n, cls){ return `<svg ${cls?`class="${cls}" `:''}viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${WK_ICONS[n]||''}</svg>`; }
 const WK_SPARK_UP = '<svg class="wk-spark" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 60 C25 58 45 46 75 48 S120 34 150 24 S185 10 200 6 L200 70 L0 70Z" fill="currentColor" opacity=".10"/><path d="M0 60 C25 58 45 46 75 48 S120 34 150 24 S185 10 200 6" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>';
@@ -3980,7 +3988,7 @@ function walTotalsHtml(){
         ${tile('Empresa · gateways + bancos PJ', t.pj)}
         ${tile('Pessoa física · bancos PF', t.pf)}
         ${tile('Disponível pra uso', t.usable, {s:'Sacável + conta corrente'})}
-        ${tile('Disponível + limite do cartão', t.power, {s:'Sacável + conta corrente + limite (CDB + crédito)'})}
+        ${tile('Disponível + limite do cartão', t.power)}
       </div>
     </section>
 
@@ -4008,7 +4016,7 @@ function walTotalsHtml(){
       <div class="wk-grid k5">
         ${tile('Investido', t.invest)}
         ${tile('Conta corrente', t.cc)}
-        ${tile('Limite do cartão', t.limite, {s:'CDB + crédito'})}
+        ${tile('Limite do cartão', t.limite)}
         ${tile('Faturas do cartão', t.fatura)}
         ${tile('Rendimento estimado · mês', t.yieldM, {s: walCdiLabel() + ' · ' + walBizInfo().total + ' dias úteis · já rendeu ≈ ' + brl(t.yieldSo)})}
       </div>
@@ -6343,7 +6351,46 @@ function renderInfraMap(){
       </div>
       <div class="infra-bm-row">${orphanBms.map(bm=>renderBmCard(bm)).join('')}</div>
     </div>` : ''}
+    ${renderLooseAccounts()}
   </div>`;
+}
+
+function renderLooseAccounts(){
+  const bms = state.assets.filter(a=>a.tipo==='BM');
+  const accs = state.assets.filter(a=>a.tipo==='Conta de anúncio');
+  const loose = accs.filter(a=>a.parentId !== 'external' && !bms.find(b=>b.id===a.parentId));
+  const ext = accs.filter(a=>a.parentId === 'external');
+  if(!loose.length && !ext.length) return '';
+  const card = (title, list, hint)=>`
+    <div class="infra-bm-card">
+      <div class="infra-bm-card-head" style="cursor:default;">
+        <div class="infra-bm-title-row"><span class="infra-bm-lock">🔗</span><span class="infra-bm-name">${escapeHtml(title)}</span></div>
+        <div class="infra-bm-count">${list.length} conta${list.length!==1?'s':''}</div>
+      </div>
+      <div class="infra-bm-accounts">
+        <div class="infra-bm-accounts-label">${hint}</div>
+        ${list.map(acc=>renderAccountRow(acc)).join('')}
+      </div>
+    </div>`;
+  const cards = [];
+  if(loose.length) cards.push(card('Sem BM vinculada', loose, 'clique numa conta pra escolher a BM'));
+  const byExt = {};
+  ext.forEach(a=>{ const k = (a.parentExternal || '').trim() || 'BM externa (não cadastrada)'; (byExt[k] = byExt[k] || []).push(a); });
+  Object.keys(byExt).forEach(k=> cards.push(card(k, byExt[k], 'BM fora do painel')));
+  return `
+    <div class="infra-profile-divider"></div>
+    <div class="infra-profile-branch">
+      <div class="infra-perfil-node">
+        <div class="infra-perfil-card muted-card">
+          <span class="infra-perfil-ico">🔗</span>
+          <div>
+            <div class="infra-perfil-name">Contas de anúncio sem BM do painel</div>
+            <div class="infra-perfil-sub">${loose.length + ext.length} conta${(loose.length + ext.length)!==1?'s':''} pra vincular</div>
+          </div>
+        </div>
+      </div>
+      <div class="infra-bm-row">${cards.join('')}</div>
+    </div>`;
 }
 function renderProfileBranch(perfil, allBms){
   const bms = allBms.filter(bm=>bm.profileId===perfil.id);
@@ -6413,9 +6460,9 @@ function renderAccountRow(acc){
 }
 
 function renderPagesLinked(){
-  const items = state.assets.filter(a=>a.tipo==='Página' || a.tipo==='Pixel/Dataset' || a.tipo==='Outro');
+  const items = state.assets.filter(a=>a.tipo==='Página' || a.tipo==='Pixel/Dataset' || a.tipo==='Domínio' || a.tipo==='Pagamento' || a.tipo==='Outro');
   if(items.length===0) return '';
-  const icoByTipo = {'Página':'📄','Pixel/Dataset':'📡','Outro':'•••'};
+  const icoByTipo = {'Página':'📄','Pixel/Dataset':'📡','Domínio':'🌐','Pagamento':'💳','Outro':'•••'};
   return `
   <div class="pages-linked-section">
     <h3>Páginas e outros ativos vinculados</h3>
@@ -6466,7 +6513,7 @@ function resolveParentLabel(a){
   return bm ? bmDisplayName(bm) : null;
 }
 function renderAssetEditForm(a){
-  const needsParent = (a.tipo==='Conta de anúncio' || a.tipo==='Página' || a.tipo==='Pixel/Dataset' || a.tipo==='Outro');
+  const needsParent = (a.tipo==='Conta de anúncio' || a.tipo==='Página' || a.tipo==='Pixel/Dataset' || a.tipo==='Domínio' || a.tipo==='Pagamento' || a.tipo==='Outro');
   const needsStatus = (a.tipo==='BM' || a.tipo==='Conta de anúncio' || a.tipo==='Página');
   const bmOptions = state.assets.filter(x=>x.tipo==='BM' && x.id!==a.id);
   return `
@@ -6535,11 +6582,33 @@ function toggleNewAssetForm(show){
   document.getElementById('newAssetRow').classList.toggle('open', show);
   document.getElementById('newAssetToggleBtn').style.display = show ? 'none' : 'inline-flex';
   document.getElementById('assetsPanel').classList.toggle('panel-editing', show);
-  if(show){ document.getElementById('assetNome').focus(); }
+  if(show){ refreshAssetLinkUI(); document.getElementById('assetNome').focus(); }
   else{
     document.getElementById('assetNome').value=''; document.getElementById('assetNota').value='';
     document.getElementById('assetTipo').value='Perfil Facebook';
+    refreshAssetLinkUI();
   }
+}
+function assetCanHaveBm(tipo){ return tipo==='Conta de anúncio' || tipo==='Página' || tipo==='Pixel/Dataset' || tipo==='Domínio' || tipo==='Pagamento' || tipo==='Outro'; }
+/* campo "vincular a" do formulário de novo ativo: BM → perfil; conta/página/pixel/domínio/pagamento/outro → BM */
+function refreshAssetLinkUI(){
+  const wrap = document.getElementById('assetLinkWrap'); if(!wrap) return;
+  const tipo = (document.getElementById('assetTipo') || {}).value;
+  let html = '';
+  if(tipo === 'BM'){
+    const perfis = state.assets.filter(x=>x.tipo==='Perfil Facebook');
+    const def = perfis.length === 1 ? perfis[0].id : '';
+    html = `<select id="assetLinkSel" style="flex:1;min-width:200px;"><option value="">sem perfil vinculado (vincular depois)</option>${perfis.map(pf=>`<option value="${pf.id}" ${pf.id===def?'selected':''}>Perfil: ${escapeHtml(pf.nome)}</option>`).join('')}</select>`;
+  } else if(assetCanHaveBm(tipo)){
+    const bms = state.assets.filter(x=>x.tipo==='BM');
+    html = `<select id="assetLinkSel" style="flex:1;min-width:200px;" onchange="assetLinkChanged()"><option value="">sem BM vinculada (vincular depois)</option>${bms.map(bm=>`<option value="${bm.id}">BM: ${escapeHtml(bmDisplayName(bm))}</option>`).join('')}<option value="external">Outra (BM não cadastrada no painel)</option></select><input type="text" id="assetLinkExt" placeholder="nome da BM externa" style="display:none;flex:1;min-width:160px;">`;
+  }
+  wrap.innerHTML = html;
+  wrap.style.display = html ? 'flex' : 'none';
+}
+function assetLinkChanged(){
+  const sel = document.getElementById('assetLinkSel'), ext = document.getElementById('assetLinkExt');
+  if(sel && ext) ext.style.display = sel.value === 'external' ? '' : 'none';
 }
 function addAsset(){
   const tipo = document.getElementById('assetTipo').value;
@@ -6550,10 +6619,18 @@ function addAsset(){
   if(tipo==='BM'){
     asset.status = 'nao_verificado';
     const profiles = state.assets.filter(x=>x.tipo==='Perfil Facebook');
-    asset.profileId = profiles.length===1 ? profiles[0].id : null;
+    const linkSel = document.getElementById('assetLinkSel');
+    asset.profileId = linkSel ? (linkSel.value || null) : (profiles.length===1 ? profiles[0].id : null);
   }
   if(tipo==='Conta de anúncio') asset.status = 'nao_verificado';
-  if(tipo==='Conta de anúncio' || tipo==='Página' || tipo==='Pixel/Dataset' || tipo==='Outro'){ asset.parentId = null; }
+  if(assetCanHaveBm(tipo)){
+    asset.parentId = null;
+    const linkSel = document.getElementById('assetLinkSel');
+    if(linkSel && linkSel.value){
+      asset.parentId = linkSel.value;
+      if(linkSel.value === 'external'){ const ext = document.getElementById('assetLinkExt'); asset.parentExternal = ext ? ext.value.trim() : ''; }
+    }
+  }
   if(tipo==='Página'){ asset.lentToId = null; asset.status = null; }
   state.assets.push(asset);
   saveState(); renderAssets();
@@ -8817,30 +8894,66 @@ function computeHomePeriodTotals(period, offsetPeriods){
   }
   return {gasto, fat, lucro: fat-gasto};
 }
+
+/* ---------- RESUMO DO MÊS (pequeno, no início): gastos, faturamento e lucro do mês escolhido ---------- */
+let homeResumoKey = null;
+function homeResumoMonthName(key){
+  const [y, m] = key.split('-').map(Number);
+  const n = MONTH_NAMES[m-1] || '';
+  return n.charAt(0).toUpperCase() + n.slice(1) + '/' + y;
+}
+function homeResumoKeys(){
+  const set = new Set(Object.keys((state.finance && state.finance.months) || {}));
+  set.add(ymKey(new Date()));
+  if(state.finance && state.finance.currentMonth) set.add(state.finance.currentMonth);
+  return [...set].filter(k=>/^\d{4}-\d{2}$/.test(k)).sort().reverse();
+}
+function setHomeResumoMonth(v){ homeResumoKey = v; renderHomeResumo(); }
+function renderHomeResumo(){
+  const el = document.getElementById('homeResumo');
+  if(!el || !state.finance) return;
+  const keys = homeResumoKeys();
+  const key = (homeResumoKey && keys.includes(homeResumoKey)) ? homeResumoKey : ymKey(new Date());
+  const tot = computeMonthTotalsSimple(key);
+  const lucro = monthRealProfit(key);
+  const item = (ico, tone, label, val, cls)=>`<div class="hr-item"><span class="hr-ic ${tone}">${wkIco(ico)}</span><div><div class="hr-l">${label}</div><div class="hr-v wal-money ${cls||''}">${brl(val)}</div></div></div>`;
+  el.innerHTML = `
+    <div class="hr-head">
+      <span class="hr-title"><span class="hr-cal">${wkIco('calendar')}</span>Resumo do Mês</span>
+      <select class="hr-sel" onchange="setHomeResumoMonth(this.value)" title="escolher o mês">${keys.map(k=>`<option value="${k}" ${k===key?'selected':''}>${homeResumoMonthName(k)}</option>`).join('')}</select>
+    </div>
+    <div class="hr-row">
+      ${item('minus', 'red', 'Gastos', tot.gasto)}
+      ${item('up', 'green', 'Faturamento', tot.fat)}
+      ${item('trophy', 'purple', 'Lucro', lucro, lucro < 0 ? 'neg' : '')}
+    </div>`;
+}
 function setHomePeriod(period){
   state.homePeriod = period;
   saveState();
   renderResumoMes(); renderTodayPanel();
 }
 function renderResumoMes(){
-  if(!document.getElementById('resumoInvestido')) return; // bloco removido da tela inicial
-  const period = state.homePeriod || 'mes';
-  const labelEl = document.getElementById('resumoMesLabel');
-  if(labelEl) labelEl.innerText = homePeriodLabel(period);
-  const totals = computeHomePeriodTotals(period, 0);
-  const totalGasto = totals.gasto, totalFat = totals.fat;
-  const monthObj = period==='mes' ? state.finance.months[state.finance.currentMonth] : null;
-  const imposto = monthObj ? Number(monthObj.imposto||0) : 0;
-  const lucroReal = (period==='mes' && monthObj) ? monthRealProfit(state.finance.currentMonth) : (totalFat - totalGasto) - imposto;
-  const roi = totalGasto>0 ? (totalFat/totalGasto) : null;
-  const investidoEl = document.getElementById('resumoInvestido');
-  const retornouEl = document.getElementById('resumoRetornou');
-  const lucroEl = document.getElementById('resumoLucro');
-  const roiEl = document.getElementById('resumoRoi');
-  if(investidoEl) investidoEl.innerText = brl(totalGasto);
-  if(retornouEl) retornouEl.innerText = brl(totalFat);
-  if(lucroEl){ lucroEl.innerText = brl(lucroReal); lucroEl.className = 'v ' + (lucroReal>=0?'pos':'neg'); }
-  if(roiEl) roiEl.innerText = roi===null ? '—' : roi.toFixed(2)+'x';
+  // bloco "resumo" antigo da tela inicial (se existir). O gráfico e os números do Financeiro abaixo rodam sempre.
+  if(document.getElementById('resumoInvestido')){
+    const period = state.homePeriod || 'mes';
+    const labelEl = document.getElementById('resumoMesLabel');
+    if(labelEl) labelEl.innerText = homePeriodLabel(period);
+    const totals = computeHomePeriodTotals(period, 0);
+    const totalGasto = totals.gasto, totalFat = totals.fat;
+    const monthObj = period==='mes' ? state.finance.months[state.finance.currentMonth] : null;
+    const imposto = monthObj ? Number(monthObj.imposto||0) : 0;
+    const lucroReal = (period==='mes' && monthObj) ? monthRealProfit(state.finance.currentMonth) : (totalFat - totalGasto) - imposto;
+    const roi = totalGasto>0 ? (totalFat/totalGasto) : null;
+    const investidoEl = document.getElementById('resumoInvestido');
+    const retornouEl = document.getElementById('resumoRetornou');
+    const lucroEl = document.getElementById('resumoLucro');
+    const roiEl = document.getElementById('resumoRoi');
+    if(investidoEl) investidoEl.innerText = brl(totalGasto);
+    if(retornouEl) retornouEl.innerText = brl(totalFat);
+    if(lucroEl){ lucroEl.innerText = brl(lucroReal); lucroEl.className = 'v ' + (lucroReal>=0?'pos':'neg'); }
+    if(roiEl) roiEl.innerText = roi===null ? '—' : roi.toFixed(2)+'x';
+  }
 
   const series = computeMonthSeries(state.finance.currentMonth);
   if(document.getElementById('desempenhoMesChart')) renderFinanceChart('desempenhoMesChart', series, series.totalDays, {height:240});
@@ -8857,6 +8970,7 @@ function renderResumoMes(){
   if(desFaturamento) desFaturamento.innerText = brl(finMonthTotals.fat);
   if(desLucro){ desLucro.innerText = brl(finLucroReal); desLucro.className = 'v ' + (finLucroReal>=0?'pos':'neg'); }
   if(desRoi) desRoi.innerText = finRoi===null ? '—' : finRoi.toFixed(2)+'x';
+  try{ renderHomeResumo(); }catch(e){}
 }
 
 const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -8904,6 +9018,7 @@ function switchTab(tab){
   });
   window.scrollTo(0,0);
   if(tab==='funis') fnOnShow();
+  if(tab==='mining'){ try{ miningGroupNames().forEach(g=>{ miningGroupExpanded[g] = false; }); renderMining(); }catch(e){} }  // pastas fechadas ao abrir; clicando elas abrem
   if(tab==='finance' && document.getElementById('fxWidget')) fxRefresh(false);
   if(tab==='products'){
     setTimeout(()=>{
@@ -11757,6 +11872,143 @@ function reorderArray(key, ids){
   state[key] = copy;
   saveState();
 }
+
+/* ---------- NOTAS: arrastar pela alça ⠿ para trocar de lugar ----------
+   Só a alça inicia o arraste (o clique no card continua abrindo a nota). O card flutua com o ponteiro,
+   o espaço tracejado marca onde ele vai cair e os outros cards deslizam suavemente pro lugar.
+   A posição é calculada pelo layout (não pelo que está animando), então os cards não ficam trocando
+   sozinhos. Esc cancela. */
+function attachNotesDrag(){
+  const container = document.getElementById('notesList');
+  if(!container || container.dataset.notesDragBound === '1') return;
+  container.dataset.notesDragBound = '1';
+  let suppressClick = false;
+  container.addEventListener('click', ev=>{
+    if(suppressClick){ ev.stopPropagation(); ev.preventDefault(); suppressClick = false; }
+  }, true);
+  container.addEventListener('dragstart', ev=>{ if(ev.target.closest && ev.target.closest('.note-card')) ev.preventDefault(); });
+  container.addEventListener('pointerdown', e=>{
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    const handle = e.target.closest ? e.target.closest('.drag-handle') : null;
+    if(!handle) return;
+    const card = handle.closest('.note-card[data-id]');
+    if(!card || card.parentElement !== container) return;
+    e.preventDefault();
+    if(activeDragCleanup) activeDragCleanup();
+    const pointerId = e.pointerId, startX = e.clientX, startY = e.clientY;
+    let lastX = startX, lastY = startY, dragging = false, finished = false, cancelled = false;
+    let raf = null, scrollRaf = null, ph = null, offX = 0, offY = 0;
+    const originalNext = card.nextSibling;
+    const cardsNow = ()=> [...container.querySelectorAll(':scope > .note-card[data-id]')];
+
+    // desliza os outros cards pro novo lugar (FLIP): mede onde estavam, muda a ordem, anima da posição antiga pra nova
+    const slide = mutate=>{
+      const list = cardsNow();
+      const first = new Map(list.map(c=>[c, c.getBoundingClientRect()]));
+      list.forEach(c=>{ c.style.transition = 'none'; c.style.transform = ''; });
+      mutate();
+      list.forEach(c=>{
+        const l = c.getBoundingClientRect(), f = first.get(c);
+        const dx = f.left - l.left, dy = f.top - l.top;
+        if(dx || dy) c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      });
+      void container.offsetWidth;
+      list.forEach(c=>{ if(c.style.transform){ c.style.transition = 'transform .18s cubic-bezier(.2,.8,.2,1)'; c.style.transform = ''; } });
+    };
+    // acha o card sob o ponteiro usando o layout (offset*), que não muda enquanto os cards animam
+    const toLayout = ()=>{
+      const pr = ph.getBoundingClientRect();
+      return { px: lastX - (pr.left - ph.offsetLeft), py: lastY - (pr.top - ph.offsetTop) };
+    };
+    const begin = ()=>{
+      if(dragging || finished) return;
+      dragging = true;
+      const r = card.getBoundingClientRect();
+      offX = startX - r.left; offY = startY - r.top;
+      ph = document.createElement('div');
+      ph.className = 'drag-placeholder';
+      ph.style.width = r.width + 'px'; ph.style.height = r.height + 'px';
+      container.insertBefore(ph, card);
+      card.classList.add('dragging-floating');
+      card.style.position = 'fixed'; card.style.width = r.width + 'px'; card.style.height = r.height + 'px';
+      card.style.left = (lastX - offX) + 'px'; card.style.top = (lastY - offY) + 'px'; card.style.margin = '0';
+      document.body.appendChild(card);
+      document.body.style.userSelect = 'none'; document.body.style.cursor = 'grabbing';
+      const tick = ()=>{
+        const vh = window.innerHeight; let dy = 0;
+        if(lastY < 90) dy = -16 * (1 - lastY / 90); else if(lastY > vh - 90) dy = 16 * (1 - (vh - lastY) / 90);
+        if(dy) window.scrollBy(0, dy);
+        scrollRaf = requestAnimationFrame(tick);
+      };
+      scrollRaf = requestAnimationFrame(tick);
+    };
+    const place = ()=>{
+      raf = null;
+      if(!dragging) return;
+      card.style.left = (lastX - offX) + 'px'; card.style.top = (lastY - offY) + 'px';
+      const { px, py } = toLayout();
+      const items = cardsNow();
+      let hit = null;
+      for(const c of items){
+        const l = c.offsetLeft, t = c.offsetTop, w = c.offsetWidth, h = c.offsetHeight;
+        if(px >= l && px <= l + w && py >= t && py <= t + h){ hit = { el: c, before: px < l + w / 2 }; break; }
+      }
+      if(hit){
+        if(hit.before){ if(ph.nextSibling !== hit.el) slide(()=>container.insertBefore(ph, hit.el)); }
+        else if(ph.previousSibling !== hit.el){ slide(()=>container.insertBefore(ph, hit.el.nextSibling)); }
+      } else if(items.length){
+        const last = items[items.length - 1];
+        if(py > last.offsetTop + last.offsetHeight && ph.nextSibling !== null) slide(()=>container.appendChild(ph));   // solto abaixo da última linha
+      }
+    };
+    const onMove = ev=>{
+      if(ev.pointerId !== pointerId) return;
+      lastX = ev.clientX; lastY = ev.clientY;
+      if(!dragging){
+        if(Math.hypot(lastX - startX, lastY - startY) < 3) return;
+        begin();
+      }
+      if(!raf) raf = requestAnimationFrame(place);
+    };
+    const onKey = ev=>{ if(ev.key === 'Escape' && dragging){ cancelled = true; end(); } };
+    function cleanupListeners(){
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      window.removeEventListener('blur', end);
+      window.removeEventListener('keydown', onKey);
+    }
+    function end(ev){
+      if(ev && ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+      if(finished) return;
+      finished = true;
+      cleanupListeners();
+      if(raf) cancelAnimationFrame(raf);
+      if(scrollRaf) cancelAnimationFrame(scrollRaf);
+      if(activeDragCleanup === end) activeDragCleanup = null;
+      if(!dragging) return;
+      dragging = false;
+      document.body.style.userSelect = ''; document.body.style.cursor = '';
+      card.classList.remove('dragging-floating');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; card.style.height = ''; card.style.margin = '';
+      if(cancelled) container.insertBefore(card, originalNext && originalNext.parentElement === container ? originalNext : ph);
+      else container.insertBefore(card, ph);
+      ph.remove();
+      cardsNow().forEach(c=>{ c.style.transition = ''; c.style.transform = ''; });
+      suppressClick = true; setTimeout(()=>{ suppressClick = false; }, 60);     // o clique logo após soltar não abre a nota
+      if(!cancelled){
+        const ids = cardsNow().map(x=>x.dataset.id);
+        if(ids.join(',') !== (state.notes || []).map(n=>n.id).join(',')) reorderArray('notes', ids);
+      }
+    }
+    window.addEventListener('pointermove', onMove, { passive:true });
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    window.addEventListener('blur', end);
+    window.addEventListener('keydown', onKey);
+    activeDragCleanup = end;
+  });
+}
 function setupDragHandlers(){
   attachSortable('urgentList', reorderTasksGroup);
   attachSortableGrid('processosList', ids=>reorderArray('processos', ids));
@@ -11767,7 +12019,7 @@ function setupDragHandlers(){
   attachSortableGrid('projectsGrid', ids=>reorderArray('projects', ids));
   attachSortableGrid('productSelectorGrid', ids=>reorderArray('products', ids));
   attachSortableGrid('warmupGroupsList', ids=>reorderArray('warmupGroups', ids));
-  attachSortableGrid('notesList', ids=>reorderArray('notes', ids));
+  attachNotesDrag();
   attachSortableGrid('contactsList', ids=>reorderArray('contacts', ids));
   attachSortableGrid('avisosList', ids=>reorderArray('avisos', ids));
   attachPlannerDrag('plannerDays', ['seg','ter','qua','qui','sex','sab','dom'], reorderPlannerFromDOM);
