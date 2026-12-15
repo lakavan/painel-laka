@@ -1999,6 +1999,28 @@
   .wal-leg em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right;white-space:nowrap;}
   .wal-leg strong{font-family:var(--mono);font-size:14px;font-weight:700;text-align:right;white-space:nowrap;}
 
+  /* ritmo das metas */
+  .wk-mt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;}
+  .wk-mt-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .wk-mt-head{display:flex;align-items:center;gap:8px;}
+  .wk-mt-head input{flex:1;min-width:0;font-weight:700;font-size:15px;background:transparent;border:1px solid transparent;padding:4px 6px;border-radius:6px;}
+  .wk-mt-head input:hover,.wk-mt-head input:focus{border-color:var(--border-strong);background:var(--bg);}
+  .wk-mt-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .wk-mt-fields label{display:flex;flex-direction:column;gap:3px;min-width:0;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+  .wk-mt-fields input{width:100%;box-sizing:border-box;min-width:0;font-size:13.5px;padding:6px 8px;}
+  .wk-mt-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.14);overflow:hidden;}
+  .wk-mt-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--blue-bright));}
+  .wk-mt-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .wk-mt-stat{background:var(--surface3);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-width:0;}
+  .wk-mt-stat small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px;}
+  .wk-mt-stat b{font-family:var(--mono);font-size:14.5px;}
+  .wk-mt-status{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;border:1px solid var(--border);background:var(--surface3);color:var(--muted);}
+  .wk-mt-status b{color:var(--text);font-family:var(--mono);}
+  .wk-mt-status.ok{border-color:rgba(34,197,94,.45);background:var(--green-soft);color:#86efac;}
+  .wk-mt-status.bad{border-color:rgba(240,69,92,.45);background:var(--urgent-soft);color:#fda4af;}
+  .wk-mt-add{border:1.5px dashed rgba(59,130,246,.45);background:var(--blue-soft);color:var(--blue-bright);border-radius:14px;min-height:90px;font-size:14px;font-weight:600;cursor:pointer;}
+  .wk-mt-add:hover{background:rgba(59,130,246,.2);}
+
   /* custos fixos: fontes maiores, cabeçalho e barra de total */
   .wal-cost-block .wal-block-head{padding:14px 16px;background:linear-gradient(180deg,rgba(59,130,246,.10),transparent),var(--surface3);}
   .wal-cost-block .wal-ico{width:38px;height:38px;font-size:19px;border-radius:11px;box-shadow:0 0 18px -4px rgba(59,130,246,.55);}
@@ -3451,6 +3473,7 @@ function balRowTotal(m, g){
 function renderBalances(){
   const el = document.getElementById('balancesPanel');
   if(!el) return;
+  walReconcileGateways();
   const m = ensureMonth(state.finance.currentMonth);
   const gws = monthGateways(m);
   if(!gws.length){
@@ -3491,6 +3514,7 @@ function setBalance(g, k, value){
   if(!m.saldos[g]) m.saldos[g] = {};
   m.saldos[g][k] = Number(value) || 0;
   balTouch(m);
+  walPullGateway(m, g);
   saveState();
   const s = document.getElementById('balsum-' + g); if(s) s.innerHTML = balRowTotal(m, g);
   const t = document.getElementById('balTotals'); if(t) t.innerHTML = balTotalsHtml(m);
@@ -3513,6 +3537,7 @@ function balMove(){
   else if(type === 'volta'){ s.res -= v; s.disp += v; }
   ['disp','rec','res'].forEach(k=>{ s[k] = round2(s[k]); });
   balTouch(m);
+  walPullGateway(m, g);
   saveState();
   renderBalances();
   showToast('Saldo atualizado.');
@@ -3562,10 +3587,36 @@ function walEnsure(){
   w.banks.forEach(b=>{
     if(b.saldo !== undefined){ if(b.cc === undefined) b.cc = Number(b.saldo) || 0; delete b.saldo; } // versão antiga: saldo único = conta corrente
     ['invest','cc','limite','fatura'].forEach(k=>{ b[k] = Number(b[k]) || 0; });
-    if(b.cdiPct === undefined) b.cdiPct = /conta\s*simples/i.test(b.nome || '') ? 74 : 0;
+    const isCS = /conta\s*simples/i.test(b.nome || '');
+    if(b.cdiPct === undefined) b.cdiPct = isCS ? 90 : 0;                 // padrão da Conta Simples: 90% do CDI (editável no card)
+    if(!b.cdiMig){ b.cdiMig = true; if(isCS && Number(b.cdiPct) === 74) b.cdiPct = 90; }   // o antigo 74% vira 90% uma única vez; depois é só editar
     b.cdiPct = Number(b.cdiPct) || 0;
+    b.moeda = b.moeda === 'USD' ? 'USD' : 'BRL';                           // moeda do banco (R$ / US$)
     if(b.tipo !== 'pf') b.tipo = 'pj';
   });
+  if(!Array.isArray(w.gwIgnore)) w.gwIgnore = [];                          // gateways removidos na carteira: a sincronização com o Financeiro não recria
+  // Payoneer passa a ser banco PJ em US$ (e sai da lista de gateways), uma única vez
+  if(!w.payoneerMig){
+    w.payoneerMig = true;
+    const gi = w.gateways.findIndex(g=>/^\s*payoneer\s*$/i.test(g.nome || ''));
+    const gw = gi >= 0 ? w.gateways[gi] : null;
+    if(!w.banks.some(b=>/payoneer/i.test(b.nome || ''))){
+      const carry = gw && gw.moeda === 'USD' ? (Number(gw.disp)||0) + (Number(gw.rec)||0) + (Number(gw.res)||0) : 0;   // se o gateway tinha saldo em US$, ele vai pra conta corrente do banco
+      w.banks.push({ id: uid(), nome:'Payoneer', tipo:'pj', moeda:'USD', invest:0, cc:carry, limite:0, fatura:0, cdiPct:0, cdiMig:true });
+    }
+    if(gi >= 0) w.gateways.splice(gi, 1);
+    if(!w.gwIgnore.includes('payoneer')) w.gwIgnore.push('payoneer');
+    setTimeout(()=>{ try{ saveState(); }catch(e){} }, 0);
+  }
+  // metas (valor + prazo): a primeira é a "Meta do Ano" do banner; a segunda nasce com R$ 1 milhão
+  if(!Array.isArray(w.metas) || !w.metas.length){
+    const y = new Date().getFullYear();
+    w.metas = [
+      { id: uid(), nome:'Meta do ano', valor: Number(w.meta) || 500000, prazo: y + '-12-31', inicioData: y + '-01-01', inicioValor: 0 },
+      { id: uid(), nome:'Meta 1 milhão', valor: 1000000, prazo: (y + 1) + '-12-31', inicioData: y + '-01-01', inicioValor: 0 }
+    ];
+  }
+  w.meta = Number(w.metas[0].valor) || 0;
   return w;
 }
 /* custos da empresa: lidos da aba Financeiro */
@@ -3655,7 +3706,9 @@ async function cdiRefresh(force){
   if(document.getElementById('walTotals')) walRefreshTotals();
 }
 /* rendimento estimado da conta corrente: saldo × CDI × (% do CDI que cai de fato na conta) × dias úteis */
+function walBankFx(b){ return b.moeda === 'USD' ? (fxLive.rate > 0 ? fxLive.rate : 0) : 1; }   // fator pra converter o saldo do banco em R$
 function walYieldBank(b){
+  if(b.moeda === 'USD') return { m:0, d:0, so:0 };   // rendimento por CDI só vale pra banco em R$
   const r = walCdiRate(), p = Number(b.cdiPct) || 0, base = Math.max(0, Number(b.cc) || 0);
   if(!(r > 0) || !(p > 0) || !(base > 0)) return { m:0, d:0, so:0 };
   const f = p / 100, i = r / 100, biz = walBizInfo();
@@ -3676,8 +3729,10 @@ function walTotals(){
     t.res  += (Number(g.res)||0) * f;
   });
   w.banks.forEach(b=>{
-    t.invest += b.invest; t.cc += b.cc; t.limite += b.limite; t.fatura += b.fatura;
-    if(b.tipo === 'pf') t.pfBank += b.invest + b.cc; else t.pjBank += b.invest + b.cc;
+    const f = walBankFx(b), inv = (Number(b.invest)||0) * f, cc = (Number(b.cc)||0) * f, lim = (Number(b.limite)||0) * f, fat = (Number(b.fatura)||0) * f;
+    if(b.moeda === 'USD' && !(f > 0) && (Number(b.invest)||0) + (Number(b.cc)||0) + (Number(b.limite)||0) + (Number(b.fatura)||0) !== 0) t.needRate = true;
+    t.invest += inv; t.cc += cc; t.limite += lim; t.fatura += fat;
+    if(b.tipo === 'pf') t.pfBank += inv + cc; else t.pjBank += inv + cc;
     const y = walYieldBank(b); t.yieldM += y.m; t.yieldD += y.d; t.yieldSo += y.so;
   });
   w.adCharges.forEach(x=>{ if(!x.pago) t.ads += Number(x.valor)||0; });
@@ -3800,8 +3855,89 @@ function walMetaUpdate(){
 function walSetMeta(v){
   const w = walEnsure();
   w.meta = Math.max(0, Number(v) || 0);
+  if(w.metas && w.metas[0]) w.metas[0].valor = w.meta;
   saveState();
   walMetaUpdate();
+  walMetasRefresh();
+}
+/* ---- ritmo das metas: quanto guardar por mês, quanto falta, meses restantes e se o ritmo atual está à frente ou atrás ---- */
+function walParseDate(s){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function walMeses(n){ return n.toLocaleString('pt-BR', {maximumFractionDigits:1}) + (Math.abs(n - 1) < .05 ? ' mês' : ' meses'); }
+function walMetaPace(mt, t){
+  const MS = 86400000 * 30.4375, now = new Date(); now.setHours(0,0,0,0);
+  const prazo = walParseDate(mt.prazo), ini = walParseDate(mt.inicioData);
+  const valor = Number(mt.valor) || 0, atual = t.all, rest = Math.max(0, valor - atual);
+  const o = { valor, atual, rest, reached: valor > 0 && rest <= 0, pct: valor > 0 ? Math.min(100, Math.max(0, atual / valor * 100)) : 0, prazo: !!prazo, mesesRest: null, venceu: false, precisa: null, ritmo: null, proj: null, diff: null };
+  if(prazo){
+    const mr = (prazo - now) / MS;
+    o.mesesRest = Math.max(0, mr);
+    o.venceu = mr <= 0 && rest > 0;
+    if(rest > 0) o.precisa = rest / Math.max(mr, 1);        // com menos de 1 mês sobrando, precisa de tudo agora
+    else o.precisa = 0;
+  }
+  if(ini && now > ini){
+    const me = (now - ini) / MS;
+    if(me >= .25) o.ritmo = (atual - (Number(mt.inicioValor) || 0)) / me;
+  }
+  if(o.ritmo !== null && o.mesesRest !== null) o.proj = atual + o.ritmo * o.mesesRest;
+  if(o.ritmo !== null && o.precisa !== null && !o.reached) o.diff = o.ritmo - o.precisa;
+  return o;
+}
+function walMetasHtml(t){
+  const w = walEnsure();
+  const cards = w.metas.map((mt, i)=>{
+    const p = walMetaPace(mt, t), v = x => `<b class="wal-money">${brl(x)}</b>`;
+    let status;
+    if(!(p.valor > 0)) status = `<div class="wk-mt-status">Defina o valor da meta pra calcular o ritmo.</div>`;
+    else if(p.reached) status = `<div class="wk-mt-status ok">🎉 Meta batida! Você já tem ${v(p.atual)}.</div>`;
+    else if(!p.prazo) status = `<div class="wk-mt-status">Defina o prazo pra calcular quanto precisa guardar por mês.</div>`;
+    else if(p.venceu) status = `<div class="wk-mt-status bad">⏰ O prazo já passou e ainda faltam ${v(p.rest)}. Ajuste o prazo ou o valor da meta.</div>`;
+    else if(p.diff === null) status = `<div class="wk-mt-status">Ainda não dá pra medir seu ritmo: informe a data de partida e o saldo de partida (ou espere passar uns dias desde a partida).</div>`;
+    else if(p.diff >= 0) status = `<div class="wk-mt-status ok">✅ Adiantado: seu ritmo está ${v(p.diff)} por mês acima do necessário.${p.proj != null ? ` No ritmo atual você chega a ${v(p.proj)} no prazo.` : ''}</div>`;
+    else status = `<div class="wk-mt-status bad">⚠️ Atrasado: seu ritmo está ${v(-p.diff)} por mês abaixo do necessário.${p.proj != null ? ` No ritmo atual você chega a ${v(p.proj)} no prazo.` : ''}</div>`;
+    return `<div class="wk-mt-card">
+      <div class="wk-mt-head"><input type="text" value="${escA(mt.nome)}" onchange="walMetaField('${mt.id}','nome',this.value)" title="nome da meta">${i > 0 ? `<button class="wal-del" onclick="walMetaDel('${mt.id}')" title="remover meta">×</button>` : ''}</div>
+      <div class="wk-mt-fields">
+        <label>Meta (R$)<input type="number" step="any" inputmode="decimal" class="wal-bank-input" value="${walNum(mt.valor)}" placeholder="R$ 0" onchange="walMetaField('${mt.id}','valor',this.value)"></label>
+        <label>Prazo<input type="date" value="${escA(mt.prazo || '')}" onchange="walMetaField('${mt.id}','prazo',this.value)"></label>
+        <label>Partida · data<input type="date" value="${escA(mt.inicioData || '')}" onchange="walMetaField('${mt.id}','inicioData',this.value)" title="a partir de quando você conta o ritmo"></label>
+        <label>Partida · saldo (R$)<input type="number" step="any" inputmode="decimal" class="wal-bank-input" value="${walNum(mt.inicioValor)}" placeholder="R$ 0" onchange="walMetaField('${mt.id}','inicioValor',this.value)" title="quanto você tinha na data de partida"></label>
+      </div>
+      <div class="wk-mt-bar"><i style="width:${p.pct}%"></i></div>
+      <div class="wk-mt-stats">
+        <div class="wk-mt-stat"><small>Falta</small><b class="wal-money">${p.reached ? '—' : brl(p.rest)}</b></div>
+        <div class="wk-mt-stat"><small>Meses que faltam</small><b>${p.prazo ? (p.venceu ? 'prazo vencido' : walMeses(p.mesesRest)) : '—'}</b></div>
+        <div class="wk-mt-stat"><small>Precisa guardar / mês</small><b class="wal-money">${p.precisa === null ? '—' : brl(p.precisa)}</b></div>
+        <div class="wk-mt-stat"><small>Ritmo atual / mês</small><b class="wal-money">${p.ritmo === null ? 'ainda cedo' : brl(p.ritmo)}</b></div>
+      </div>
+      ${status}
+    </div>`;
+  }).join('');
+  return `<section class="wk-sec">
+      <div class="wk-sec-h">${wkIco('target')}<span>Ritmo das metas</span></div>
+      <div class="wk-mt-grid">${cards}<button class="wk-mt-add" onclick="walMetaAdd()">＋ Adicionar meta</button></div>
+      <div class="wal-hint">Usa o "Saldo total" (gateways + bancos, com o dólar convertido). Ritmo atual = (saldo de hoje − saldo de partida) ÷ meses desde a data de partida; precisa guardar / mês = o que falta ÷ meses até o prazo.</div>
+    </section>`;
+}
+function walMetasRefresh(){ const e = document.getElementById('walMetasWrap'); if(e) e.innerHTML = walMetasHtml(walTotals()); }
+function walMetaField(id, field, value){
+  const w = walEnsure(), mt = w.metas.find(x=>x.id === id); if(!mt) return;
+  if(field === 'valor' || field === 'inicioValor') mt[field] = Math.max(0, Number(value) || 0);
+  else if(field === 'nome'){ const n = String(value || '').trim(); if(n) mt.nome = n; }
+  else mt[field] = String(value || '').trim();
+  if(w.metas[0] === mt && field === 'valor') w.meta = mt.valor;
+  saveState();
+  walRefreshTotals();
+}
+function walMetaAdd(){
+  const w = walEnsure(), y = new Date().getFullYear();
+  w.metas.push({ id: uid(), nome:'Nova meta', valor:0, prazo: y + '-12-31', inicioData: y + '-01-01', inicioValor:0 });
+  saveState();
+  walRefreshTotals();
+}
+function walMetaDel(id){
+  const w = walEnsure(), mt = w.metas.find(x=>x.id === id); if(!mt || w.metas[0] === mt) return;
+  openConfirmModal(`Remover a meta "${mt.nome}"?`, ()=>{ w.metas = w.metas.filter(x=>x.id !== id); saveState(); walRefreshTotals(); }, { title: 'Remover' });
 }
 function walTotalsHtml(){
   const t = walTotals(), m = walMetaInfo(t);
@@ -3840,6 +3976,8 @@ function walTotalsHtml(){
       </div>
       <div class="wk-meta-r">${wkIco('target','tg')}<div><small id="wkMetaRestL">${reached ? 'Parabéns!' : 'Faltam apenas'}</small><b class="wal-money" id="wkMetaRest">${reached ? 'Meta batida! 🎉' : brl(m.rest)}</b></div></div>
     </div>
+
+    <div id="walMetasWrap">${walMetasHtml(t)}</div>
 
     <section class="wk-sec">
       <div class="wk-sec-h">${wkIco('bank')}<span>Distribuição e Disponibilidade</span></div>
@@ -3880,7 +4018,7 @@ function walTotalsHtml(){
         ${tile('Rendimento estimado · mês', t.yieldM, {s: walCdiLabel() + ' · ' + walBizInfo().total + ' dias úteis · já rendeu ≈ ' + brl(t.yieldSo)})}
       </div>
     </section>
-    ${t.needRate ? '<div class="wal-note">⚠️ a cotação do dólar ainda não carregou — os gateways em US$ entram nos totais só quando ela chegar.</div>' : ''}`;
+    ${t.needRate ? '<div class="wal-note">⚠️ a cotação do dólar ainda não carregou — os gateways e bancos em US$ entram nos totais só quando ela chegar.</div>' : ''}`;
 }
 function walCardTotal(g){
   const sum = (Number(g.disp)||0) + (Number(g.rec)||0) + (Number(g.res)||0);
@@ -3907,19 +4045,26 @@ function walCardHead(kind, id, nome, chipHtml){
       <button class="wal-del" onclick="walRemove('${kind}','${id}')" title="remover">×</button>
     </div>`;
 }
+function walBankSum(b){ return (Number(b.invest)||0) + (Number(b.cc)||0); }
+function walBankTotal(b){
+  const sum = walBankSum(b);
+  return b.moeda === 'USD' ? `${fxUsd(sum)}${fxLive.rate > 0 ? `<small>≈ ${brl(sum * fxLive.rate)}</small>` : ''}` : brl(sum);
+}
 function walBankCard(b){
+  const usd = b.moeda === 'USD', ph = usd ? 'US$ 0' : 'R$ 0';
+  const chips = `<span class="wal-chip ${b.tipo==='pf'?'pf':'pj'}">${b.tipo==='pf'?'PF':'PJ'}</span><button class="wal-chip cur ${usd?'usd':''}" onclick="walToggleBankCur('${b.id}')" title="trocar moeda deste banco (R$ / US$)">${usd?'US$':'R$'}</button>`;
   return `<div class="wal-card" id="walc-${b.id}" style="${walCardStyle(b)}">
-      ${walCardHead('banks', b.id, b.nome, `<span class="wal-chip ${b.tipo==='pf'?'pf':'pj'}">${b.tipo==='pf'?'PF':'PJ'}</span>`)}
-      ${walField('banks',b.id,'invest','Investido','R$ 0','wal-bank-input')}
-      ${walField('banks',b.id,'cc','Conta corrente','R$ 0','wal-bank-input')}
-      ${walField('banks',b.id,'limite','Limite do cartão','R$ 0','wal-bank-input')}
-      ${walField('banks',b.id,'fatura','Fatura a pagar','R$ 0','wal-bank-input')}
-      ${walField('banks',b.id,'cdiPct','Rende · % do CDI','0','wal-bank-input')}
+      ${walCardHead('banks', b.id, b.nome, chips)}
+      ${walField('banks',b.id,'invest','Investido',ph,'wal-bank-input')}
+      ${walField('banks',b.id,'cc','Conta corrente',ph,'wal-bank-input')}
+      ${walField('banks',b.id,'limite','Limite do cartão',ph,'wal-bank-input')}
+      ${walField('banks',b.id,'fatura','Fatura a pagar',ph,'wal-bank-input')}
+      ${usd ? '' : walField('banks',b.id,'cdiPct','Rende · % do CDI','0','wal-bank-input')}
       <div class="wal-card-total"><span>Dinheiro no banco</span><b class="wal-money" id="walcard-${b.id}">${walBankTotal(b)}</b></div>
       <div class="wal-card-total sub"><span>Anúncios a cobrar neste cartão</span><b class="wal-money" data-sum="ad:bank:${b.id}">${brl(walSumValue('ad:bank:' + b.id))}</b></div>
-      <div class="wal-card-total sub" title="saldo da conta corrente × CDI × a % que você informou"><span>Rendimento estimado · mês</span><b class="wal-money" data-sum="yieldM:${b.id}">${brl(walSumValue('yieldM:' + b.id))}</b></div>
+      ${usd ? '' : `<div class="wal-card-total sub" title="saldo da conta corrente × CDI × a % que você informou"><span>Rendimento estimado · mês</span><b class="wal-money" data-sum="yieldM:${b.id}">${brl(walSumValue('yieldM:' + b.id))}</b></div>
       <div class="wal-card-total sub"><span>≈ por dia útil</span><b class="wal-money" data-sum="yieldD:${b.id}">${brl(walSumValue('yieldD:' + b.id))}</b></div>
-      <div class="wal-card-total sub" title="dias úteis do mês antes de hoje × rendimento de 1 dia útil, sobre o saldo de agora"><span>Já rendeu no mês · estimado</span><b class="wal-money" data-sum="yieldS:${b.id}">${brl(walSumValue('yieldS:' + b.id))}</b></div>
+      <div class="wal-card-total sub" title="dias úteis do mês antes de hoje × rendimento de 1 dia útil, sobre o saldo de agora"><span>Já rendeu no mês · estimado</span><b class="wal-money" data-sum="yieldS:${b.id}">${brl(walSumValue('yieldS:' + b.id))}</b></div>`}
     </div>`;
 }
 function walBankBlock(tipo){
@@ -3931,6 +4076,7 @@ function walBankBlock(tipo){
     `<button class="wal-btn" onclick="walToggleAdd('${formId}')">+ Adicionar novo banco</button>`,
     `<div class="wal-addbox" id="${formId}">
         <input type="text" id="walNewBankName-${tipo}" placeholder="Nome do banco (ex.: Nubank)" onkeydown="if(event.key==='Enter')walAdd('banks','${tipo}')">
+        <select id="walNewBankCur-${tipo}"><option value="BRL">R$ (real)</option><option value="USD">US$ (dólar)</option></select>
         <button class="add" onclick="walAdd('banks','${tipo}')">adicionar</button>
       </div>
       ${list.length ? `<div class="wal-grid">${list.map(walBankCard).join('')}</div>` : `<div class="wal-empty">Nenhuma conta ${pf ? 'pessoa física' : 'da empresa'} ainda.</div>`}`);
@@ -4078,13 +4224,13 @@ function walCostEdit(id, field, value){
   if(field === 'amount' || field === 'percent') c[field] = Number(value) || 0;
   else if(field === 'name'){ const v = String(value || '').trim(); if(!v){ renderWallet(); return; } c.name = v; }
   else c[field] = value;
-  saveState(); renderCosts(); updateTopStats(); walRefreshTotals();
+  saveState(); renderCosts(); updateTopStats(); walRefreshTotals(); refreshProfitViews();
 }
 function walCostSetMode(id, mode){
   const c = (state.costs || []).find(x=>x.id === id); if(!c) return;
   if(mode === 'pct-fat' || mode === 'pct-gasto'){ c.valueType = 'percentual'; c.revenueBase = mode === 'pct-gasto' ? 'gasto' : 'faturamento'; if(!c.freq) c.freq = 'mensal'; }
   else { c.valueType = 'fixo'; c.freq = mode; }
-  saveState(); renderCosts(); updateTopStats(); renderWallet();
+  saveState(); renderCosts(); updateTopStats(); renderWallet(); refreshProfitViews();
 }
 function walAddPj(){
   const g = id => (document.getElementById(id) || {}).value || '';
@@ -4169,10 +4315,10 @@ function walAddPf(){
   walTouch(); saveState(); renderWallet();
   showToast('Custo adicionado.');
 }
-function walBankTotal(b){ return brl((Number(b.invest)||0) + (Number(b.cc)||0)); }
 function renderWallet(){
   const body = document.getElementById('walBody');
   if(!body) return;
+  walReconcileGateways();
   const w = walEnsure();
   const atEl = document.getElementById('walAt');
   if(atEl) atEl.textContent = w.at ? 'atualizado em ' + new Date(w.at).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : 'preencha os saldos abaixo';
@@ -4209,7 +4355,7 @@ function renderWallet(){
     ${walCostsHtml()}
 
     <div class="wal-hint">Saldo total = gateways (disponível + a receber + reserva) + bancos (investido + conta corrente), empresa e pessoa física juntos. O limite do cartão não entra no saldo, só em "Disponível + limite". Faturas do cartão e anúncios a cobrar são descontados em "Saldo total − a pagar". Os custos fixos da empresa também aparecem na aba Financeiro e os dois lados ficam sincronizados. O rendimento estimado é o saldo da conta corrente × CDI (ao vivo, do Banco Central) × a % do CDI que você informa no card do banco × os dias úteis do mês (sem fins de semana nem feriados nacionais); não entra no saldo. Esses valores não mexem nos dias nem no lucro.</div>`;
-  if(w.gateways.some(g=>g.moeda==='USD') && !(fxLive.rate > 0) && fxLive.status !== 'loading') fxRefresh(false);
+  if((w.gateways.some(g=>g.moeda==='USD') || w.banks.some(b=>b.moeda==='USD')) && !(fxLive.rate > 0) && fxLive.status !== 'loading') fxRefresh(false);
   if(w.banks.some(b=>Number(b.cdiPct) > 0)) cdiRefresh(false);
 }
 function walRefreshTotals(){
@@ -4219,7 +4365,7 @@ function walRefreshTotals(){
   el.innerHTML = walTotalsHtml();
   document.querySelectorAll('#walBody [data-sum]').forEach(e=>{ e.textContent = brl(walSumValue(e.dataset.sum)); });
   w.gateways.forEach(g=>{ const c = document.getElementById('walcard-' + g.id); if(c) c.innerHTML = walCardTotal(g); });
-  w.banks.forEach(b=>{ const c = document.getElementById('walcard-' + b.id); if(c) c.textContent = walBankTotal(b); });
+  w.banks.forEach(b=>{ const c = document.getElementById('walcard-' + b.id); if(c) c.innerHTML = walBankTotal(b); });
   const d = document.getElementById('walDonutPf'); if(d) d.innerHTML = walDonutFor('pf');
   const dj = document.getElementById('walDonutPj'); if(dj) dj.innerHTML = walDonutFor('pj');
   (state.costs || []).forEach(c=>{
@@ -4262,6 +4408,7 @@ function walFind(kind, id){ return walEnsure()[kind].find(x=>x.id === id); }
 function walSet(kind, id, k, value){
   const it = walFind(kind, id); if(!it) return;
   it[k] = Number(value) || 0;
+  if(kind === 'gateways') walPushGateway(it, false);
   walTouch();
   saveState();
   walRefreshTotals();
@@ -4276,9 +4423,78 @@ function walRename(kind, id, value, field){
   walTouch();
   saveState();
 }
+function walToggleBankCur(id){
+  const b = walFind('banks', id); if(!b) return;
+  b.moeda = b.moeda === 'USD' ? 'BRL' : 'USD';
+  walTouch();
+  saveState();
+  renderWallet();
+  if(b.moeda === 'USD') fxRefresh(false);
+}
+/* ---- gateways: Início (carteira) e Financeiro mensal mostram os mesmos saldos do mês atual ---- */
+function walGwByName(name){ const n = String(name || '').trim().toLowerCase(); return walEnsure().gateways.find(g=>String(g.nome || '').trim().toLowerCase() === n); }
+function walGwIgnored(name){ return (walEnsure().gwIgnore || []).includes(String(name || '').trim().toLowerCase()); }
+function walCurMonthObj(){ return (state.finance && state.finance.months) ? state.finance.months[currentMonthKey()] : null; }
+// carteira -> Financeiro mensal (mês atual)
+function walPushGateway(g, withCur){
+  const w = walEnsure(), m = walCurMonthObj(); if(!m || !g) return;
+  const n = String(g.nome || '').trim().toLowerCase();
+  const name = monthGateways(m).find(x=>String(x).trim().toLowerCase() === n); if(!name) return;
+  if(!m.saldos) m.saldos = {};
+  m.saldos[name] = Object.assign({}, m.saldos[name] || {}, { disp: Number(g.disp)||0, rec: Number(g.rec)||0, res: Number(g.res)||0 });
+  if(withCur){ if(!m.gatewayCur) m.gatewayCur = {}; m.gatewayCur[name] = g.moeda === 'USD' ? 'USD' : 'BRL'; }
+  const now = Date.now(); m.saldosAt = now; w.gwAt = now;
+}
+// Financeiro mensal -> carteira (mês atual)
+function walPullGateway(m, name){
+  if(!m || m !== walCurMonthObj()) return;
+  const w = walEnsure();
+  const vals = { disp: balVal(m, name, 'disp'), rec: balVal(m, name, 'rec'), res: balVal(m, name, 'res') };
+  let g = walGwByName(name);
+  if(!g){
+    w.gwAt = m.saldosAt || Date.now();
+    if(walGwIgnored(name) || !(vals.disp || vals.rec || vals.res)) return;
+    g = { id: uid(), nome: name, moeda: gatewayCur(m, name), disp:0, rec:0, res:0 };
+    w.gateways.push(g);
+  }
+  Object.assign(g, vals);
+  w.gwAt = m.saldosAt || Date.now();
+}
+// ao abrir as telas: o lado editado por último vale pros dois
+function walReconcileGateways(){
+  const w = walEnsure(), m = walCurMonthObj(); if(!m) return;
+  const mt = Number(m.saldosAt) || 0, wt = Number(w.gwAt) || 0;
+  if(mt === wt) return;
+  let changed = false;
+  if(mt > wt){
+    monthGateways(m).forEach(name=>{
+      if(!(m.saldos && m.saldos[name])) return;
+      const vals = { disp: balVal(m, name, 'disp'), rec: balVal(m, name, 'rec'), res: balVal(m, name, 'res') };
+      let g = walGwByName(name);
+      if(!g){
+        if(walGwIgnored(name) || !(vals.disp || vals.rec || vals.res)) return;
+        g = { id: uid(), nome: name, moeda: gatewayCur(m, name), disp:0, rec:0, res:0 }; w.gateways.push(g); changed = true;
+      }
+      ['disp','rec','res'].forEach(k=>{ if((Number(g[k])||0) !== vals[k]){ g[k] = vals[k]; changed = true; } });
+    });
+    w.gwAt = mt;
+  } else {
+    if(!m.saldos) m.saldos = {};
+    w.gateways.forEach(g=>{
+      const n = String(g.nome || '').trim().toLowerCase();
+      const name = monthGateways(m).find(x=>String(x).trim().toLowerCase() === n); if(!name) return;
+      const cur = m.saldos[name] || {};
+      const vals = { disp: Number(g.disp)||0, rec: Number(g.rec)||0, res: Number(g.res)||0 };
+      if(['disp','rec','res'].some(k=>(Number(cur[k])||0) !== vals[k])){ m.saldos[name] = Object.assign({}, cur, vals); changed = true; }
+    });
+    m.saldosAt = wt;
+  }
+  if(changed) saveState();
+}
 function walToggleCur(id){
   const g = walFind('gateways', id); if(!g) return;
   g.moeda = g.moeda === 'USD' ? 'BRL' : 'USD';
+  walPushGateway(g, true);
   walTouch();
   saveState();
   renderWallet();
@@ -4294,8 +4510,12 @@ function walAdd(kind, tipo){
   if(kind === 'gateways'){
     const cur = document.getElementById('walNewGwCur');
     w.gateways.push({ id: uid(), nome, moeda: (cur && cur.value === 'USD') ? 'USD' : 'BRL', disp:0, rec:0, res:0 });
+    w.gwIgnore = (w.gwIgnore || []).filter(n=>n !== nome.toLowerCase());
   } else if(kind === 'banks'){
-    w.banks.push({ id: uid(), nome, tipo: tipo === 'pf' ? 'pf' : 'pj', invest:0, cc:0, limite:0, fatura:0, cdiPct:0 });
+    const bc = document.getElementById('walNewBankCur-' + (tipo || 'pj'));
+    const usdB = !!(bc && bc.value === 'USD');
+    w.banks.push({ id: uid(), nome, tipo: tipo === 'pf' ? 'pf' : 'pj', moeda: usdB ? 'USD' : 'BRL', invest:0, cc:0, limite:0, fatura:0, cdiPct:0, cdiMig:true });
+    if(usdB) fxRefresh(false);
   }
   walTouch();
   saveState();
@@ -4307,6 +4527,7 @@ function walRemove(kind, id){
   const label = it.nome || it.nota || 'este lançamento';
   openConfirmModal(`Remover "${label}"? Os valores digitados nele serão apagados.`, ()=>{
     const w = walEnsure();
+    if(kind === 'gateways'){ const n = String(it.nome || '').trim().toLowerCase(); if(n && !(w.gwIgnore || []).includes(n)) (w.gwIgnore = w.gwIgnore || []).push(n); }
     w[kind] = w[kind].filter(x => x.id !== id);
     walTouch();
     saveState();
@@ -4879,6 +5100,10 @@ async function loadState(){
         p.topicos.forEach(t=>{ if(typeof t.descricao !== 'string') t.descricao = ''; });
       });
       state.costs.forEach(c=>{ if(!c.valueType) c.valueType = 'fixo'; if(c.percent===undefined) c.percent = 0; if(!c.revenueBase) c.revenueBase = 'faturamento'; });
+      if(!state.costTaxSeeded){   // DAS e DARF entram nos custos fixos PJ (valor editável; zerados até você preencher)
+        state.costTaxSeeded = true;
+        ['DAS','DARF'].forEach(n=>{ if(!state.costs.some(c=>new RegExp('\\b' + n + '\\b','i').test(c.name || ''))) state.costs.push({ id: uid(), name:n, valueType:'fixo', amount:0, percent:0, revenueBase:'faturamento', freq:'mensal', cat:'imposto' }); });
+      }
       (state.offers||[]).forEach(o=>{
         o.status = migrateOfferStatus(o.status);
         if(o.proximaAcao===undefined) o.proximaAcao = '';
@@ -8611,7 +8836,7 @@ function renderResumoMes(){
   const totalGasto = totals.gasto, totalFat = totals.fat;
   const monthObj = period==='mes' ? state.finance.months[state.finance.currentMonth] : null;
   const imposto = monthObj ? Number(monthObj.imposto||0) : 0;
-  const lucroReal = (totalFat - totalGasto) - imposto;
+  const lucroReal = (period==='mes' && monthObj) ? monthRealProfit(state.finance.currentMonth) : (totalFat - totalGasto) - imposto;
   const roi = totalGasto>0 ? (totalFat/totalGasto) : null;
   const investidoEl = document.getElementById('resumoInvestido');
   const retornouEl = document.getElementById('resumoRetornou');
@@ -8627,7 +8852,7 @@ function renderResumoMes(){
   const finMonthTotals = computeMonthTotalsSimple(state.finance.currentMonth);
   const finMonthObj = state.finance.months[state.finance.currentMonth];
   const finImposto = finMonthObj ? Number(finMonthObj.imposto||0) : 0;
-  const finLucroReal = finMonthTotals.lucro - finImposto;
+  const finLucroReal = monthRealProfit(state.finance.currentMonth);
   const finRoi = finMonthTotals.gasto>0 ? (finMonthTotals.fat/finMonthTotals.gasto) : null;
   const desInvestido = document.getElementById('desInvestido');
   const desFaturamento = document.getElementById('desFaturamento');
@@ -8702,6 +8927,20 @@ function costMonthAdSpend(){
 }
 function costBaseValue(base){
   return base==='gasto' ? costMonthAdSpend() : costMonthRevenue();
+}
+/* DAS e DARF (custos fixos PJ): quando têm valor, descontam do lucro real */
+function costTaxDeduction(){
+  return (state.costs || []).reduce((s, c)=> /\b(das|darf)\b/i.test(c.name || '') ? s + Math.max(0, walCostMonthly(c)) : s, 0);
+}
+/* lucro real do mês = lucro pré-imposto − imposto do Meta − imposto do mês − DAS/DARF */
+function monthRealProfit(key){
+  const m = state.finance.months[key]; if(!m) return 0;
+  const tot = computeMonthTotalsSimple(key), cfg = metaTaxCfg(m);
+  let metaTax = 0; Object.values(m.days || {}).forEach(d=>{ metaTax += dayMetaTax(d, cfg); });
+  return tot.lucro - metaTax - Number(m.imposto || 0) - costTaxDeduction();
+}
+function refreshProfitViews(){
+  try{ if(document.getElementById('monthSummary')) updateMonthSummary(); renderResumoMes(); }catch(e){}
 }
 function costComputedValue(c){
   if(c.valueType==='percentual'){
@@ -8843,7 +9082,7 @@ function updateCostField(id, field, value){
   if(!c) return;
   if(field==='amount' || field==='percent') c[field] = Number(value)||0;
   else c[field] = value;
-  saveState(); renderCosts(); updateTopStats();
+  saveState(); renderCosts(); updateTopStats(); refreshProfitViews();
 }
 function addCost(){
   const name = document.getElementById('costName');
@@ -9281,7 +9520,9 @@ function updateMonthSummary(){
   const refTot = monthRefundsBrl(monthObj);
   const lucroPre = totalFat - totalGasto;
   const imposto = Number(monthObj.imposto||0);
-  const lucroReal = lucroPre - imposto;
+  const dasDarf = costTaxDeduction();
+  const lucroPosMeta = lucroPre - totalMetaTax;            // lucro pós-imposto do Meta (totalMetaTax é 0 quando o imposto está desligado)
+  const lucroReal = lucroPosMeta - imposto - dasDarf;
   const el = document.getElementById('monthSummary');
   el.innerHTML = `
     <div class="msum"><div class="l">Gasto do mês</div><div class="v">${brl(totalGasto)}</div></div>
@@ -9295,6 +9536,7 @@ function updateMonthSummary(){
     <div class="msum"><div class="l">Lucro pré-imposto</div><div class="v ${lucroPre>=0?'pos':'neg'}">${brl(lucroPre)}</div></div>
     ${taxCfgM.on ? `<div class="msum"><div class="l">Lucro pós imposto Meta</div><div class="v ${(lucroPre-totalMetaTax)>=0?'pos':'neg'}">${brl(lucroPre - totalMetaTax)}</div></div>` : ''}
     <div class="msum imposto-box"><div class="l">Imposto do mês</div><input type="number" value="${monthObj.imposto||''}" placeholder="R$ 0" onchange="updateImposto(this.value)"></div>
+    ${dasDarf > 0 ? `<div class="msum"><div class="l">DAS + DARF (custos fixos)</div><div class="v neg">${brl(dasDarf)}</div></div>` : ''}
     <div class="msum"><div class="l">Lucro real pós-imposto</div><div class="v ${lucroReal>=0?'pos':'neg'}">${brl(lucroReal)}</div></div>
     ${refTot>0 ? `<div class="msum"><div class="l">Reembolsos do mês</div><div class="v neg">${brl(refTot)}</div></div><div class="msum"><div class="l">Lucro real após reembolsos</div><div class="v ${(lucroReal-refTot)>=0?'pos':'neg'}">${brl(lucroReal-refTot)}</div></div>` : ''}
   `;
