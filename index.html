@@ -3977,7 +3977,7 @@ function walSetMeta(v){
   saveState();
   walMetaUpdate();
 }
-function wallTotalsHtml(){
+function walTotalsHtml(){
   const t = walTotals(), m = walMetaInfo(t);
   const neg = v => v < 0 ? 'neg' : '';
   const tile = (l, v, o)=>{ o = o || {}; return `<div class="wk-tile${o.hl?' hl':''}">${o.hl?wkIco('wallet','wk-hl-ico'):''}<div><div class="l">${l}</div>${o.s?`<div class="s">${o.s}</div>`:''}<div class="v wal-money ${neg(v)}">${brl(v)}</div></div></div>`; };
